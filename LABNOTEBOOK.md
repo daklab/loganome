@@ -64,6 +64,13 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - Poly(A) from A/T soft clips does not work yet. 36% of Logan sites lie within 50 bp of an annotated 3′ end, against 58% for reads. Logan recalls 43% of read sites, and only 11% of Logan sites have a nearby read site. Needs internal-priming and genomic-A filters, or should be dropped.
 - Per-run intermediate (aligned blocks with `ka`, junctions, poly(A) clips; zstd parquet): median 38 MB (16–87 MB). That is 0.36× the unitig file and 2.4% of the SRA file, about 9 kB per Mbase of reads. For the vertebrate set this extrapolates to roughly 20–50 TB, against 1.11 PB of raw reads.
 
+## Coverage figwigs and scale-down options (2026-11-19)
+
+- figwig (`loganome/tracks.py`, `scripts/pilot/figwig_test.py`): one file per species, one track per run, written as piecewise-constant intervals of `ka`-weighted coverage. Rounding to integers shrinks files by ~35%. Integer track size is 4.8 MB per run for fly (144 Mb genome) and 11.2 MB for zebrafish (1.37 Gb). Writing took ~30–40 s per track, dominated by computing coverage over the whole genome in numpy.
+- Junction tables: ~0.6 MB per run.
+- Vertebrate run thresholds barely shrink the data, because runs concentrate in a few species. ≥30 runs: 299 species, 476,628 runs, 138 TB of unitigs. ≥100: 181 species, 469,956 runs, 137 TB. ≥1000: 38 species, 427,117 runs, 128 TB.
+- Capping runs per species is the effective lever (≥100-run vertebrates): a cap of 500 leaves 57,136 runs, 1,000 leaves 80,839, 2,000 leaves 110,547 and 5,000 leaves 159,533.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
