@@ -8,6 +8,9 @@ Goal: a cross-species atlas of expression, splice sites, junctions and exon usag
 - `loganome/taxonomy.py`: rolls NCBI taxids up to species and tests clade membership.
 - `loganome/ensembl.py`: loads the species lists for the Ensembl main release, Ensembl Genomes and Rapid Release.
 - `scripts/01_extract_runs.py`: accession table → `data/logan_runs_v1.2.parquet`, with columns acc, assay, library, platform, organism, bioproject, mbases, and tissue/cell_type/dev_stage/source_name regex-extracted from `jattr`.
+- `loganome/annotation.py`: turns a GTF into a transcript BED12 (for minimap2 `--junc-bed`), annotated introns and collapsed exons per gene.
+- `loganome/pilot.py`: parses Logan alignments into junctions and aligned blocks, each weighted by `ka`. Computes junction recall/precision against STAR `SJ.out.tab`, cassette-exon recovery and gene-level expression agreement.
+- `scripts/pilot/`: `build_ref.sh` (Ensembl FASTA/GTF, STAR and minimap2 indices), `run_sample.sh` (Logan contigs and unitigs aligned with minimap2 `splice:hq`, reads with STAR), `align_short.sh` (STAR for Logan sequences under 100 bp), `analyze.py` (metrics).
 - `scripts/02_curate_species.py`: joins runs to taxid (`sra_taxid`, taking the row whose scientific name matches `organism`) and to contig seqstats, collapses taxids to species, picks one Ensembl genome per species and writes the outputs below.
 
 ## Data sources
@@ -31,8 +34,24 @@ Goal: a cross-species atlas of expression, splice sites, junctions and exon usag
 - High-run eukaryotes with no Ensembl genome: *Gossypium hirsutum*, *Nicotiana tabacum*, *Ambystoma mexicanum*, *Camellia sinensis*, *Pimephales promelas*, *Pleurodeles waltl*.
 - Genome choice prefers the genome whose production name equals the binomial. Without that rule, *Sus scrofa* got the minipig assembly and wheat got a cultivar assembly.
 
+## Pilot: contigs vs unitigs vs raw reads (2026-11-19)
+
+Setup: 8 runs (4 *D. melanogaster* BDGP6.54, 4 zebrafish GRCz11; Ensembl 116 GTFs), all bulk paired-end poly-A at 2–5 Gbp. Logan sequences ≥100 bp were aligned with minimap2 `splice:hq --junc-bed`, and shorter ones with STAR as single-end reads. Raw reads were aligned with STAR. Only primary alignments with MAPQ ≥ 5 count.
+
+Medians over the 8 runs (contigs / unitigs):
+- Sequences per run: 140k / 3.8M. Under 100 bp: 45% / 96%. minimap2 places almost no sequence under 100 bp, so the STAR pass is required.
+- Read junctions recovered: 3–9 reads 56% / 94%; 10–99 reads 88% / 99%; ≥100 reads 90% / 99%.
+- Logan junctions with read support: 98% / 89%, or 98% / 95% when restricted to weight ≥ 5.
+- Cassette exons from reads (PSI 0.1–0.9, ≥10 reads) with skipping and both inclusion junctions found: 14% (range 8–28%) / 95% (range 80–97%). Bubble popping in contig construction removes minor splice forms.
+- PSI Spearman vs reads, where both forms are found: 0.89 / 0.93.
+- Gene TPM Spearman vs reads (genes with ≥10 reads): 0.93 / 0.96. Genes at TPM ≥ 10 detected: 99% / >99.9%.
+- Minimum per-sequence `ka` is 1.0 in every run, so Logan keeps some k-mers seen once.
+- SRR10606778 (rRNA-heavy, 56% multi-mapping reads) aligns poorly in all three inputs.
+- Cost for the 923 Loganome species: unitigs total 230 TB compressed and 386 Tbp (contigs 19.3 TB and 51 Tbp). Alignment takes about 1 min per run on 16 cores.
+
+Decision: use unitigs for splicing features. Contigs suffice for expression.
+
 ## Open issues
 
-- Contig bubble-popping may remove alternative isoforms; pilot contigs against unitigs for junction recovery.
 - `ka` (mean k-mer abundance) as an expression proxy needs validating against read-based quantification.
 - Tissue labels are free text and need ontology mapping.

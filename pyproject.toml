@@ -1,0 +1,13 @@
+[project]
+name = "loganome"
+version = "0.1.0"
+description = "Cross-species RNA-seq atlas from Logan contigs"
+requires-python = ">=3.10"
+dependencies = ["duckdb", "polars", "pyarrow", "pysam", "scipy", "plotnine"]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["loganome"]

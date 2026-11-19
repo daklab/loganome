@@ -1,0 +1,9 @@
+organism	acc	bioproject	tissue	mbases	avgspotlen	contigs_bp	contigs_n50	instrument
+Drosophila melanogaster	SRR10606778	PRJNA594224	Ovarian follicle cell	4764	299	21701389	1112	HiSeq X Ten
+Drosophila melanogaster	SRR8515676	PRJNA518149	ovaries	3045	202	18437179	2043	Illumina HiSeq 2500
+Drosophila melanogaster	SRR7963528	PRJNA494685	ovaries	4540	200	21561733	1953	Illumina HiSeq 4000
+Drosophila melanogaster	SRR8497627	PRJNA517495	Whole larvae	2118	200	23071145	953	Illumina HiSeq 2500
+Danio rerio	SRR22985554	PRJNA918606	muscle	4740	302	32244226	218	Illumina NovaSeq 6000
+Danio rerio	SRR8356793	PRJNA510840	whole embryos	2114	200	33725126	217	Illumina HiSeq 2500
+Danio rerio	SRR19805443	PRJNA852246	Intestine	4663	302	73187381	862	Illumina NovaSeq 6000
+Danio rerio	SRR7244611	PRJNA473641	Gonads	3729	300	56164967	707	Illumina HiSeq 4000

@@ -1,0 +1,11 @@
+Metadata-Version: 2.4
+Name: loganome
+Version: 0.1.0
+Summary: Cross-species RNA-seq atlas from Logan contigs
+Requires-Python: >=3.10
+Requires-Dist: duckdb
+Requires-Dist: polars
+Requires-Dist: pyarrow
+Requires-Dist: pysam
+Requires-Dist: scipy
+Requires-Dist: plotnine

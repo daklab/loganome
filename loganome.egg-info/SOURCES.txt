@@ -1,0 +1,12 @@
+pyproject.toml
+loganome/__init__.py
+loganome/annotation.py
+loganome/ensembl.py
+loganome/pilot.py
+loganome/sra.py
+loganome/taxonomy.py
+loganome.egg-info/PKG-INFO
+loganome.egg-info/SOURCES.txt
+loganome.egg-info/dependency_links.txt
+loganome.egg-info/requires.txt
+loganome.egg-info/top_level.txt
