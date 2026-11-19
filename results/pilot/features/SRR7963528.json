@@ -1,0 +1,23 @@
+{
+ "species": "dmel",
+ "acc": "SRR7963528",
+ "intermediate_bytes": 27275410,
+ "unitigs_fa_zst_bytes": 65726871,
+ "n_sites_reads": 51879,
+ "ssu_sites_covered": 0.9963183561749456,
+ "ssu_spearman": 0.814648658797825,
+ "ssu_mae": 0.012787661321298866,
+ "ssu_spearman_lt0.9": 0.9328083294826166,
+ "n_sites_lt0.9": 5352,
+ "n_polya_logan": 1205,
+ "n_polya_reads": 1433,
+ "polya_logan_near_annot": 0.11867219917012448,
+ "polya_reads_near_annot": 0.06350314026517795,
+ "polya_logan_near_reads": 0.46639004149377594,
+ "polya_reads_recalled_by_logan": 0.4801116538729937,
+ "n_genes_cov": 5633,
+ "cov_gene_shape_r_median": 0.969520092010498,
+ "cov_bins128_pearson_log": 0.9850258827209473,
+ "cov_bins128_spearman": 0.9314528459500867,
+ "cov_read_bins_with_logan": 0.998948308363925
+}

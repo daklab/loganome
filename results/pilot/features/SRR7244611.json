@@ -1,0 +1,23 @@
+{
+ "species": "drer",
+ "acc": "SRR7244611",
+ "intermediate_bytes": 35949989,
+ "unitigs_fa_zst_bytes": 109082144,
+ "n_sites_reads": 120397,
+ "ssu_sites_covered": 0.9847421447378257,
+ "ssu_spearman": 0.6843011139405318,
+ "ssu_mae": 0.007976129955000019,
+ "ssu_spearman_lt0.9": 0.8349683623663557,
+ "n_sites_lt0.9": 3635,
+ "n_polya_logan": 708,
+ "n_polya_reads": 162,
+ "polya_logan_near_annot": 0.4152542372881356,
+ "polya_reads_near_annot": 0.6790123456790124,
+ "polya_logan_near_reads": 0.12146892655367232,
+ "polya_reads_recalled_by_logan": 0.5185185185185185,
+ "n_genes_cov": 6551,
+ "cov_gene_shape_r_median": 0.9801998734474182,
+ "cov_bins128_pearson_log": 0.9750373959541321,
+ "cov_bins128_spearman": 0.6571445879284904,
+ "cov_read_bins_with_logan": 0.9952005811703198
+}

@@ -51,7 +51,21 @@ Medians over the 8 runs (contigs / unitigs):
 
 Decision: use unitigs for splicing features. Contigs suffice for expression.
 
+## Pilot 2: annotation-free alignment and training features (2026-11-19)
+
+Annotation-free run: reads aligned with STAR and no GTF; Logan sequences ≥100 bp with minimap2 without `--junc-bed`, shorter ones with the no-GTF STAR index. Medians over 8 runs (contigs / unitigs):
+- Read junctions recovered (≥10 reads): 89% / 99%. Of those, annotated: 91% / 99%; unannotated: 34% / 83% (unitig range 38–92%; the low value is the rRNA-heavy run). The median run has ~900 unannotated and ~26k annotated junctions with ≥10 reads.
+- Cassette exons with both forms found: 14% / 94%. PSI Spearman: 0.90 / 0.95.
+- Conclusion: the GTF barely changes unitig results, so the pilot numbers are not inflated by annotation.
+
+Features from unitigs vs the same features from reads (annotated alignments; code in `loganome/features.py`, `scripts/pilot/features_run.py`), medians over 8 runs:
+- Coverage, computed as `ka`-weighted coverage (unstranded) against unique-read coverage. Per-gene shape correlation over 32 bp bins of log1p coverage (genes ≥10 TPM, ≥1 kb) is 0.97. Pooled 128 bp bins give log Pearson 0.975 and Spearman 0.85; the Spearman is 0.65 in zebrafish, from low-coverage bins. 99.9% of bins with read coverage ≥5 have Logan coverage.
+- Splice-site usage = J/(J+U), where U is unspliced coverage across [site−5, site+5), at sites with ≥5 junction reads and J+U ≥ 20 reads. 99% of sites are covered. Spearman is 0.81 overall (most sites have SSU near 1) and 0.84 at sites with read SSU < 0.9 (range 0.73–0.93, ~4.5k sites per run). Mean absolute error is 0.017.
+- Poly(A) from A/T soft clips does not work yet. 36% of Logan sites lie within 50 bp of an annotated 3′ end, against 58% for reads. Logan recalls 43% of read sites, and only 11% of Logan sites have a nearby read site. Needs internal-priming and genomic-A filters, or should be dropped.
+- Per-run intermediate (aligned blocks with `ka`, junctions, poly(A) clips; zstd parquet): median 38 MB (16–87 MB). That is 0.36× the unitig file and 2.4% of the SRA file, about 9 kB per Mbase of reads. For the vertebrate set this extrapolates to roughly 20–50 TB, against 1.11 PB of raw reads.
+
 ## Open issues
 
-- `ka` (mean k-mer abundance) as an expression proxy needs validating against read-based quantification.
+- Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
+- A poly(A) caller needs filtering for internal priming.
 - Tissue labels are free text and need ontology mapping.
