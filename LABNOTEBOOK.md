@@ -78,6 +78,12 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - figwig storage, zebrafish, integer coverage, 4 runs: 11.2 MB per track with one track per group, 9.9 MB per track with the 4 runs grouped. bigWig of the same tracks: 18.3 MB per track. zlib level 9 gives no gain. Round-trip is exact (max difference 0).
 - figwig 0.3.1 bug: multi-track files written with chromosomes in name-sorted order (not FASTA index order) were unreadable ("a run's chunks do not add up to its bytes"), with no error at write time. `loganome/tracks.write_species_figwig` writes chromosome by chromosome in `chrom_sizes` order with grouped tracks. Every file should be verified with a read.
 
+## SpliceAI2-style targets (2026-11-19)
+
+- SpliceAI2 (Jaganathan et al. 2026; github.com/Illumina/SpliceAI2, `dataset.py`) trains on junction counts only. STAR `SJ.out.tab` counts come from an annotation-free index and are summed across all runs of a species. Junctions are kept if both ends lie in the same protein-coding gene and at least one end is annotated; genes need a maximum count ≥1000. Site usage = junction counts summed per donor or acceptor ÷ the gene's largest site count, then ^0.33. Junction usage = count ÷ the same value, then ^0.33. There are no unspliced reads or per-sample targets. Species is a one-hot input over 10 assemblies (human, chimp T2T, Panubis1.0, MFA T2T, Mmul_10, ARS-UCD2.0, ARS-UI_Ramb_v3.0, Sscrofa11.1, GRCm38, GRCr8). Unknown assemblies default to the human channel.
+- `loganome/spliceai2_targets.py` reproduces these targets. Pilot, pooling 4 runs per species, reads vs unitigs (`ka`-summed junction weights): site usage r = 0.96 (fly) and 0.88 (zebrafish); junction usage r = 0.97 and 0.92. Read sites missing from unitigs are 14% (fly) and 6% (zebrafish), almost all single-read (median usage 0.2–0.5%). Only 0.15% and 0.9% of sites with usage ≥5% are missing.
+- All 8 SpliceAI2 SRA species are in v1, so their targets can benchmark ours. The gene-max ≥1000 threshold needs recalibrating for `ka` units.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
