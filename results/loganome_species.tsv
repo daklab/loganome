@@ -24,7 +24,7 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 29760	11068	0	851	391	213	338.976586133	2672.5	Vitis vinifera	plant	EnsemblPlants	Vitis vinifera	vitis_vinifera	ASM3070453v1	GCA_030704535.1	ASM3070453v1.0	2	true	main
 5833	10246	3424	932	183	297	233.50960960900002	435.0	Plasmodium falciparum	protist/other	EnsemblProtists	Plasmodium falciparum - GCA_000002765.3	plasmodium_falciparum	GCA000002765v3	GCA_000002765.3	VEuPathDB-2020-09-01	17	true	main
 4558	8446	43	4221	1960	206	301.05576284100005	5078.5	Sorghum bicolor	plant	EnsemblPlants	Sorghum bicolor	sorghum_bicolor	Sorghum_bicolor_NCBIv3	GCA_000003195.3	2017-06-JGI	1	true	main
-9612	8012	622	1180	340	454	499.784388706	2692.0	Canis lupus	vertebrate	EnsemblVertebrates	Dog - Boxer	canis_lupus_familiarisboxer	Dog10K_Boxer_Tasha	GCA_000002285.4	2020-10-Ensembl/2020-10	15	true	main
+9612	8012	622	1180	340	454	499.784388706	2692.0	Canis lupus	vertebrate	EnsemblVertebrates	Dog	canis_lupus_familiaris	ROS_Cfam_1.0	GCA_014441545.1	2020-10-Ensembl/2020-10	15	true	main
 4896	7132	77	1627	267	464	48.742440025	614.0	Schizosaccharomyces pombe	fungus	EnsemblFungi	Schizosaccharomyces pombe	schizosaccharomyces_pombe	ASM294v2	GCA_000002945.2	31_56	1	true	main
 7460	7102	63	556	270	135	238.28699074600001	3459.0	Apis mellifera	invertebrate	EnsemblMetazoa	Apis mellifera (Honey bee, DH4)	apis_mellifera	Amel_HAv3.1	GCA_003254395.2	AmelHAv3v1.0	1	true	main
 4113	6419	98	550	327	570	284.222247749	6444.0	Solanum tuberosum	plant	EnsemblPlants	Solanum tuberosum	solanum_tuberosum	SolTub_3.0	GCA_000226075.1	2011-05-SolTub_3.0	2	true	main
@@ -89,7 +89,7 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 2850	1481	39	186	78	53	29.203828739000002	3093.0	Phaeodactylum tricornutum	protist/other	EnsemblProtists	Phaeodactylum tricornutum	phaeodactylum_tricornutum	ASM15095v2	GCA_000150955.2	2013-07-EBI-Phatr3	1	true	main
 161934	1478	0	137	61	30	61.257551424000006	6076.0	Beta vulgaris	plant	EnsemblPlants	Beta vulgaris	beta_vulgaris	RefBeet-1.2.2	GCA_000511025.2	2015-07-BOKU	1	true	main
 9103	1446	0	168	25	36	57.312205372	1568.0	Meleagris gallopavo	vertebrate	EnsemblVertebrates	Turkey	meleagris_gallopavo	Turkey_5.1	GCA_000146605.4	2020-08-Ensembl/2020-09	3	true	main
-7962	1437	12	132	110	154	108.23819832900001	6779.0	Cyprinus carpio	vertebrate	EnsemblVertebrates	Common carp hebao red	cyprinus_carpio_hebaored	Hebao_red_carp_1.0	GCA_004011595.1	2019-04-Ensembl/2019-05	5	true	main
+7962	1437	12	132	110	154	108.23819832900001	6779.0	Cyprinus carpio	vertebrate	EnsemblVertebrates	Common carp	cyprinus_carpio_carpio	Cypcar_WagV4.0	GCA_905221575.1	2021-08-Ensembl/2021-08	5	true	main
 3888	1435	0	303	63	79	54.608261865	6418.0	Lathyrus oleraceus	plant	EnsemblPlants	Pisum sativum JI2822	pisum_sativum_gca964186695v1gb	JIC_Psat_v1.3	GCA_964186695.1	JICPsatv1v3.0	3	true	main
 307658	1414	0	251	9	15	97.682965002	13520.0	Monomorium pharaonis	invertebrate	EnsemblMetazoa	Monomorium pharaonis (Pharaoh ant, MP-MQ-018)	monomorium_pharaonis_gca013373865v2	ASM1337386v2	GCA_013373865.2	GCA013373865v2.0	2	true	main
 3707	1384	0	30	60	123	86.959129075	6633.5	Brassica juncea	plant	EnsemblPlants	Brassica juncea	brassica_juncea	ASM1870372v1	GCA_018703725.1	2022-03-hu	1	true	main
@@ -444,9 +444,9 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 5570	147	0	1	83	5	5.241960881000001	6223.0	Cenococcum geophilum	fungus	EnsemblFungi	Cenococcum geophilum 1.58	cenococcum_geophilum_1_58_gca_001692895	Cenococcum geophilum 1.58 v2.0	GCA_001692895.1	2018-07-DOEJointGenomeInstitute	1	true	main
 73501	146	0	1	25	6	3.830656927	6896.0	Cordyceps militaris	fungus	EnsemblFungi	Cordyceps militaris str. ATCC 34164	cordyceps_militaris_gca_008080495	ASM808049v1	GCA_008080495.1	2017-12-UniversityofToronto	2	true	main
 158441	146	0	2	9	4	6.1597423540000005	6408.5	Folsomia candida	invertebrate	EnsemblMetazoa	Folsomia candida (Springtail, str. VU population)	folsomia_candida	ASM221717v1	GCA_002217175.1	2017-07ENA	2	true	main
-57577	146	0	183	9	7	6.601040281	6936.5	Trifolium pratense	plant	EnsemblPlants	Trifolium pratense	trifolium_pratense	Trpr	GCA_900079335.1	2016-04-TGAC	1	true	main
-2784310	146	0	1	12	10	8.465160027000001	6891.0	Magallana angulata	invertebrate	EnsemblMetazoa	Crassostrea angulata (Portuguese oyster, pt1a10)	crassostrea_angulata_gca025612915v2rs	ASM2561291v2	GCA_025612915.2	ASM2561291v2.0	1	true	main
 43700	146	0	1	16	14	10.024259200000001	6961.0	Monopterus albus	vertebrate	EnsemblVertebrates	Swamp eel	monopterus_albus	M_albus_1.0	GCA_001952655.1	2018-05-Ensembl/2020-03	1	true	main
+2784310	146	0	1	12	10	8.465160027000001	6891.0	Magallana angulata	invertebrate	EnsemblMetazoa	Crassostrea angulata (Portuguese oyster, pt1a10)	crassostrea_angulata_gca025612915v2rs	ASM2561291v2	GCA_025612915.2	ASM2561291v2.0	1	true	main
+57577	146	0	183	9	7	6.601040281	6936.5	Trifolium pratense	plant	EnsemblPlants	Trifolium pratense	trifolium_pratense	Trpr	GCA_900079335.1	2016-04-TGAC	1	true	main
 13095	145	0	8	15	10	14.889595864	7290.0	Hypophthalmichthys molitrix	vertebrate	RapidRelease	Hypophthalmichthys molitrix	hypophthalmichthys_molitrix_gca022817975v1	1.0	GCA_022817975.1	ENS01	1	false	rapid_release
 1159556	145	0	0	22	5	4.147412685	7296.0	Ustilaginoidea virens	fungus	EnsemblFungi	Ustilaginoidea virens str. UV-8b	ustilaginoidea_virens_gca_000687475	Assembly for version 1 of the Villosiclava virens genome	GCA_000687475.1	2014-06-ChinaAgriculturalUniversity	2	true	main
 8177	145	0	4	12	23	15.472297771000001	7664.0	Acanthopagrus latus	vertebrate	RapidRelease	Acanthopagrus latus	acanthopagrus_latus_gca904848185v1	fAcaLat1.1	GCA_904848185.1	ENS01	1	false	rapid_release
@@ -462,8 +462,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 133901	140	0	3	17	25	6.082768576	11099.0	Frankliniella occidentalis	invertebrate	RapidRelease	Frankliniella occidentalis	frankliniella_occidentalis_gca000697945v4gb	Focc_3.0	GCA_000697945.4	Focc3v0.0	1	false	rapid_release
 88036	140	0	7	16	22	2.4015657750000003	1758.5	Selaginella moellendorffii	plant	EnsemblPlants	Selaginella moellendorffii	selaginella_moellendorffii	v1.0	GCA_000143415.1	2011-05-JGI	1	true	main
 271217	140	0	0	30	39	6.2098857700000005	7407.0	Mythimna separata	invertebrate	RapidRelease	Mythimna separata	mythimna_separata_gca020882275v1	ASM2088227v1	GCA_020882275.1	ENS01	1	false	rapid_release
-110835	140	0	1	7	12	4.714477389000001	2049.0	Eragrostis tef	plant	EnsemblPlants	Eragrostis tef	eragrostis_tef	Salk_teff_dabbi_3.0	GCA_024500355.1	2022-07-Salk	1	true	main
 3486	140	0	14	22	13	3.457220677	1850.5	Humulus lupulus	plant	RapidRelease	Humulus lupulus	humulus_lupulus_gca963169125v1	drHumLupu1.1	GCA_963169125.1	ENS01	1	false	rapid_release
+110835	140	0	1	7	12	4.714477389000001	2049.0	Eragrostis tef	plant	EnsemblPlants	Eragrostis tef	eragrostis_tef	Salk_teff_dabbi_3.0	GCA_024500355.1	2022-07-Salk	1	true	main
 37727	139	0	3	10	5	4.393331349	7060.0	Talaromyces marneffei	fungus	EnsemblFungi	Talaromyces marneffei	talaromyces_marneffei_gca_009556855	ASM955685v1	GCA_009556855.1	2019-11-BroadInstitute	4	true	main
 59463	138	0	154	13	11	6.294513882	3865.0	Myotis lucifugus	vertebrate	EnsemblVertebrates	Microbat	myotis_lucifugus	Myoluc2.0	GCA_000147115.1	2010-12-Ensembl/2011-06	1	true	main
 29730	138	0	19	20	10	8.392785001	6253.5	Gossypium raimondii	plant	EnsemblPlants	Gossypium raimondii GPD5lz	gossypium_raimondii_gca025698545v1rs	ASM2569854v1	GCA_025698545.1	ASM2569854v1.0	1	true	main
@@ -475,7 +475,7 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 106582	136	0	9	13	13	4.210647232	1723.5	Maylandia zebra	vertebrate	EnsemblVertebrates	Zebra mbuna	maylandia_zebra	M_zebra_UMD2a	GCA_000238955.5	2018-05-Ensembl/2018-07	1	true	main
 40690	135	0	54	8	24	2.511121133	719.0	Trematomus bernacchii	vertebrate	RapidRelease	Trematomus bernacchii	trematomus_bernacchii	fTreBer1.1	GCA_902827165.1	ENS01	1	false	rapid_release
 61156	135	0	2	7	25	7.680215427	4404.0	Arvicanthis niloticus	vertebrate	RapidRelease	Arvicanthis niloticus	arvicanthis_niloticus	mArvNil1.pat.X	GCA_011762505.1	ENS01	1	false	rapid_release
-30522	134	0	363	7	12	10.731080684	5157.0	Bos indicus x Bos taurus	vertebrate	EnsemblVertebrates	Hybrid - Bos Indicus	bos_indicus_hybrid	UOA_Brahman_1	GCA_003369695.2	2018-12-Ensembl/2019-03	2	true	main
+30522	134	0	363	7	12	10.731080684	5157.0	Bos indicus x Bos taurus	vertebrate	EnsemblVertebrates	Hybrid - Bos Taurus	bos_taurus_hybrid	UOA_Angus_1	GCA_003369685.2	2018-12-Ensembl/2019-03	2	true	main
 197152	134	0	0	8	12	3.0235516170000003	2596.0	Cloeon dipterum	invertebrate	RapidRelease	Cloeon dipterum	cloeon_dipterum_gca949628265v1	ieCloDipt1.1	GCA_949628265.1	ENS01	1	false	rapid_release
 2902605	131	0	0	3	2	1.278301967	480.0	Histoplasma ohiense	fungus	EnsemblFungi	Histoplasma capsulatum	histoplasma_capsulatum	GCA000170615v1	GCA_000170615.1	2005-09-21	1	true	main
 48193	131	0	0	5	19	6.451485489	1762.0	Mugil cephalus	vertebrate	RapidRelease	Mugil cephalus	mugil_cephalus_gca022458985v1	CIBA_Mcephalus_1.1	GCA_022458985.1	2022_11	1	false	rapid_release
@@ -512,8 +512,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 743375	117	0	13	2	2	5.247305189	3724.0	Polistes dominula	invertebrate	EnsemblMetazoa	Polistes dominula (European paper wasp, PdomPennStateAug2009)	polistes_dominula_gca001465965v1rs	Pdom_r1.2	GCA_001465965.1	Pdomr1v2.0	2	true	main
 568076	117	0	14	19	6	2.974473489	5091.0	Metarhizium robertsii	fungus	EnsemblFungi	Metarhizium robertsii	metarhizium_robertsii_gca_000591435	MR2010_11_27	GCA_000591435.1	2014-11-USDepartmentofAgriculture	2	true	main
 13146	117	2	4	4	4	5.129730644	3208.0	Melopsittacus undulatus	vertebrate	EnsemblVertebrates	Budgerigar	melopsittacus_undulatus	bMelUnd1.mat.Z	GCA_012275295.1	2020-05-Ensembl/2020-05	2	true	main
-3914	117	0	21	12	14	5.122173476	6601.0	Vigna angularis	plant	EnsemblPlants	Vigna angularis	vigna_angularis	Vigan1.1	GCA_001190045.1	2015-08-BUA/2015-08	1	true	main
 264483	117	3	0	48	4	1.558307965	5443.0	Phaffia rhodozyma	fungus	EnsemblFungi	Phaffia rhodozyma	phaffia_rhodozyma_gca_001007165	Xden1	GCA_001007165.2	2015-05-IPF	1	true	main
+3914	117	0	21	12	14	5.122173476	6601.0	Vigna angularis	plant	EnsemblPlants	Vigna angularis	vigna_angularis	Vigan1.1	GCA_001190045.1	2015-08-BUA/2015-08	1	true	main
 8267	117	0	63	3	6	8.542428195000001	7910.0	Hippoglossus hippoglossus	vertebrate	RapidRelease	Hippoglossus hippoglossus	hippoglossus_hippoglossus_gca009819705v1	fHipHip1.pri	GCA_009819705.1	ENS01	1	false	rapid_release
 591936	116	0	0	1	1	5.218409276	1372.5	Piliocolobus tephrosceles	vertebrate	EnsemblVertebrates	Ugandan red Colobus	piliocolobus_tephrosceles	ASM277652v2	GCA_002776525.2	2018-10-Ensembl/2020-03	1	true	main
 66913	116	0	9	9	9	26.742952103	8048.5	Ictalurus furcatus	vertebrate	RapidRelease	Ictalurus furcatus	ictalurus_furcatus_gca023375685v2	Billie_1.0	GCA_023375685.2	ENS01	1	false	rapid_release
@@ -554,8 +554,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 310571	104	5	13	15	10	7.332569429	7104.0	Epinephelus lanceolatus	vertebrate	RapidRelease	Epinephelus lanceolatus	epinephelus_lanceolatus_gca005281545v1	ASM528154v1	GCA_005281545.1	ENS01	1	false	rapid_release
 45157	103	0	4	11	11	1.29693609	3018.0	Cyanidioschyzon merolae	protist/other	EnsemblPlants	Cyanidioschyzon merolae	cyanidioschyzon_merolae	ASM9120v1	GCA_000091205.1	2019-12-NIG	1	true	main
 1316194	102	0	0	102	0	2.384352568	5397.0	Penicillium subrubescens	fungus	EnsemblFungi	Penicillium subrubescens str. CBS 132785	penicillium_subrubescens_gca_001908125	ASM190812v1	GCA_001908125.1	2017-01-CBSKNAWFungalBiodiversityCentreInstituteoftheRoyalNetherlandsAcademyofArtsandScience	1	true	main
-10047	102	0	17	12	33	7.638918772	6045.5	Meriones unguiculatus	vertebrate	EnsemblVertebrates	Mongolian gerbil	meriones_unguiculatus	MunDraft-v1.0	GCA_002204375.1	2018-12-Ensembl/2020-03	3	true	main
 303518	102	0	12	7	9	2.434076751	1349.5	Pundamilia nyererei	vertebrate	EnsemblVertebrates	Makobe Island cichlid	pundamilia_nyererei	PunNye1.0	GCA_000239375.1	2018-05-Ensembl/2018-07	1	true	main
+10047	102	0	17	12	33	7.638918772	6045.5	Meriones unguiculatus	vertebrate	EnsemblVertebrates	Mongolian gerbil	meriones_unguiculatus	MunDraft-v1.0	GCA_002204375.1	2018-12-Ensembl/2020-03	3	true	main
 337641	102	0	0	7	15	6.940539459	7410.5	Hemibagrus wyckioides	vertebrate	RapidRelease	Hemibagrus wyckioides	hemibagrus_wyckioides_gca019097595v1	SWU_Hwy_1.0	GCA_019097595.1	ENS01	1	false	rapid_release
 5127	101	0	20	9	7	1.4900534200000002	1676.0	Fusarium fujikuroi	fungus	EnsemblFungi	Fusarium fujikuroi	fusarium_fujikuroi	EF 1	GCA_000315255.1	2013-08-JGI	14	true	main
 4265	101	0	12	8	6	5.948972793	6239.0	Cynara cardunculus	plant	EnsemblPlants	Cynara cardunculus Scolymus 	cynara_cardunculus_gca001531365v2gb	CcrdV1.1	GCA_001531365.2	CcrdV1v1.0	1	true	main
@@ -582,8 +582,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 77166	91	0	27	6	9	1.653488266	2805.0	Dendroctonus ponderosae	invertebrate	EnsemblMetazoa	Dendroctonus ponderosae (Mountain pine beetle, FM_Combo_2020)	dendroctonus_ponderosae_gca020466585v2rs	Dpon_F_20191213v2	GCA_020466585.2	DponF20191213v2.0	2	true	main
 5643	91	0	0	11	1	1.180958772	630.0	Trametes cinnabarina	fungus	EnsemblFungi	Trametes cinnabarina str. BRFM137	trametes_cinnabarina_gca_000765035	BN946	GCA_000765035.1	2014-09-INRA_UMR1163_BCF	1	true	main
 47969	90	0	1	10	9	5.383392724	6759.0	Oreochromis aureus	vertebrate	EnsemblVertebrates	Blue tilapia	oreochromis_aureus	ZZ_aureus	GCA_013358895.1	2022-10-Ensembl/2022-10	2	true	main
-48849	89	0	66	5	9	4.859336122	658.0	Passer domesticus	vertebrate	RapidRelease	Passer domesticus	passer_domesticus	Passer_domesticus-1.0	GCA_001700915.1	ENS01	1	false	rapid_release
 8218	89	0	0	5	6	3.405472823	4339.0	Gymnodraco acuticeps	vertebrate	RapidRelease	Gymnodraco acuticeps	gymnodraco_acuticeps	fGymAcu1.1	GCA_902827175.1	ENS01	1	false	rapid_release
+48849	89	0	66	5	9	4.859336122	658.0	Passer domesticus	vertebrate	RapidRelease	Passer domesticus	passer_domesticus	Passer_domesticus-1.0	GCA_001700915.1	ENS01	1	false	rapid_release
 188791	89	0	0	4	4	6.887327237	6559.0	Channa maculata	vertebrate	RapidRelease	Channa maculata	channa_maculata_gca020496755v1	ASM2049675v1	GCA_020496755.1	ENS01	1	false	rapid_release
 3986	89	0	65	4	0	3.350190811	5575.0	Mercurialis annua	plant	RapidRelease	Mercurialis annua	mercurialis_annua_gca937616625v2	ddMerAnnu1.2	GCA_937616625.2	ENS01	1	false	rapid_release
 310915	89	0	10	6	18	8.111460462	10128.0	Pangasianodon hypophthalmus	vertebrate	RapidRelease	Pangasianodon hypophthalmus	pangasianodon_hypophthalmus_gca027358585v1	fPanHyp1.pri	GCA_027358585.1	ENS01	1	false	rapid_release
@@ -623,11 +623,11 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 104658	77	0	0	3	3	5.069312935	7273.0	Oryzias curvinotus	vertebrate	RapidRelease	Oryzias curvinotus	oryzias_curvinotus_gca023969325v1	ASM2396932v1	GCA_023969325.1	ENS01	1	false	rapid_release
 211835	76	0	0	4	4	5.070419666	8373.0	Lutjanus erythropterus	vertebrate	RapidRelease	Lutjanus erythropterus	lutjanus_erythropterus_gca020091685v1	ASM2009168v1	GCA_020091685.1	ENS01	1	false	rapid_release
 7291	76	0	2	7	13	2.27519024	6083.5	Drosophila albomicans	invertebrate	EnsemblMetazoa	Drosophila albomicans (Fruit fly, 15112-1751.03)	drosophila_albomicans_gca009650485v2rs	ASM965048v2	GCA_009650485.2	ASM965048v2.0	2	true	main
-356393	76	0	1	6	3	7.190571902	7116.0	Limnoperna fortunei	invertebrate	EnsemblMetazoa	Limnoperna fortunei (Golden mussel, reference)	limnoperna_fortunei_gca944474755v1	xbLimFort5.1	GCA_944474755.1	ENS01	3	true	main
 442651	76	384	1	4	4	0.962313626	1513.0	Hofstenia miamia	invertebrate	EnsemblMetazoa	Hofstenia miamia (Panther worm, MS-H3)	hofstenia_miamia	HmiaM1	GCA_004352715.1	HmiaM1.0	1	true	main
+356393	76	0	1	6	3	7.190571902	7116.0	Limnoperna fortunei	invertebrate	EnsemblMetazoa	Limnoperna fortunei (Golden mussel, reference)	limnoperna_fortunei_gca944474755v1	xbLimFort5.1	GCA_944474755.1	ENS01	3	true	main
 5384	75	0	0	65	3	1.854061047	7044.0	Suillus luteus	fungus	EnsemblFungi	Suillus luteus UH-Slu-Lm8-n1	suillus_luteus_uh_slu_lm8_n1_gca_000827255	Suilu1	GCA_000827255.1	2015-02-DOEJointGenomeInstitute	1	true	main
-46745	75	0	0	10	33	9.943808089000001	7113.0	Galaxea fascicularis	invertebrate	RapidRelease	Galaxea fascicularis	galaxea_fascicularis_gca948470475v1	jaGalFasc40.1	GCA_948470475.1	BRK01	1	false	rapid_release
 50023	75	0	8	16	5	2.036618336	6974.0	Panonychus citri	invertebrate	EnsemblMetazoa	Panonychus citri (Citrus red mite, SS)	panonychus_citri_gca014898815v1rs	ASM1489881v1	GCA_014898815.1	ASM1489881v1.0	2	true	main
+46745	75	0	0	10	33	9.943808089000001	7113.0	Galaxea fascicularis	invertebrate	RapidRelease	Galaxea fascicularis	galaxea_fascicularis_gca948470475v1	jaGalFasc40.1	GCA_948470475.1	BRK01	1	false	rapid_release
 5016	75	0	2	6	1	1.371488191	3592.0	Bipolaris maydis	fungus	EnsemblFungi	Bipolaris maydis C5	bipolaris_maydis_c5_gca_000338975	CocheC5_3	GCA_000338975.1	2013-02-JGI	2	true	main
 5963	75	0	1	1	1	3.2071764380000003	3700.0	Stentor coeruleus	protist/other	EnsemblProtists	Stentor coeruleus (GCA_001970955.1)	stentor_coeruleus_gca_001970955	ASM197095v1	GCA_001970955.1	2017-02-ENA	1	true	main
 7048	74	0	8	12	10	2.250324898	7882.0	Sitophilus oryzae	invertebrate	EnsemblMetazoa	Sitophilus oryzae (Rice weevil)	sitophilus_oryzae_gca002938485v2rs	Soryzae_2.0	GCA_002938485.2	Soryzae2v0.0	2	true	main
@@ -686,19 +686,19 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 9601	61	103	22	8	8	8.711011136	8534.0	Pongo abelii	vertebrate	EnsemblVertebrates	Sumatran orangutan	pongo_abelii	Susie_PABv2	GCA_002880775.3	2020-10-Ensembl/2021-01	2	true	main
 79690	61	0	0	2	1	11.487916264	18468.0	Hypanus sabinus	vertebrate	RapidRelease	Hypanus sabinus	hypanus_sabinus_gca030144855v1	sHypSab1.hap1	GCA_030144855.1	ENS01	1	false	rapid_release
 208348	60	0	19	6	2	2.7333098490000003	8202.0	Puccinia triticina	fungus	EnsemblFungi	Puccinia triticina - GCA_000151525.2	puccinia_triticina	GCA000151525v2	GCA_000151525.2	VEuPathDB-2016-06-06	1	true	main
-8467	60	0	0	11	8	4.301633585	7580.5	Caretta caretta	vertebrate	RapidRelease	Caretta caretta	caretta_caretta_gca023653815v1	GSC_CCare_1.0	GCA_023653815.1	ENS01	1	false	rapid_release
 83444	60	0	0	2	3	7.177538726000001	10690.0	Avena sterilis	plant	EnsemblPlants	Avena sterilis TN4	avena_sterilis_gca947313515v1cm	Asterilis_TN4_v1.0	GCA_947313515.1	GCA947313515v1.0	2	true	main
+8467	60	0	0	11	8	4.301633585	7580.5	Caretta caretta	vertebrate	RapidRelease	Caretta caretta	caretta_caretta_gca023653815v1	GSC_CCare_1.0	GCA_023653815.1	ENS01	1	false	rapid_release
 1144522	60	0	7	3	0	7.248423870000001	4700.5	Tritrichomonas foetus	protist/other	EnsemblProtists	Tritrichomonas foetus str. K (GCA_001839685.1)	tritrichomonas_foetus_gca_001839685	ASM183968v1	GCA_001839685.1	2016-11-ENA	1	true	main
 8018	59	1	17	5	21	5.794434054000001	8343.0	Oncorhynchus keta	vertebrate	RapidRelease	Oncorhynchus keta	oncorhynchus_keta_gca023373465v1	Oket_V2	GCA_023373465.1	ENS01	1	false	rapid_release
-34632	59	0	1	8	2	1.4685658110000002	1109.0	Rhipicephalus sanguineus	invertebrate	EnsemblMetazoa	Rhipicephalus sanguineus (Brown dog tick, Rsan-2018)	rhipicephalus_sanguineus_gca013339695v2rs	BIME_Rsan_1.4	GCA_013339695.2	BIMERsan1v4.0	3	true	main
 1437190	59	0	0	2	9	1.523358594	2592.0	Osmia bicornis	invertebrate	RapidRelease	Osmia bicornis bicornis	osmia_bicornis_gca907164935v1	iOsmBic2.1	GCA_907164935.1	ENS01	2	false	rapid_release
+34632	59	0	1	8	2	1.4685658110000002	1109.0	Rhipicephalus sanguineus	invertebrate	EnsemblMetazoa	Rhipicephalus sanguineus (Brown dog tick, Rsan-2018)	rhipicephalus_sanguineus_gca013339695v2rs	BIME_Rsan_1.4	GCA_013339695.2	BIMERsan1v4.0	3	true	main
 61622	59	0	0	8	11	6.155443102	6589.0	Rhinopithecus roxellana	vertebrate	EnsemblVertebrates	Golden snub-nosed monkey	rhinopithecus_roxellana	Rrox_v1	GCA_000769185.1	2017-08-Ensembl/2020-03	1	true	main
 31870	59	0	0	14	2	1.368384757	865.0	Colletotrichum graminicola	fungus	EnsemblFungi	Colletotrichum graminicola	colletotrichum_graminicola	C_graminicola_M1_001_V1	GCA_000149035.1	2011-11-Broad	1	true	main
 72019	59	0	3	7	3	0.6140613930000001	1694.0	Sphaeroforma arctica	protist/other	EnsemblProtists	Sphaeroforma arctica JP610 (GCA_001186125.1)	sphaeroforma_arctica_jp610_gca_001186125	Spha_arctica_JP610_V1	GCA_001186125.1	2015-08-ENA	1	true	main
 63787	59	0	656	2	48	2.73008607	5930.0	Kalanchoe fedtschenkoi	plant	EnsemblPlants	Kalanchoe fedtschenkoi	kalanchoe_fedtschenkoi	K_fedtschenkoi_M2_v1	GCA_002312845.1	2020-04-v1.0/2020-04	1	true	main
 38448	59	0	4	6	0	1.853275304	7262.0	Monilinia fructicola	fungus	EnsemblFungi	Monilinia fructicola str. Mfrc123	monilinia_fructicola_gca_008692225	ASM869222v1	GCA_008692225.1	2019-12-UniBaUnivpm	1	true	main
-4781	59	0	8	3	0	3.811892595	8802.0	Plasmopara halstedii	protist/other	EnsemblProtists	Plasmopara halstedii (GCA_900000015.1)	plasmopara_halstedii_gca_900000015	Plasmopara halstedii genome	GCA_900000015.1	2016-06-ENA	1	true	main
 39395	59	0	13	5	8	1.5353733010000001	5009.0	Cancer borealis	invertebrate	RapidRelease	Cancer borealis	cancer_borealis_gca036785275v1	qmCanBore1_p1.0	GCA_036785275.1	ENS01	1	false	rapid_release
+4781	59	0	8	3	0	3.811892595	8802.0	Plasmopara halstedii	protist/other	EnsemblProtists	Plasmopara halstedii (GCA_900000015.1)	plasmopara_halstedii_gca_900000015	Plasmopara halstedii genome	GCA_900000015.1	2016-06-ENA	1	true	main
 93162	59	0	0	2	2	1.6869207750000002	3244.0	Marmota flaviventris	vertebrate	RapidRelease	Marmota flaviventris	marmota_flaviventris	GSC_YBM_2.0	GCA_003676075.2	ENS01	1	false	rapid_release
 88015	58	0	0	5	3	1.5778280260000002	2499.5	Eurytemora affinis	invertebrate	RapidRelease	Eurytemora affinis	eurytemora_affinis_gca000591075v2rs	Eaff_2.0	GCA_000591075.2	Eaff2v0.0	1	false	rapid_release
 58824	58	0	62	9	10	2.273948895	6624.5	Plodia interpunctella	invertebrate	EnsemblMetazoa	Plodia interpunctella (Indianmeal moth, USDA-ARS_2022_Savannah)	plodia_interpunctella_gca027563975v2rs	ilPloInte3.2	GCA_027563975.2	ilPloInte3v2.0	3	true	main
@@ -722,24 +722,24 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 5804	55	0	0	2	2	1.6911992800000002	5155.0	Eimeria maxima	protist/other	EnsemblProtists	Eimeria maxima str. Weybridge (GCA_000499605.1)	eimeria_maxima_gca_000499605	EMW001	GCA_000499605.1	2015-09-ENA	1	true	main
 6465	55	0	0	5	8	2.064409103	5501.0	Patella vulgata	invertebrate	EnsemblMetazoa	Patella vulgata (Common limpet)	patella_vulgata_gca932274485v2rs	xgPatVulg1.2	GCA_932274485.2	xgPatVulg1v2.0	4	true	main
 51062	55	0	2	7	16	8.336887006000001	8017.0	Porites lutea	invertebrate	RapidRelease	Porites lutea	porites_lutea_gca958299795v1	jaPorLute2.1	GCA_958299795.1	ENS01	2	false	rapid_release
-240159	55	0	1	4	9	3.521956791	7047.0	Collichthys lucidus	vertebrate	RapidRelease	Collichthys lucidus	collichthys_lucidus_gca004119915v2	ASM411991v2	GCA_004119915.2	ENS01	1	false	rapid_release
 9315	55	0	319	8	10	2.9267543320000002	4251.0	Notamacropus eugenii	vertebrate	EnsemblVertebrates	Wallaby	notamacropus_eugenii	Meug_1.0	GCA_000004035.1	2009-02-Ensembl/2010-05	2	true	main
+240159	55	0	1	4	9	3.521956791	7047.0	Collichthys lucidus	vertebrate	RapidRelease	Collichthys lucidus	collichthys_lucidus_gca004119915v2	ASM411991v2	GCA_004119915.2	ENS01	1	false	rapid_release
 39758	55	0	2	5	7	3.2917837010000004	7865.0	Mayetiola destructor	invertebrate	EnsemblMetazoa	Mayetiola destructor (Hessian fly, Kansas Great Plain)	mayetiola_destructor	Mdes_1.0	GCA_000149185.1	OGS1.0	1	true	main
 81056	55	0	0	18	4	1.081084439	3416.0	Wolfiporia cocos	fungus	EnsemblFungi	Wolfiporia cocos MD-104 SS10	wolfiporia_cocos_md_104_ss10_gca_000344635	Wolco1	GCA_000344635.1	2017-09-DOEJointGenomeInstitute	1	true	main
-37344	55	0	0	6	5	2.7977700690000002	16236.0	Athalia rosae	invertebrate	EnsemblMetazoa	Athalia rosae (Coleseed sawfly, reference)	athalia_rosae_gca917208135v1	iyAthRosa1.1	GCA_917208135.1	ENS01	4	true	main
 69332	55	0	0	6	8	3.6243016580000003	9874.0	Chara braunii	plant	EnsemblPlants	Chara braunii	chara_braunii	Cbr_1.0	GCA_003427395.1	2018-10-KanazawaUniversity/2018-10	1	true	main
+37344	55	0	0	6	5	2.7977700690000002	16236.0	Athalia rosae	invertebrate	EnsemblMetazoa	Athalia rosae (Coleseed sawfly, reference)	athalia_rosae_gca917208135v1	iyAthRosa1.1	GCA_917208135.1	ENS01	4	true	main
 67680	54	0	0	12	0	0.8241306190000001	1013.0	Anncaliia algerae	fungus	EnsemblFungi	Anncaliia algerae PRA339	anncaliia_algerae_pra339_gca_000385875	Annc_alge_insect_USDA_JJB_V2	GCA_000385875.2	2014-05-BroadInstitute	2	true	main
-1859096	54	0	0	5	0	0.576596654	1835.5	Cryptococcus deuterogattii	fungus	EnsemblFungi	Cryptococcus gattii VGII R265	cryptococcus_gattii_vgii_r265_gca_000149475	CNB2	GCA_000149475.3	2015-08-BroadInstitute	8	true	main
 2052682	54	0	0	4	0	1.073945131	4327.5	Globisporangium ultimum	protist/other	EnsemblProtists	Globisporangium ultimum DAOM BR144 - GCA_000143045.1	globisporangium_ultimum	GCA000143045v1	GCA_000143045.1	VEuPathDB-2016-03-02	2	true	main
+1859096	54	0	0	5	0	0.576596654	1835.5	Cryptococcus deuterogattii	fungus	EnsemblFungi	Cryptococcus gattii VGII R265	cryptococcus_gattii_vgii_r265_gca_000149475	CNB2	GCA_000149475.3	2015-08-BroadInstitute	8	true	main
 283909	54	0	0	6	15	1.929487281	9185.5	Capitella teleta	invertebrate	EnsemblMetazoa	Capitella teleta (Bristle worm)	capitella_teleta	Capitella teleta v1.0	GCA_000328365.1	EXT_Community_01	1	true	main
 27288	54	0	13	8	18	0.211545859	648.5	Naumovozyma castellii	fungus	EnsemblFungi	Naumovozyma castellii CBS 4309	naumovozyma_castellii_cbs_4309_gca_000237345	ASM23734v1	GCA_000237345.1	2015-02-WolfeLaboratorySmurfitInstituteofGeneticsTrinityCollegeDublin	1	true	main
 47314	54	0	0	4	7	1.323642814	2915.5	Drosophila novamexicana	invertebrate	EnsemblMetazoa	Drosophila novamexicana (Pomace flies, 15010-1031.04,08,12)	drosophila_novamexicana_gca003285875v3rs	DnovRS2.1	GCA_003285875.3	DnovRS2v1.0	1	true	main
 143948	54	0	0	6	3	1.762668455	4915.0	Diuraphis noxia	invertebrate	EnsemblMetazoa	Diuraphis noxia (Russian wheat aphid, RWA2)	diuraphis_noxia_gca001186385v1	Dnoxia_1.0	GCA_001186385.1	Dnoxia1v0.0	2	true	main
 80833	54	0	0	10	5	7.652190636	9464.0	Tridacna crocea	invertebrate	RapidRelease	Tridacna crocea	tridacna_crocea_gca943736015v1	xbTriCroc3.1	GCA_943736015.1	ENS01	1	false	rapid_release
 5365	54	0	0	28	9	1.188245326	4478.0	Lentinus tigrinus	fungus	EnsemblFungi	Lentinus tigrinus ALCF2SS1-6	lentinus_tigrinus_alcf2ss1_6_gca_003813205	Lenti6_1	GCA_003813205.1	2019-06-DOEJointGenomeInstitute	2	true	main
-34773	53	0	1	7	9	4.488870215	7751.0	Alosa sapidissima	vertebrate	RapidRelease	Alosa sapidissima	alosa_sapidissima_gca018492685v1	fAloSap1.pri	GCA_018492685.1	ENS01	1	false	rapid_release
-36080	53	0	91	27	1	0.869395608	3685.0	Mucor circinelloides	fungus	EnsemblFungi	Mucor circinelloides 1006PhL	mucor_circinelloides_1006phl_gca_000401635	Muco_sp_1006Ph_V1	GCA_000401635.1	2013-06-BroadInstitute	1	true	main
 176066	53	0	0	1	11	4.558870671	5951.0	Myiopsitta monachus	vertebrate	RapidRelease	Myiopsitta monachus	myiopsitta_monachus_gca017639245v1	MMon_1.0	GCA_017639245.1	ENS01	1	false	rapid_release
+36080	53	0	91	27	1	0.869395608	3685.0	Mucor circinelloides	fungus	EnsemblFungi	Mucor circinelloides 1006PhL	mucor_circinelloides_1006phl_gca_000401635	Muco_sp_1006Ph_V1	GCA_000401635.1	2013-06-BroadInstitute	1	true	main
+34773	53	0	1	7	9	4.488870215	7751.0	Alosa sapidissima	vertebrate	RapidRelease	Alosa sapidissima	alosa_sapidissima_gca018492685v1	fAloSap1.pri	GCA_018492685.1	ENS01	1	false	rapid_release
 137520	53	0	12	2	2	2.542792308	3521.0	Hypomesus transpacificus	vertebrate	RapidRelease	Hypomesus transpacificus	hypomesus_transpacificus_gca021917145v1	fHypTra1	GCA_021917145.1	ENS01	1	false	rapid_release
 43150	52	0	2	3	4	0.43222716000000005	640.0	Hirundo rustica	vertebrate	RapidRelease	Hirundo rustica	hirundo_rustica_gca015227805v1	bHirRus1.pri	GCA_015227805.1	2021_02	2	false	rapid_release
 63405	52	0	0	4	0	1.110590907	6893.5	Microsporum canis	fungus	EnsemblFungi	Microsporum canis CBS 113480	microsporum_canis_cbs_113480_gca_000151145	ASM15114v1	GCA_000151145.1	2010-06-BroadInstitute	1	true	main
@@ -751,8 +751,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 9749	51	0	0	3	6	3.594232104	4656.0	Delphinapterus leucas	vertebrate	EnsemblVertebrates	Beluga whale	delphinapterus_leucas	ASM228892v3	GCA_002288925.3	2019-10-Ensembl/2019-10	3	true	main
 157072	51	0	0	3	0	4.235348416	6662.0	Aphanomyces invadans	protist/other	EnsemblProtists	Aphanomyces invadans (GCA_003546525.1)	aphanomyces_invadans_gca_003546525	inv_NJM0002	GCA_003546525.1	2019-01-ENA	2	true	main
 80970	51	0	30	4	14	5.250722147	4899.0	Amphiprion clarkii	vertebrate	RapidRelease	Amphiprion clarkii	amphiprion_clarkii_gca027123335v1	OIST_Acla_v1	GCA_027123335.1	ENS01	1	false	rapid_release
-1606681	50	0	0	2	9	3.287335521	6346.5	Puntigrus tetrazona	vertebrate	RapidRelease	Puntigrus tetrazona	puntigrus_tetrazona_gca018831695v1	ASM1883169v1	GCA_018831695.1	ENS01	1	false	rapid_release
 33203	50	0	0	6	1	1.340167377	9488.5	Purpureocillium lilacinum	fungus	EnsemblFungi	Purpureocillium lilacinum	purpureocillium_lilacinum_gca_001653205	ASM165320v1	GCA_001653205.1	2016-06-TheInstituteofVegetablesandFlowersCAAS	3	true	main
+1606681	50	0	0	2	9	3.287335521	6346.5	Puntigrus tetrazona	vertebrate	RapidRelease	Puntigrus tetrazona	puntigrus_tetrazona_gca018831695v1	ASM1883169v1	GCA_018831695.1	ENS01	1	false	rapid_release
 45130	50	0	7	23	2	1.8810512080000001	6796.0	Bipolaris sorokiniana	fungus	EnsemblFungi	Bipolaris sorokiniana ND90Pr	bipolaris_sorokiniana_nd90pr_gca_000338995	Cocsa1	GCA_000338995.1	2013-02-JGI	1	true	main
 30066	50	0	0	5	5	1.52466367	3371.0	Anopheles merus	invertebrate	EnsemblMetazoa	Anopheles merus (Mosquito, MAF)	anopheles_merus	AmerM2	GCA_000473845.2	AmerM2.10	1	true	main
 47428	50	0	0	4	11	1.83154414	8868.0	Armillaria ostoyae	fungus	EnsemblFungi	Armillaria ostoyae	armillaria_ostoyae_gca_900157425	version 2	GCA_900157425.1	2017-09-TechnischeUniversitatMunchenWZW	1	true	main
@@ -775,10 +775,10 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 161469	47	0	3	2	44	3.7259099150000003	7907.0	Phyllopteryx taeniolatus	vertebrate	RapidRelease	Phyllopteryx taeniolatus	phyllopteryx_taeniolatus_gca024500385v1	UOR_Ptae_1.2	GCA_024500385.1	ENS01	1	false	rapid_release
 9244	47	0	2	2	15	3.519198106	6768.0	Calypte anna	vertebrate	RapidRelease	Calypte anna	calypte_anna_gca003957555v2	bCalAnn1_v1.p	GCA_003957555.2	ENS01	1	false	rapid_release
 8884	47	0	0	2	2	0.48515166200000004	608.0	Oxyura jamaicensis	vertebrate	RapidRelease	Oxyura jamaicensis	oxyura_jamaicensis_gca011077185v1	BPBGC_Ojam_1.0	GCA_011077185.1	ENS01	1	false	rapid_release
-53485	46	0	56	3	24	1.7357379940000002	1330.5	Pyrenophora teres	fungus	EnsemblFungi	Pyrenophora teres	pyrenophora_teres	PyrTer_1.0	GCA_000166005.1	2010-12-ACNFP	8	true	main
 32507	46	0	7	3	1	0.803587265	593.5	Neolamprologus brichardi	vertebrate	EnsemblVertebrates	Lyretail cichlid	neolamprologus_brichardi	NeoBri1.0	GCA_000239395.1	2018-05-Ensembl/2018-07	1	true	main
-101497	46	0	0	3	4	2.2556703750000002	2291.5	Notothenia rossii	vertebrate	RapidRelease	Notothenia rossii	notothenia_rossii_gca949606895v1	fNotRos5.1	GCA_949606895.1	ENS01	1	false	rapid_release
+53485	46	0	56	3	24	1.7357379940000002	1330.5	Pyrenophora teres	fungus	EnsemblFungi	Pyrenophora teres	pyrenophora_teres	PyrTer_1.0	GCA_000166005.1	2010-12-ACNFP	8	true	main
 82508	46	0	0	5	2	0.766307195	5177.5	Trichosporon asahii	fungus	EnsemblFungi	Trichosporon asahii var. asahii CBS 8904	trichosporon_asahii_var_asahii_cbs_8904_gca_000299215	ASM29921v2	GCA_000299215.2	2013-01-BeijingMilitaryCommandGeneralHospitalofPLAChina	2	true	main
+101497	46	0	0	3	4	2.2556703750000002	2291.5	Notothenia rossii	vertebrate	RapidRelease	Notothenia rossii	notothenia_rossii_gca949606895v1	fNotRos5.1	GCA_949606895.1	ENS01	1	false	rapid_release
 45834	46	0	7	6	6	1.470681063	2184.0	Solanum dulcamara	plant	RapidRelease	Solanum dulcamara	solanum_dulcamara_gca947179165v2	daSolDulc1.2	GCA_947179165.2	ENS01	1	false	rapid_release
 1026970	46	0	63	7	6	1.935712196	3602.5	Nannospalax galili	vertebrate	EnsemblVertebrates	Upper Galilee mountains blind mole rat	nannospalax_galili	S.galili_v1.0	GCA_000622305.1	2016-10-ensembl/2020-03	1	true	main
 82310	46	0	0	39	1	0.949266299	4084.0	Phlebiopsis gigantea	fungus	EnsemblFungi	Phlebiopsis gigantea 11061_1 CR5-6	phlebiopsis_gigantea_11061_1_cr5_6_gca_000832265	Phlgi1	GCA_000832265.1	2015-02-DOEJointGenomeInstitute	1	true	main
@@ -790,8 +790,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 2607531	45	0	0	4	10	2.977762652	7008.0	Octopus sinensis	invertebrate	EnsemblMetazoa	Octopus sinensis (East Asian common octopus)	octopus_sinensis_gca006345805v1	ASM634580v1	GCA_006345805.1	GCA006345805v1.0	2	true	main
 90069	44	0	1	2	1	2.798260612	5103.0	Solea solea	vertebrate	RapidRelease	Solea solea	solea_solea_gca958295425v1	fSolSol10.1	GCA_958295425.1	ENS01	1	false	rapid_release
 7396	44	0	0	5	4	2.8552354970000002	10728.0	Glossina fuscipes	invertebrate	EnsemblMetazoa	Glossina fuscipes (Tsetse fly, IAEA_lab_2018)	glossina_fuscipes	Yale_Gfus_2	GCA_014805625.1	YaleGfus2.0	1	true	main
-5580	44	0	0	7	0	0.826691896	5095.5	Aureobasidium pullulans	fungus	EnsemblFungi	Aureobasidium pullulans	aureobasidium_pullulans_gca_004917755	ASM491775v1	GCA_004917755.1	2019-09-BiotechnicalFacultyUniversityofLjubljana	49	true	main
 306554	44	0	0	11	0	1.6981544160000002	6792.5	Colletotrichum nymphaeae	fungus	EnsemblFungi	Colletotrichum nymphaeae SA-01	colletotrichum_nymphaeae_sa_01_gca_001563115	CNYM01	GCA_001563115.1	2016-03-UniversidaddeSalamanca	1	true	main
+5580	44	0	0	7	0	0.826691896	5095.5	Aureobasidium pullulans	fungus	EnsemblFungi	Aureobasidium pullulans	aureobasidium_pullulans_gca_004917755	ASM491775v1	GCA_004917755.1	2019-09-BiotechnicalFacultyUniversityofLjubljana	49	true	main
 381046	44	0	0	4	1	0.5947315430000001	4683.5	Lachancea thermotolerans	fungus	EnsemblFungi	Lachancea thermotolerans CBS 6340	lachancea_thermotolerans_cbs_6340_gca_000142805	ASM14280v1	GCA_000142805.1	2015-02-GenolevuresConsortium	1	true	main
 86515	44	0	2	4	2	2.765579625	3365.0	Heliopora coerulea	invertebrate	RapidRelease	Heliopora coerulea	heliopora_coerulea_gca030142905v1	ASM3014290v1	GCA_030142905.1	ENS01	1	false	rapid_release
 212925	44	0	0	6	7	2.129043159	6869.0	Euphorbia lathyris	plant	RapidRelease	Euphorbia lathyris	euphorbia_lathyris_gca963576675v1	ddEupLath1.1	GCA_963576675.1	ENS01	1	false	rapid_release
@@ -813,12 +813,12 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 4897	42	0	7	5	3	0.33581922000000003	1339.5	Schizosaccharomyces japonicus	fungus	EnsemblFungi	Schizosaccharomyces japonicus	schizosaccharomyces_japonicus	SJ5	GCA_000149845.2	2013-08-Broad	1	true	main
 53275	42	0	0	3	4	3.1770782150000003	7286.5	Rhizomys pruinosus	vertebrate	RapidRelease	Rhizomys pruinosus	rhizomys_pruinosus	RhiPru_1.0	GCA_009823505.1	ENS01	1	false	rapid_release
 194366	42	0	31	4	8	3.307791518	8169.0	Culter alburnus	vertebrate	RapidRelease	Culter alburnus	culter_alburnus_gca009869775v1	ASM986977v1	GCA_009869775.1	ENS01	1	false	rapid_release
-29920	41	0	0	9	0	1.9426530180000001	8025.0	Phytophthora cactorum	protist/other	EnsemblProtists	Phytophthora cactorum str. 10300 (GCA_003287315.1)	phytophthora_cactorum_gca_003287315	Pcac_10300_v1	GCA_003287315.1	2018-07-ENA	1	true	main
 6185	41	0	8	5	9	1.143638406	4336.0	Schistosoma haematobium	invertebrate	EnsemblMetazoa	Schistosoma haematobium (Urinary bloodfluke)	schistosoma_haematobium_gca000699445v3rs	UoM_Shae.V3	GCA_000699445.3	UoMShaevV3.0	2	true	main
-30608	41	12456	15	6	11	5.548008187000001	2395.0	Microcebus murinus	vertebrate	EnsemblVertebrates	Mouse Lemur	microcebus_murinus	Mmur_3.0	GCA_000165445.3	2017-08-Ensembl/2020-03	1	true	main
+29920	41	0	0	9	0	1.9426530180000001	8025.0	Phytophthora cactorum	protist/other	EnsemblProtists	Phytophthora cactorum str. 10300 (GCA_003287315.1)	phytophthora_cactorum_gca_003287315	Pcac_10300_v1	GCA_003287315.1	2018-07-ENA	1	true	main
 54602	41	0	0	3	2	4.131947154000001	7705.0	Macaca thibetana	vertebrate	RapidRelease	Macaca thibetana thibetana	macaca_thibetana_gca024542745v1	ASM2454274v1	GCA_024542745.1	ENS01	1	false	rapid_release
-5037	41	0	4	5	2	0.808862414	3330.0	Histoplasma capsulatum	fungus	EnsemblFungi	Histoplasma capsulatum var. duboisii H88	histoplasma_capsulatum_h88_gca_000151005	ASM15100v2	GCA_000151005.2	2011-03-BroadInstitute	3	true	main
+30608	41	12456	15	6	11	5.548008187000001	2395.0	Microcebus murinus	vertebrate	EnsemblVertebrates	Mouse Lemur	microcebus_murinus	Mmur_3.0	GCA_000165445.3	2017-08-Ensembl/2020-03	1	true	main
 156563	41	0	3	3	5	1.649349441	5653.0	Cyanistes caeruleus	vertebrate	EnsemblVertebrates	Blue tit	cyanistes_caeruleus	cyaCae2	GCA_002901205.1	2018-10-Ensembl/2020-03	1	true	main
+5037	41	0	4	5	2	0.808862414	3330.0	Histoplasma capsulatum	fungus	EnsemblFungi	Histoplasma capsulatum var. duboisii H88	histoplasma_capsulatum_h88_gca_000151005	ASM15100v2	GCA_000151005.2	2011-03-BroadInstitute	3	true	main
 103775	40	0	0	2	3	4.215160861	9002.0	Drosophila gunungcola	invertebrate	EnsemblMetazoa	Drosophila gunungcola (Fruit fly, Sukarami)	drosophila_gunungcola_gca025200985v1rs	Dgunungcola_SK_2	GCA_025200985.1	DgunungcolaSK2.0	2	true	main
 4846	40	0	0	6	2	0.641254725	785.0	Rhizopus stolonifer	fungus	EnsemblFungi	Rhizopus stolonifer	rhizopus_stolonifer_gca_003325415	Rstol_CA	GCA_003325415.1	2018-08-UniversityofCaliforniaRiverside	1	true	main
 5147	40	0	0	5	4	0.48249580300000006	1106.0	Sordaria macrospora	fungus	EnsemblFungi	Sordaria macrospora	sordaria_macrospora_gca_008692325	ASM869232v1	GCA_008692325.1	2020-01-RuhrUniversityBochum	2	true	main
@@ -826,15 +826,15 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 9049	39	0	13	4	4	3.216589722	5612.0	Pavo cristatus	vertebrate	EnsemblVertebrates	Indian peafowl	pavo_cristatus	AIIM_Pcri_1.0	GCA_005519975.1	2019-07-Ensembl/2019-09	1	true	main
 879819	39	0	0	3	0	0.6213309810000001	3028.0	Cutaneotrichosporon oleaginosum	fungus	EnsemblFungi	Cutaneotrichosporon oleaginosum str. IBC0246	cutaneotrichosporon_oleaginosum_gca_001027345	Triol1	GCA_001027345.1	2016-06-DOEJointGenomeInstitute	2	true	main
 7764	39	0	55	4	13	2.81222479	6169.0	Eptatretus burgeri	vertebrate	EnsemblVertebrates	Hagfish	eptatretus_burgeri	Eburgeri_3.2	GCA_900186335.2	2017-10-Ensembl/2018-06	1	true	main
-264951	39	0	1	4	0	0.605919918	1041.0	Paecilomyces variotii	fungus	EnsemblFungi	Byssochlamys spectabilis str. CBS 101075	byssochlamys_spectabilis_gca_004022145	Paevar1	GCA_004022145.1	2019-01-DOEJointGenomeInstitute	2	true	main
 310453	39	0	0	4	1	1.0833219	6553.0	Neofusicoccum parvum	fungus	EnsemblFungi	Neofusicoccum parvum UCRNP2	neofusicoccum_parvum_ucrnp2_gca_000385595	UCRNP2V3	GCA_000385595.1	2013-05-UCDavis	1	true	main
+264951	39	0	1	4	0	0.605919918	1041.0	Paecilomyces variotii	fungus	EnsemblFungi	Byssochlamys spectabilis str. CBS 101075	byssochlamys_spectabilis_gca_004022145	Paevar1	GCA_004022145.1	2019-01-DOEJointGenomeInstitute	2	true	main
 4796	39	0	3	5	0	2.565481331	10845.0	Phytophthora palmivora	protist/other	EnsemblProtists	Phytophthora palmivora var. palmivora str. sbr112.9 (GCA_002911725.1)	phytophthora_palmivora_var_palmivora_gca_002911725	ASM291172v1	GCA_002911725.1	2018-03-ENA	1	true	main
 49012	39	0	0	7	3	0.8425333570000001	8035.0	Sporisorium scitamineum	fungus	EnsemblFungi	Sporisorium scitamineum str. Ssc1	sporisorium_scitamineum_gca_900002365	ASM90000236v1	GCA_900002365.1	2016-03-InstituteofBioinformaticsandSystemsBiology	1	true	main
 35936	38	0	0	6	6	2.102857209	6667.5	Lablab purpureus	plant	EnsemblPlants	Lablab purpureus Natoba	lablab_purpureus_gca030347555v1cm	ILRI_Lpur	GCA_030347555.1	ILRILpur.0	1	true	main
 6604	38	0	0	4	10	3.944512135	18765.0	Mya arenaria	invertebrate	EnsemblMetazoa	Mya arenaria (Soft-shell clam, MELC-2E11)	mya_arenaria_gca026914265v1rs	ASM2691426v1	GCA_026914265.1	ASM2691426v1.0	2	true	main
 34570	38	0	1	4	2	5.790909731	16484.0	Sepioteuthis lessoniana	invertebrate	RapidRelease	Sepioteuthis lessoniana	sepioteuthis_lessoniana_gca963585895v1	xcSepLess1.1	GCA_963585895.1	ENS01	1	false	rapid_release
-35523	38	0	9	3	2	0.7807153170000001	1695.5	Daphnia pulicaria	invertebrate	EnsemblMetazoa	Daphnia pulicaria (Water flea, SC F1-1A)	daphnia_pulicaria_gca021234035v2rs	SC_F0_13B	GCA_021234035.2	SCF013B.0	2	true	main
 36190	38	0	1	2	12	1.56781494	4357.5	Chaenocephalus aceratus	vertebrate	RapidRelease	Chaenocephalus aceratus	chaenocephalus_aceratus_gca023974075v1	KU_Ca_2.0	GCA_023974075.1	ENS01	1	false	rapid_release
+35523	38	0	9	3	2	0.7807153170000001	1695.5	Daphnia pulicaria	invertebrate	EnsemblMetazoa	Daphnia pulicaria (Water flea, SC F1-1A)	daphnia_pulicaria_gca021234035v2rs	SC_F0_13B	GCA_021234035.2	SCF013B.0	2	true	main
 1676925	38	0	0	2	15	2.6904325420000004	4637.5	Paramormyrops kingsleyae	vertebrate	EnsemblVertebrates	Paramormyrops kingsleyae	paramormyrops_kingsleyae	PKINGS_0.1	GCA_002872115.1	2018-05-Ensembl/2020-03	1	true	main
 5039	38	0	0	1	0	0.721317822	1661.0	Blastomyces dermatitidis	fungus	EnsemblFungi	Blastomyces dermatitidis ER-3	blastomyces_dermatitidis_er_3_gca_000003525	BD_ER3_V1	GCA_000003525.2	2016-06-BroadInstitute	3	true	main
 154017	38	0	0	7	6	1.576559198	8553.5	Plagiodera versicolora	invertebrate	RapidRelease	Plagiodera versicolora	plagiodera_versicolora_gca963584125v1	icPlaVers1.1	GCA_963584125.1	ENS01	1	false	rapid_release
@@ -844,8 +844,8 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 2747968	37	0	2	31	0	1.053605342	7717.0	Fusarium vanettenii	fungus	EnsemblFungi	Fusarium vanettenii 77-13-4	fusarium_solani	v2.0	GCA_000151355.1	2.0	1	true	main
 161013	37	0	1	5	3	1.763902799	8569.0	Thrips palmi	invertebrate	EnsemblMetazoa	Thrips palmi (Melon Thrips, BJ-2018)	thrips_palmi_gca012932325v1rs	TpBJ_2018v1	GCA_012932325.1	TpBJ2018v1.0	2	true	main
 1735272	37	0	0	1	1	2.2076600930000003	6148.0	Gigantopelta aegis	invertebrate	EnsemblMetazoa	Gigantopelta aegis (Deep sea snail, Gae_Host)	gigantopelta_aegis_gca016097555v1	Gae_host_genome	GCA_016097555.1	Gaehostgenome.0	2	true	main
-252295	37	0	1	6	8	1.859310408	7562.0	Carposina sasakii	invertebrate	RapidRelease	Carposina sasakii	carposina_sasakii_gca014607495v2	ASM1460749v2	GCA_014607495.2	ENS01	1	false	rapid_release
 223192	37	0	0	3	3	0.44395939	740.0	Phaeoacremonium minimum	fungus	EnsemblFungi	Phaeoacremonium minimum UCRPA7	phaeoacremonium_minimum_ucrpa7_gca_000392275	UCRPA7V03	GCA_000392275.1	2013-05-UCDavis	1	true	main
+252295	37	0	1	6	8	1.859310408	7562.0	Carposina sasakii	invertebrate	RapidRelease	Carposina sasakii	carposina_sasakii_gca014607495v2	ASM1460749v2	GCA_014607495.2	ENS01	1	false	rapid_release
 948311	36	0	0	10	3	0.7166039310000001	3211.0	Fusarium proliferatum	fungus	EnsemblFungi	Fusarium proliferatum str. ITEM 2341	fusarium_proliferatum_gca_003290285	FPRO05	GCA_003290285.1	2018-07-UniversityofPisa	4	true	main
 42415	36	0	0	4	5	3.645592042	4260.5	Sigmodon hispidus	vertebrate	RapidRelease	Sigmodon hispidus	sigmodon_hispidus_gca004025045v1	SigHis_v1_BIUU	GCA_004025045.1	2021_01	1	false	rapid_release
 13765	36	0	3	1	2	3.794391129	11470.0	Xyrichtys novacula	vertebrate	RapidRelease	Xyrichtys novacula	xyrichtys_novacula_gca962446985v1	fXyrNov1.1	GCA_962446985.1	ENS01	1	false	rapid_release
@@ -874,13 +874,13 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 4899	34	0	1	3	1	0.252836838	657.0	Schizosaccharomyces octosporus	fungus	EnsemblFungi	Schizosaccharomyces octosporus	schizosaccharomyces_octosporus	SO6	GCA_000150505.2	2013-07-Broad	1	true	main
 192010	34	0	0	2	3	0.132844549	481.5	Fusarium mangiferae	fungus	EnsemblFungi	Fusarium mangiferae	fusarium_mangiferae_gca_900044065	Genome assembly version 1	GCA_900044065.1	2016-12-InstituteofBioinformaticsandSystemsBiology	1	true	main
 294128	34	0	2	3	3	1.261832061	3118.0	Hyalella azteca	invertebrate	EnsemblMetazoa	Hyalella azteca (Amphipods, HAZT.00-mixed)	hyalella_azteca_gca000764305v4rs	Hazt_2.0.2	GCA_000764305.4	Hazt2v0v2.0	2	true	main
+375433	33	0	1	5	14	1.3711669640000002	5512.0	Microplitis mediator	invertebrate	EnsemblMetazoa	Microplitis mediator (Endoparasitoid wasp, UGA2020A)	microplitis_mediator_gca029852145v1rs	iyMicMedi2.1	GCA_029852145.1	iyMicMedi2v1.0	2	true	main
 1686743	33	0	0	1	1	0.07497303100000001	4129.0	Oppia nitens	invertebrate	EnsemblMetazoa	Oppia nitens (Oribatid soil mite, AA-2021)	oppia_nitens_gca028296485v1rs	nextdenovo_longstitch_racon4_pilon3	GCA_028296485.1	nextdenovolongstitchracon4pilon3.0	2	true	main
 42742	33	0	2	4	2	0.7232106580000001	5504.0	Gelatoporia subvermispora	fungus	EnsemblFungi	Gelatoporia subvermispora B	gelatoporia_subvermispora_b_gca_000320605	Ceriporiopsis subvermispora B v1.0	GCA_000320605.2	2013-06-DOEJointGenomeInstitute	1	true	main
-375433	33	0	1	5	14	1.3711669640000002	5512.0	Microplitis mediator	invertebrate	EnsemblMetazoa	Microplitis mediator (Endoparasitoid wasp, UGA2020A)	microplitis_mediator_gca029852145v1rs	iyMicMedi2.1	GCA_029852145.1	iyMicMedi2v1.0	2	true	main
 61273	33	0	0	24	0	0.865313631	7288.0	Ophiostoma piceae	fungus	EnsemblFungi	Ophiostoma piceae UAMH 11346 str. UAMH-11346	ophiostoma_piceae_uamh_11346_gca_000410735	Opiceae_UAMHv01	GCA_000410735.1	2013-06-UniversityofBritishColumbia	1	true	main
 7009	33	0	0	3	4	2.4082384890000004	8793.0	Schistocerca americana	invertebrate	EnsemblMetazoa	Schistocerca americana (American grasshopper, TAMUIC-IGC-003095)	schistocerca_americana_gca021461395v2rs	iqSchAmer2.1	GCA_021461395.2	iqSchAmer2v1.0	2	true	main
-286115	33	0	0	4	0	1.5828093790000002	1785.0	Synchytrium endobioticum	fungus	EnsemblFungi	Synchytrium endobioticum str. MB42	synchytrium_endobioticum_gca_006535955	ASM653595v1	GCA_006535955.1	2019-07-AgricultureandAgriFoodCanada	2	true	main
 30640	33	0	0	2	5	7.7160703360000005	17749.0	Sciurus carolinensis	vertebrate	RapidRelease	Sciurus carolinensis	sciurus_carolinensis_gca902686445v2	mSciCar1.2	GCA_902686445.2	2020_12	1	false	rapid_release
+286115	33	0	0	4	0	1.5828093790000002	1785.0	Synchytrium endobioticum	fungus	EnsemblFungi	Synchytrium endobioticum str. MB42	synchytrium_endobioticum_gca_006535955	ASM653595v1	GCA_006535955.1	2019-07-AgricultureandAgriFoodCanada	2	true	main
 4536	33	0	0	4	3	1.6003157570000002	4139.0	Oryza nivara	plant	EnsemblPlants	Oryza nivara	oryza_nivara	Oryza_nivara_v1.0	GCA_000576065.1	2013-09-OGE	1	true	main
 139723	33	0	0	7	6	0.933326877	1329.0	Anopheles culicifacies	invertebrate	EnsemblMetazoa	Anopheles culicifacies (Mosquito, A-37)	anopheles_culicifacies	AculA1	GCA_000473375.1	AculA1.7	1	true	main
 561460	32	0	0	2	2	4.661223379	6282.5	Fragum sueziense	invertebrate	RapidRelease	Fragum sueziense	fragum_sueziense_gca963680895v1	xbFraSuez1.1	GCA_963680895.1	ENS01	1	false	rapid_release
@@ -890,34 +890,34 @@ species_taxid	n_bulk	n_single_cell	n_other	n_bioprojects_bulk	n_tissue_labels_bu
 578113	32	0	33	7	0	0.7452671430000001	6483.0	Cytospora mali	fungus	EnsemblFungi	Valsa mali str. 03-8	valsa_mali_gca_000818155	ASM81815v1	GCA_000818155.1	2016-06-NorthwestAFUniversity	2	true	main
 437493	32	0	0	4	4	0.618416818	4669.5	Euschistus heros	invertebrate	RapidRelease	Euschistus heros	euschistus_heros_gca003667255v1	E_heros_v1.0_sep_2018	GCA_003667255.1	ENS01	1	false	rapid_release
 8237	32	0	2	3	3	0.447773246	1734.5	Thunnus thynnus	vertebrate	RapidRelease	Thunnus thynnus	thunnus_thynnus_gca963924715v1	fThuThy2.1	GCA_963924715.1	ENS01	1	false	rapid_release
-42062	32	0	2	5	12	0.733542876	2408.5	Drosophila nasuta	invertebrate	EnsemblMetazoa	Drosophila nasuta (Pomace flies, 15112-1781.00)	drosophila_nasuta_gca023558535v2rs	ASM2355853v2	GCA_023558535.2	ASM2355853v2.0	2	true	main
-75366	32	0	1	2	5	2.5211525320000003	8649.0	Sinocyclocheilus grahami	vertebrate	EnsemblVertebrates	Golden-line barbel	sinocyclocheilus_grahami	SAMN03320097.WGS_v1.1	GCA_001515645.1	2018-10-Ensembl/2020-03	1	true	main
 37623	32	0	0	5	14	2.0089748210000002	8790.0	Ostrea edulis	invertebrate	EnsemblMetazoa	Ostrea edulis (Mud oyster)	ostrea_edulis_gca947568905v1rs	xbOstEdul1.1	GCA_947568905.1	xbOstEdul1v1.0	2	true	main
-356809	32	0	1	4	3	4.198934501	6947.5	Acrossocheilus fasciatus	vertebrate	RapidRelease	Acrossocheilus fasciatus	acrossocheilus_fasciatus_gca036784905v1	ASM3678490v1	GCA_036784905.1	ENS01	1	false	rapid_release
+75366	32	0	1	2	5	2.5211525320000003	8649.0	Sinocyclocheilus grahami	vertebrate	EnsemblVertebrates	Golden-line barbel	sinocyclocheilus_grahami	SAMN03320097.WGS_v1.1	GCA_001515645.1	2018-10-Ensembl/2020-03	1	true	main
+42062	32	0	2	5	12	0.733542876	2408.5	Drosophila nasuta	invertebrate	EnsemblMetazoa	Drosophila nasuta (Pomace flies, 15112-1781.00)	drosophila_nasuta_gca023558535v2rs	ASM2355853v2	GCA_023558535.2	ASM2355853v2.0	2	true	main
 6055	32	0	0	3	3	0.511561563	2098.5	Spongilla lacustris	invertebrate	RapidRelease	Spongilla lacustris	spongilla_lacustris_gca949361645v1	odSpoLacu1.1	GCA_949361645.1	ENS01	1	false	rapid_release
 34506	32	0	18	4	2	1.089887107	7010.0	Strongyloides ratti	invertebrate	EnsemblMetazoa	Strongyloides ratti (Threadworm)	strongyloides_ratti	S_ratti_ED321_v5_0_4	GCA_001040885.1	WS279	1	true	main
+356809	32	0	1	4	3	4.198934501	6947.5	Acrossocheilus fasciatus	vertebrate	RapidRelease	Acrossocheilus fasciatus	acrossocheilus_fasciatus_gca036784905v1	ASM3678490v1	GCA_036784905.1	ENS01	1	false	rapid_release
 437488	32	0	7	11	15	1.672153231	6933.0	Cnaphalocrocis medinalis	invertebrate	RapidRelease	Cnaphalocrocis medinalis	cnaphalocrocis_medinalis_gca014851415v1	ASM1485141v1	GCA_014851415.1	ENS01	1	false	rapid_release
 265458	31	0	0	2	15	1.125687793	6064.0	Contarinia nasturtii	invertebrate	EnsemblMetazoa	Contarinia nasturtii (Swede midge, CC-2019)	contarinia_nasturtii_gca009176525v2rs	AAFC_CNas_1.1	GCA_009176525.2	AAFCCNas1v1.0	1	true	main
-40149	31	0	0	5	9	1.7018692370000001	8351.0	Oryza meridionalis	plant	EnsemblPlants	Oryza meridionalis	oryza_meridionalis	Oryza_meridionalis_v1.3	GCA_000338895.2	2014-10-OGE	1	true	main
 327740	31	0	0	3	0	4.605891908	16114.0	Hyla sarda	vertebrate	RapidRelease	Hyla sarda	hyla_sarda_gca029499605v1	aHylSar1.hap1	GCA_029499605.1	ENS01	1	false	rapid_release
+40149	31	0	0	5	9	1.7018692370000001	8351.0	Oryza meridionalis	plant	EnsemblPlants	Oryza meridionalis	oryza_meridionalis	Oryza_meridionalis_v1.3	GCA_000338895.2	2014-10-OGE	1	true	main
 5875	31	0	0	3	2	0.861558067	1674.0	Theileria parva	protist/other	EnsemblProtists	Theileria parva str. Muguga (GCA_000165365.1)	theileria_parva_gca_000165365	ASM16536v1	GCA_000165365.1	2014-08-ENA	1	true	main
 1529436	31	0	0	2	2	2.033268096	6808.0	Anneissia japonica	invertebrate	EnsemblMetazoa	Anneissia japonica (Sea lily, Jap-2015-1)	anneissia_japonica_gca011630105v1	ASM1163010v1	GCA_011630105.1	GCA011630105v1.0	2	true	main
 72248	31	0	1	3	2	0.760896181	5513.0	Colias croceus	invertebrate	RapidRelease	Colias croceus	colias_croceus_gca905220415v1	ilColCroc2.1	GCA_905220415.1	ENS01	2	false	rapid_release
 543639	31	0	2	4	4	1.8318918460000002	4372.0	Dermacentor silvarum	invertebrate	EnsemblMetazoa	Dermacentor silvarum (Tick, Dsil-2018)	dermacentor_silvarum_gca013339745v2rs	BIME_Dsil_1.4	GCA_013339745.2	BIMEDsil1v4.0	3	true	main
-41496	31	0	3	3	2	2.3160770410000002	10411.0	Calendula officinalis	plant	RapidRelease	Calendula officinalis	calendula_officinalis_gca963853835v1	daCalOffi1.1	GCA_963853835.1	ENS01	1	false	rapid_release
 85929	31	0	3	1	0	0.9264360540000001	6791.0	Sphaerulina musiva	fungus	EnsemblFungi	Sphaerulina musiva SO2202	sphaerulina_musiva_so2202_gca_000320565	Septoria musiva SO2202 v1.0	GCA_000320565.2	2016-06-JGI	1	true	main
+41496	31	0	3	3	2	2.3160770410000002	10411.0	Calendula officinalis	plant	RapidRelease	Calendula officinalis	calendula_officinalis_gca963853835v1	daCalOffi1.1	GCA_963853835.1	ENS01	1	false	rapid_release
 38772	31	0	0	3	5	0.9535547790000001	2246.0	Gopherus agassizii	vertebrate	EnsemblVertebrates	Agassiz's desert tortoise	gopherus_agassizii	ASM289641v1	GCA_002896415.1	2018-09-Ensembl/2020-03	1	true	main
 208333	30	0	0	1	6	2.711625701	10191.0	Girardinichthys multiradiatus	vertebrate	RapidRelease	Girardinichthys multiradiatus	girardinichthys_multiradiatus_gca021462225v2	DD_fGirMul_XY1	GCA_021462225.2	ENS01	1	false	rapid_release
 27344	30	0	0	1	0	1.520323313	6692.0	Puccinia coronata	fungus	EnsemblFungi	Puccinia coronata var. avenae f. sp. avenae	puccinia_coronata_var_avenae_f_sp_avenae_gca_002873275	ASM287327v1	GCA_002873275.1	2018-01-UniversityofMinnesota	2	true	main
 32391	30	0	0	1	1	0.807540808	3557.5	Cotesia glomerata	invertebrate	EnsemblMetazoa	Cotesia glomerata (White butterfly parasite wasp, CgM1)	cotesia_glomerata_gca020080835v1	MPM_Cglom_v2.3	GCA_020080835.1	MPMCglomv2v3.0	2	true	main
-72558	30	0	0	5	2	0.8238871170000001	7095.0	Sporisorium reilianum	fungus	EnsemblFungi	Sporisorium reilianum	sporisorium_reilianum	ASM23024v1	GCA_000230245.1	2011-08-MIPS	2	true	main
 48698	30	0	0	5	4	1.9051482720000001	7319.5	Poecilia formosa	vertebrate	EnsemblVertebrates	Amazon molly	poecilia_formosa	Poecilia_formosa-5.1.2	GCA_000485575.1	2013-11-Ensembl/2014-08	3	true	main
-52283	30	0	1	6	8	1.163564856	7302.5	Sarcoptes scabiei	invertebrate	EnsemblMetazoa	Sarcoptes scabiei (Itch mite, SSS_KF_BRIS2020)	sarcoptes_scabiei	ASM1459567v1	GCA_014595675.1	GCA014595675v1.0	3	true	main
+72558	30	0	0	5	2	0.8238871170000001	7095.0	Sporisorium reilianum	fungus	EnsemblFungi	Sporisorium reilianum	sporisorium_reilianum	ASM23024v1	GCA_000230245.1	2011-08-MIPS	2	true	main
 8895	30	0	0	3	12	2.148863655	7366.5	Apus apus	vertebrate	RapidRelease	Apus apus	apus_apus_gca020740795v1	bApuApu2.pri.cur	GCA_020740795.1	ENS01	1	false	rapid_release
 7454	30	0	6	3	4	1.5663908510000002	5437.0	Vespula vulgaris	invertebrate	RapidRelease	Vespula vulgaris	vespula_vulgaris_gca905475345v1	iyVesVulg1.1	GCA_905475345.1	ENS01	2	false	rapid_release
+52283	30	0	1	6	8	1.163564856	7302.5	Sarcoptes scabiei	invertebrate	EnsemblMetazoa	Sarcoptes scabiei (Itch mite, SSS_KF_BRIS2020)	sarcoptes_scabiei	ASM1459567v1	GCA_014595675.1	GCA014595675v1.0	3	true	main
 84834	30	0	0	3	3	1.15956298	2805.0	Molothrus ater	vertebrate	RapidRelease	Molothrus ater	molothrus_ater	BPBGC_Mater_1.0	GCA_012460135.1	ENS01	1	false	rapid_release
-1005962	30	0	4	4	20	0.328244452	6805.5	Ogataea parapolymorpha	fungus	EnsemblFungi	Ogataea parapolymorpha DL-1	ogataea_parapolymorpha_dl_1_gca_000187245	Hansenula_2	GCA_000187245.3	2014-05-Centre	1	true	main
 576137	30	0	0	1	0	0.25182376500000003	754.5	Phialocephala subalpina	fungus	EnsemblFungi	Phialocephala subalpina	phialocephala_subalpina_gca_900073065	PAC_version_1	GCA_900073065.1	2016-12-InstituteofBioinformaticsandSystemsBiology	1	true	main
+1005962	30	0	4	4	20	0.328244452	6805.5	Ogataea parapolymorpha	fungus	EnsemblFungi	Ogataea parapolymorpha DL-1	ogataea_parapolymorpha_dl_1_gca_000187245	Hansenula_2	GCA_000187245.3	2014-05-Centre	1	true	main
 99837	30	0	8	1	1	2.266832822	8338.5	Spermophilus dauricus	vertebrate	EnsemblVertebrates	Daurian ground squirrel	spermophilus_dauricus	ASM240643v1	GCA_002406435.1	2018-12-Ensembl/2020-03	1	true	main
 6398	30	0	1	3	2	2.519190124	12534.5	Lumbricus terrestris	invertebrate	RapidRelease	Lumbricus terrestris	lumbricus_terrestris_gca949752735v1	wcLumTerr1.1	GCA_949752735.1	ENS01	1	false	rapid_release
 59894	30	0	82	2	6	2.583185737	12430.0	Ficedula albicollis	vertebrate	EnsemblVertebrates	Collared flycatcher	ficedula_albicollis	FicAlb1.5	GCA_000247815.2	2020-08-Ensembl/2020-09	2	true	main

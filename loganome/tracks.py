@@ -24,13 +24,34 @@ def coverage_intervals(blocks: pl.DataFrame, chrom_sizes: dict, round_int: bool 
         yield chrom, starts[keep], ends[keep], vals[keep].astype(np.float32 if not round_int else np.uint32)
 
 
-def write_species_figwig(path: str | Path, runs: dict, chrom_sizes: dict, round_int: bool = False,
+def write_species_figwig(path: str | Path, runs: dict, chrom_sizes: dict, group_size: int = 32,
                          n_jobs: int = 8) -> None:
-    """One figwig per species, one track per run. runs: {acc: blocks DataFrame (chrom, start, end, ka)}."""
+    """One figwig per species, one integer track per run, runs grouped `group_size` per group.
+
+    runs: {acc: blocks DataFrame (chrom, start, end, ka)}. Chromosomes are written in `chrom_sizes`
+    order: figwig 0.3.1 wrote unreadable multi-track files (no error at write time) when chromosomes
+    were written in name-sorted order, so callers should verify with a read afterwards.
+    """
     from figwig import FigWigWriter
     names = list(runs)
-    with FigWigWriter(str(path), chrom_sizes, names, n_jobs=n_jobs, groups=1) as w:
-        for t, acc in enumerate(names):
-            for chrom, s, e, v in sorted(coverage_intervals(runs[acc], chrom_sizes, round_int), key=lambda x: x[0]):
-                if len(s):
-                    w.write([chrom] * len(s), s, v.reshape(-1, 1), ends=e, tracks=acc)
+    groups = [names[i:i + group_size] for i in range(0, len(names), group_size)]
+    with FigWigWriter(str(path), chrom_sizes, names, groups=groups, n_jobs=n_jobs) as w:
+        for chrom, n in chrom_sizes.items():
+            for g in groups:
+                cov = np.zeros((len(g), n), dtype=np.float64)
+                for i, acc in enumerate(g):
+                    b = runs[acc].filter(pl.col("chrom") == chrom)
+                    if b.height == 0:
+                        continue
+                    d = np.zeros(n + 1)
+                    np.add.at(d, b["start"].to_numpy(), b["ka"].to_numpy())
+                    np.add.at(d, b["end"].to_numpy(), -b["ka"].to_numpy())
+                    cov[i] = np.rint(np.cumsum(d[:-1]))
+                if not cov.any():
+                    continue
+                brk = np.flatnonzero(np.any(np.diff(cov, axis=1) != 0, axis=0)) + 1
+                s = np.concatenate([[0], brk])
+                e = np.concatenate([brk, [n]])
+                v = cov[:, s].T
+                k = v.any(1)
+                w.write([chrom] * int(k.sum()), s[k], v[k].astype(np.uint32), ends=e[k], tracks=g)

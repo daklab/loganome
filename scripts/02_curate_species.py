@@ -16,6 +16,8 @@ R = Path("results")
 R.mkdir(exist_ok=True)
 MIN_RUNS = 30
 EXCLUDE_SPECIES = {9606: "Homo sapiens", 10090: "Mus musculus"}
+# species whose Ensembl reference is not picked by the name rules (dog ROS_Cfam_1.0; carp Cypcar_WagV4.0)
+PREFERRED_GENOME = {9612: "canis_lupus_familiaris", 7962: "cyprinus_carpio_carpio"}
 CLADES = [(7742, "vertebrate"), (33208, "invertebrate"), (33090, "plant"), (4751, "fungus"),
           (2, "bacterium"), (2157, "archaeon"), (10239, "virus")]
 
@@ -86,8 +88,10 @@ ens = (ens.with_columns(
             # reference genome = production name equal to the binomial (sus_scrofa, not sus_scrofa_*)
             (pl.col("species") != pl.col("species_taxid").replace_strict(names, default="")
                .str.to_lowercase().str.replace_all(" ", "_")).alias("_noncanon"),
-            (pl.col("taxonomy_id") != pl.col("species_taxid")).alias("_strain"))
-       .sort("_r", "_noncanon", "_strain")
+            (pl.col("taxonomy_id") != pl.col("species_taxid")).alias("_strain"),
+            (pl.col("species") != pl.col("species_taxid").replace_strict(PREFERRED_GENOME, default="")
+             ).alias("_notpreferred"))
+       .sort("_r", "_notpreferred", "_noncanon", "_strain")
        .group_by("species_taxid", maintain_order=True)
        .agg(pl.col("division").first(), pl.col("name").first().alias("ensembl_name"),
             pl.col("species").first().alias("ensembl_production_name"),

@@ -71,6 +71,13 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - Vertebrate run thresholds barely shrink the data, because runs concentrate in a few species. ≥30 runs: 299 species, 476,628 runs, 138 TB of unitigs. ≥100: 181 species, 469,956 runs, 137 TB. ≥1000: 38 species, 427,117 runs, 128 TB.
 - Capping runs per species is the effective lever (≥100-run vertebrates): a cap of 500 leaves 57,136 runs, 1,000 leaves 80,839, 2,000 leaves 110,547 and 5,000 leaves 159,533.
 
+## Loganome v1 selection (2026-11-19)
+
+- v1 = vertebrate species with ≥1000 bulk runs, no cap: 38 species, 427,117 runs, 128 TB of unitigs. 35 species have main Ensembl 116 genomes and 3 are Rapid Release only (*Xenopus laevis*, *Bubalus bubalis*, *Micropterus salmoides*). The run list is in `results/loganome_v1_runs.parquet`; species and FASTA/GTF URLs are in `results/loganome_v1_species.tsv` (`scripts/03_select_vertebrate_v1.py`).
+- Genome choice: two overrides in `02_curate_species.py` (`PREFERRED_GENOME`), dog → ROS_Cfam_1.0 and carp → Cypcar_WagV4.0. The name rules otherwise picked a Boxer-breed or dingo assembly and the Hebao red carp. Choosing by shortest production name was tried and dropped: it swapped 55 genomes, several to older assembly versions.
+- figwig storage, zebrafish, integer coverage, 4 runs: 11.2 MB per track with one track per group, 9.9 MB per track with the 4 runs grouped. bigWig of the same tracks: 18.3 MB per track. zlib level 9 gives no gain. Round-trip is exact (max difference 0).
+- figwig 0.3.1 bug: multi-track files written with chromosomes in name-sorted order (not FASTA index order) were unreadable ("a run's chunks do not add up to its bytes"), with no error at write time. `loganome/tracks.write_species_figwig` writes chromosome by chromosome in `chrom_sizes` order with grouped tracks. Every file should be verified with a read.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
