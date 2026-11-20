@@ -27,14 +27,17 @@ du -sb dl | cut -f1 > download_bytes.txt
 # 2. per-run ka/length tables; split sequences at 100 bp
 split_one() {  # per-run ka/length table and length split of one unitig file
   a=$(basename $1 .unitigs.fa.zst)
-  zstd -dc $1 | awk -v K=ka/$a.tsv -v L=fa/$a.long.fa -v S=fa/$a.short.fa \
-    '/^>/{id=substr($1,2); split($2,x,":"); ka=x[3]; next} {n=length($0); print id"\t"ka"\t"n > K; if(n>=100) print ">"id"\n"$0 > L; else print ">"id"\n"$0 > S}' \
+  # ids are rewritten as <acc>_<index>: some Logan files name unitigs by bare index, which would not
+  # identify the run and would collide between runs of a batch
+  zstd -dc $1 | awk -v A=$a -v K=ka/$a.tsv -v L=fa/$a.long.fa -v S=fa/$a.short.fa \
+    '/^>/{id=substr($1,2); sub(/^.*_/, "", id); id=A"_"id; split($2,x,":"); ka=x[3]; next} {n=length($0); print id"\t"ka"\t"n > K; if(n>=100) print ">"id"\n"$0 > L; else print ">"id"\n"$0 > S}' \
     && echo $a > fa/$a.ok
 }
 export -f split_one
 ls dl/*.unitigs.fa.zst | xargs -P 8 -I{} bash -c 'split_one {}'
 cat fa/*.ok > accs_ok.txt
-cat fa/*.long.fa > long.fa; cat fa/*.short.fa > short.fa; rm -rf fa dl  # node-local temporaries
+find fa -name "*.long.fa" -exec cat {} + > long.fa; find fa -name "*.short.fa" -exec cat {} + > short.fa
+rm -rf fa dl  # node-local temporaries
 stamp split
 
 # 3. align: minimap2 splice:hq for >=100 bp, STAR (annotation-free) for <100 bp; primary, MAPQ>=5

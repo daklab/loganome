@@ -15,7 +15,10 @@ tmp, ref, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
 out.mkdir(parents=True, exist_ok=True)
 t0 = time.time()
 accs = [a for a in (tmp / "accs_ok.txt").read_text().split() if a]
-con = B.blocks_and_junctions([tmp / "long.bed12.zst", tmp / "short.bed12.zst"],
+import zstandard  # skip empty alignment files (batches of very shallow runs have no unitigs >= 100 bp)
+beds = [f for f in (tmp / "long.bed12.zst", tmp / "short.bed12.zst")
+        if f.exists() and zstandard.ZstdDecompressor().stream_reader(open(f, "rb")).read(1)]
+con = B.blocks_and_junctions(beds,
                              sorted((tmp / "ka").glob("*.tsv")), tmp)
 t1 = time.time()
 con.execute(f"COPY (SELECT * FROM junc ORDER BY acc, chrom, start) TO '{tmp / 'junctions.parquet'}' (FORMAT parquet, COMPRESSION zstd)")

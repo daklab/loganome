@@ -84,6 +84,17 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - `loganome/spliceai2_targets.py` reproduces these targets. Pilot, pooling 4 runs per species, reads vs unitigs (`ka`-summed junction weights): site usage r = 0.96 (fly) and 0.88 (zebrafish); junction usage r = 0.97 and 0.92. Read sites missing from unitigs are 14% (fly) and 6% (zebrafish), almost all single-read (median usage 0.2–0.5%). Only 0.15% and 0.9% of sites with usage ≥5% are missing.
 - All 8 SpliceAI2 SRA species are in v1, so their targets can benchmark ours. The gene-max ≥1000 threshold needs recalibrating for `ka` units.
 
+## v1 run, first day (2026-11-20)
+
+- All 38 references built. Batches: alignment is annotation-free (minimap2 without a junction BED; STAR index without a GTF). Per batch the outputs are a junction table, QC and a verified integer coverage figwig (`data/v1/out/<species>/bNNNNN/`).
+- Fixes after launch:
+  - Some Logan unitig files name sequences by bare index, not `<acc>_<index>`. Ids are now rewritten per run. The 82 affected batches were moved aside and rerun.
+  - Batches of very shallow runs (36–304 Mbases per run) had no unitigs ≥100 bp, and the empty alignment file crashed DuckDB. Empty inputs are now skipped.
+- `scripts/v1/check_batches.py` validates outputs (one QC row per downloaded run) and lists tasks to rerun.
+- Runtime model from 360 good batches: wall ≈ 609 s + 457 s per GB of unitigs, R² 0.74. Stage cost per GB: STAR 266 s, process 114 s, minimap2 105 s, split 49 s, download 23 s.
+- Four rhesus macaque BioProjects (PRJNA672212, PRJNA1088112, PRJNA640430, PRJNA1031133; 16k runs; 2×150 bp oligo-dT; ~40 Gbases and ~2.6 GB of unitigs per run) hold 48 TB of unitigs, ~40% of v1. Their depth is 10–20× typical bulk; possibly plate-based single-cell or very deep bulk. All batches over 100 GB (229: 196 macaque, 33 others) are held (`data/v1/held_big_tasks.txt`). Running them as is risks the 24 h limit and filling node scratch.
+- Projection: the batches not held are 66 TB, ~72k core-h, ~6–7.5 days at 50–60 concurrent 8-core tasks. The held batches add 60 TB, ~61k core-h, ~5–6 days.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
