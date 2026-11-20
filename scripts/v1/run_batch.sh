@@ -1,0 +1,59 @@
+#!/bin/bash
+# Loganome v1: process one batch (<=100 runs of one species). usage: run_batch.sh [task_id]
+set -euo pipefail
+REPO=/gpfs/commons/home/daknowles/projects/loganRNA
+TASK=${1:-${SLURM_ARRAY_TASK_OFFSET:-0}}
+TASK=$(( TASK + ${SLURM_ARRAY_TASK_ID:-0} ))
+IFS=$'\t' read -r _ PROD BATCH RUNS NRUNS < <(awk -F'\t' -v t=$TASK 'NR>1 && $1==t' $REPO/data/v1/manifest.tsv)
+REF=$REPO/data/v1/ref/$PROD
+OUT=$REPO/data/v1/out/$PROD/b$(printf %05d $BATCH)
+if [ -n "${TEST_RUNS:-}" ]; then RUNS=$TEST_RUNS; NRUNS=$(wc -l < $RUNS); OUT=$REPO/data/v1/test/$PROD; BATCH=test; fi
+[ -f "$OUT/DONE" ] && { echo "done already $PROD $BATCH"; exit 0; }
+[ -f "$REF/DONE" ] || { echo "reference not ready: $PROD"; exit 1; }
+module load minimap2/2.29 samtools/1.21 bedtools/2.31.0-GCC-12.3.0 awscli
+# STAR is loaded only in a subshell: its GCC 13.2 / HTSlib 1.19 libraries break samtools 1.21, and
+# the GCC 12.3 libraries of bedtools break STAR
+TMP=/scratch/${USER}_loganome_v1/${PROD}_b$BATCH
+rm -rf "$TMP"; mkdir -p "$TMP"/{dl,ka,fa} "$OUT"
+cd "$TMP"
+T=$(date +%s); stamp() { echo -e "$1\t$(( $(date +%s) - T ))" >> timing_sh.tsv; T=$(date +%s); }
+echo "task $TASK $PROD batch $BATCH ($NRUNS runs) on $(hostname)"
+
+# 1. download unitigs (8 parallel streams)
+cat "$RUNS" | xargs -P 8 -I{} sh -c 'aws s3 cp --no-sign-request --quiet s3://logan-pub/u/{}/{}.unitigs.fa.zst dl/ || echo {} >> missing.txt'
+stamp download
+du -sb dl | cut -f1 > download_bytes.txt
+
+# 2. per-run ka/length tables; split sequences at 100 bp
+split_one() {  # per-run ka/length table and length split of one unitig file
+  a=$(basename $1 .unitigs.fa.zst)
+  zstd -dc $1 | awk -v K=ka/$a.tsv -v L=fa/$a.long.fa -v S=fa/$a.short.fa \
+    '/^>/{id=substr($1,2); split($2,x,":"); ka=x[3]; next} {n=length($0); print id"\t"ka"\t"n > K; if(n>=100) print ">"id"\n"$0 > L; else print ">"id"\n"$0 > S}' \
+    && echo $a > fa/$a.ok
+}
+export -f split_one
+ls dl/*.unitigs.fa.zst | xargs -P 8 -I{} bash -c 'split_one {}'
+cat fa/*.ok > accs_ok.txt
+cat fa/*.long.fa > long.fa; cat fa/*.short.fa > short.fa; rm -rf fa dl  # node-local temporaries
+stamp split
+
+# 3. align: minimap2 splice:hq for >=100 bp, STAR (annotation-free) for <100 bp; primary, MAPQ>=5
+minimap2 -ax splice:hq --secondary=no -t 8 "$REF/genome.mmi" long.fa 2> minimap2.log \
+  | samtools view -u -F 0x904 -q 5 - | bedtools bamtobed -bed12 -i stdin | zstd -1 -T2 -q -o long.bed12.zst
+stamp minimap2
+( module load STAR/2.7.11b-GCC-13.2.0 >/dev/null 2>&1
+  STAR --runThreadN 8 --genomeDir "$REF/star_noannot" --readFilesIn short.fa --outSAMtype BAM Unsorted \
+     --outStd BAM_Unsorted --outSAMunmapped None --outTmpDir "$TMP/star_tmp" --outFileNamePrefix star_ 2> star.err ) \
+  | samtools view -u -F 0x904 -q 5 - | bedtools bamtobed -bed12 -i stdin | zstd -1 -T2 -q -o short.bed12.zst
+stamp star
+rm -f long.fa short.fa
+
+# 4. junctions, QC, coverage figwig (verified by reading back)
+~/venv/loganrna/bin/python $REPO/scripts/v1/process_batch.py "$TMP" "$REF" "$OUT"
+stamp process
+
+cp junctions.parquet qc.parquet coverage.fw timing_py.tsv timing_sh.tsv download_bytes.txt star_Log.final.out minimap2.log "$OUT"/
+[ -f missing.txt ] && cp missing.txt "$OUT"/
+touch "$OUT/DONE"
+cd /; rm -rf "$TMP"   # node-local download/alignment cache for this batch
+echo "batch done"
