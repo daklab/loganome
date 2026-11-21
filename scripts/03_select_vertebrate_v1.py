@@ -5,6 +5,9 @@ import urllib.request
 import polars as pl
 
 MIN_RUNS = 1000
+# rhesus macaque projects with ~40 Gbases per run (10-20x typical bulk; possibly plate-based single cell),
+# 48 TB of unitigs; excluded from v1 (2026-11-20)
+EXCLUDE_BIOPROJECTS = ["PRJNA672212", "PRJNA1088112", "PRJNA640430", "PRJNA1031133"]
 EV = "https://ftp.ensembl.org/pub/release-116"
 RR = "https://ftp.ensembl.org/pub/rapid-release/species"
 
@@ -39,6 +42,7 @@ for r in sp.iter_rows(named=True):
     print(r["species_name"], fa, gtf, flush=True)
 sp = sp.join(pl.DataFrame(rows), on="species_taxid")
 sp.write_csv("results/loganome_v1_species.tsv", separator="\t")
-runs = pl.read_parquet("results/loganome_runs.parquet").join(sp.select("species_taxid"), on="species_taxid")
+runs = pl.read_parquet("results/loganome_runs.parquet").join(sp.select("species_taxid"), on="species_taxid") \
+    .filter(~pl.col("bioproject").is_in(EXCLUDE_BIOPROJECTS))
 runs.write_parquet("results/loganome_v1_runs.parquet")
 print(sp.height, "species,", runs.height, "runs")

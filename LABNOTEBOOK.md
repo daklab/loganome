@@ -95,6 +95,8 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - Four rhesus macaque BioProjects (PRJNA672212, PRJNA1088112, PRJNA640430, PRJNA1031133; 16k runs; 2×150 bp oligo-dT; ~40 Gbases and ~2.6 GB of unitigs per run) hold 48 TB of unitigs, ~40% of v1. Their depth is 10–20× typical bulk; possibly plate-based single-cell or very deep bulk. All batches over 100 GB (229: 196 macaque, 33 others) are held (`data/v1/held_big_tasks.txt`). Running them as is risks the 24 h limit and filling node scratch.
 - Projection: the batches not held are 66 TB, ~72k core-h, ~6–7.5 days at 50–60 concurrent 8-core tasks. The held batches add 60 TB, ~61k core-h, ~5–6 days.
 
+- 2026-11-20: dropped the four deep macaque BioProjects (16,184 runs; `EXCLUDE_BIOPROJECTS` in `scripts/03_select_vertebrate_v1.py`); v1 is now 38 species and 410,606 runs. 241 pending batches (oversized, or containing excluded runs) were superseded (`data/v1/superseded_tasks.txt`). Their remaining 7,912 runs were re-split by `scripts/v1/resplit.py` into 490 batches (tasks 4290–4779) of ≤100 runs and ≤30 GB. Four oversized batches already running were left to finish.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
