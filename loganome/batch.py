@@ -77,14 +77,29 @@ def write_batch_figwig(con: duckdb.DuckDBPyConnection, accs: list, chrom_sizes: 
     """One track per run, integer coverage, written run by run with chromosomes in `chrom_sizes` order
     (figwig 0.3.1 wrote unreadable multi-track files when chromosomes came in name-sorted order)."""
     from figwig import FigWigWriter
-    order = {c: i for i, c in enumerate(chrom_sizes)}
+    con.execute("CREATE OR REPLACE TEMP TABLE chrom_order AS SELECT * FROM (VALUES "
+                + ",".join(f"('{c}', {i})" for i, c in enumerate(chrom_sizes)) + ") t(chrom, ord)")
+
+    def flush(w, acc, chrom, parts):
+        if parts:
+            s, e, v = coverage_intervals_sparse(pl.concat(parts))
+            if len(s):
+                w.write([chrom] * len(s), s, v.reshape(-1, 1), ends=e, tracks=acc)
+
     with FigWigWriter(str(path), chrom_sizes, accs, groups=1, n_jobs=n_jobs) as w:
         for acc in accs:
-            b = pl.from_arrow(con.execute("SELECT chrom, bstart, bend, ka FROM blocks WHERE acc = ?", [acc]).to_arrow_table())
-            for (chrom,), cb in sorted(b.group_by(["chrom"]), key=lambda x: order[x[0][0]]):
-                s, e, v = coverage_intervals_sparse(cb)
-                if len(s):
-                    w.write([chrom] * len(s), s, v.reshape(-1, 1), ends=e, tracks=acc)
+            # stream one run's blocks chromosome by chromosome (deep runs have >10^8 blocks)
+            reader = con.sql(f"SELECT b.chrom, b.bstart, b.bend, b.ka FROM blocks b JOIN chrom_order o USING (chrom) "
+                             f"WHERE b.acc = '{acc}' ORDER BY o.ord").to_arrow_reader(1_000_000)
+            cur, parts = None, []
+            for rb in reader:
+                df = pl.from_arrow(rb)
+                for (chrom,), cb in df.group_by(["chrom"], maintain_order=True):
+                    if chrom != cur:
+                        flush(w, acc, cur, parts)
+                        cur, parts = chrom, []
+                    parts.append(cb)
+            flush(w, acc, cur, parts)
 
 
 def verify_figwig(con: duckdb.DuckDBPyConnection, path: Path, accs: list, width: int = 100_000) -> float:
