@@ -46,13 +46,14 @@ stamp split
 # 3. align: minimap2 splice:hq for >=100 bp, STAR (annotation-free) for <100 bp; primary, MAPQ>=5
 minimap2 -ax splice:hq --secondary=no -t 8 "$REF/genome.mmi" long.fa 2> minimap2.log \
   | samtools view -u -F 0x904 -q 5 - | bedtools bamtobed -bed12 -i stdin | zstd -1 -T2 -q -o long.bed12.zst
+rm -f long.fa  # free scratch as soon as each intermediate is consumed
 stamp minimap2
 ( module load STAR/2.7.11b-GCC-13.2.0 >/dev/null 2>&1
   STAR --runThreadN 8 --genomeDir "$REF/star_noannot" --readFilesIn short.fa --outSAMtype BAM Unsorted \
      --outStd BAM_Unsorted --outSAMunmapped None --outTmpDir "$TMP/star_tmp" --outFileNamePrefix star_ 2> star.err ) \
   | samtools view -u -F 0x904 -q 5 - | bedtools bamtobed -bed12 -i stdin | zstd -1 -T2 -q -o short.bed12.zst
+rm -f short.fa
 stamp star
-rm -f long.fa short.fa
 
 # 4. junctions, QC, coverage figwig (verified by reading back)
 ~/venv/loganrna/bin/python $REPO/scripts/v1/process_batch.py "$TMP" "$REF" "$OUT"

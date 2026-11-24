@@ -20,6 +20,8 @@ beds = [f for f in (tmp / "long.bed12.zst", tmp / "short.bed12.zst")
         if f.exists() and zstandard.ZstdDecompressor().stream_reader(open(f, "rb")).read(1)]
 con = B.blocks_and_junctions(beds,
                              sorted((tmp / "ka").glob("*.tsv")), tmp)
+for f in beds:  # loaded into DuckDB; free scratch now
+    f.unlink()
 t1 = time.time()
 con.execute(f"COPY (SELECT * FROM junc ORDER BY acc, chrom, start) TO '{tmp / 'junctions.parquet'}' (FORMAT parquet, COMPRESSION zstd)")
 qc = B.run_qc(con)

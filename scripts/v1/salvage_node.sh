@@ -1,10 +1,11 @@
 #!/bin/bash
 # Salvage leftover batch directories in this node's /scratch: if alignment finished, rerun only the
-# processing step and publish outputs; then remove the directory. usage: salvage_node.sh <skip_list>
-# skip_list: names (<prod>_b<batch>) of batches still running, left untouched.
+# processing step and publish outputs; then remove the directory. usage: salvage_node.sh
+# Batches running on this node (checked at start) are left untouched.
 set -uo pipefail
 REPO=/gpfs/commons/home/daknowles/projects/loganRNA
-SKIP=$1
+$REPO/scripts/v1/scrub_node.sh   # free what can be freed before the slower processing
+SKIP=$(mktemp); $REPO/scripts/v1/running_here.sh > $SKIP
 for T in /scratch/${USER}_loganome_v1/*/; do
   T=${T%/}; name=$(basename $T)
   grep -qx "$name" "$SKIP" && { echo "skip running $name"; continue; }
