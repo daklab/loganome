@@ -24,6 +24,12 @@ trap cleanup EXIT
 T=$(date +%s); stamp() { echo -e "$1\t$(( $(date +%s) - T ))" >> timing_sh.tsv; T=$(date +%s); }
 echo "task $TASK $PROD batch $BATCH ($NRUNS runs) on $(hostname)"
 
+# 0. space guard: peak scratch use is ~4.5x the batch's compressed unitig size; fail before downloading
+#    if this node lacks it (node scratch ranges from 447 GB to 2.3 TB); the batch is requeued later
+NEED_GB=$(awk -F'\t' -v t=$TASK 'NR>1 && $1==t {printf "%d", 4.5*$3+20}' $REPO/data/v1/batch_gb.tsv)
+FREE_GB=$(df -BG --output=avail /scratch | tail -1 | tr -dc 0-9)
+if [ -n "$NEED_GB" ] && [ "$FREE_GB" -lt "$NEED_GB" ]; then echo "insufficient scratch: need ${NEED_GB}G, free ${FREE_GB}G"; exit 3; fi
+
 # 1. download unitigs (8 parallel streams)
 cat "$RUNS" | xargs -P 8 -I{} sh -c 'aws s3 cp --no-sign-request --quiet s3://logan-pub/u/{}/{}.unitigs.fa.zst dl/ || echo {} >> missing.txt'
 stamp download
