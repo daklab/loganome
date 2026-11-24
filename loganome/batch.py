@@ -58,9 +58,13 @@ def coverage_intervals_sparse(chrom_blocks: pl.DataFrame):
     """Rounded ka-weighted coverage of one run on one chromosome as (starts, ends, values), from block
     endpoints only (no genome-length arrays). Adjacent intervals with equal value are merged."""
     pos = np.concatenate([chrom_blocks["bstart"].to_numpy(), chrom_blocks["bend"].to_numpy()])
-    dlt = np.concatenate([chrom_blocks["ka"].to_numpy(), -chrom_blocks["ka"].to_numpy()])
+    # integer arithmetic (ka in thousandths, round half up) so the result does not depend on row order;
+    # with floats, sums landing on x.5 rounded differently depending on summation order
+    k = np.rint(chrom_blocks["ka"].to_numpy() * 1000).astype(np.int64)
+    dlt = np.concatenate([k, -k])
     up, inv = np.unique(pos, return_inverse=True)
-    cov = np.rint(np.cumsum(np.bincount(inv, weights=dlt)))[:-1]
+    acc = np.cumsum(np.bincount(inv, weights=dlt).round().astype(np.int64))[:-1]
+    cov = (acc + 500) // 1000
     s, e = up[:-1], up[1:]
     if len(cov) == 0:
         return s, e, cov.astype(np.uint32)

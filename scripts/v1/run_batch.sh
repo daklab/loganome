@@ -16,6 +16,9 @@ module load minimap2/2.29 samtools/1.21 bedtools/2.31.0-GCC-12.3.0 awscli
 TMP=/scratch/${USER}_loganome_v1/${PROD}_b$BATCH
 rm -rf "$TMP"; mkdir -p "$TMP"/{dl,ka,fa} "$OUT"
 cd "$TMP"
+# on failure keep the logs but free node-local scratch (failed batches otherwise filled /scratch)
+cleanup() { rc=$?; if [ $rc -ne 0 ]; then mkdir -p "$OUT/failed_logs"; cp -f "$TMP"/*.log "$TMP"/*.err "$TMP"/timing_sh.tsv "$OUT/failed_logs/" 2>/dev/null; cd /; rm -rf "$TMP"; fi; }
+trap cleanup EXIT
 T=$(date +%s); stamp() { echo -e "$1\t$(( $(date +%s) - T ))" >> timing_sh.tsv; T=$(date +%s); }
 echo "task $TASK $PROD batch $BATCH ($NRUNS runs) on $(hostname)"
 
