@@ -37,6 +37,7 @@ du -sb dl | cut -f1 > download_bytes.txt
 
 # 2. per-run ka/length tables; split sequences at 100 bp
 split_one() {  # per-run ka/length table and length split of one unitig file
+  set -o pipefail
   a=$(basename $1 .unitigs.fa.zst)
   # ids are rewritten as <acc>_<index>: some Logan files name unitigs by bare index, which would not
   # identify the run and would collide between runs of a batch
@@ -47,6 +48,8 @@ split_one() {  # per-run ka/length table and length split of one unitig file
 export -f split_one
 ls dl/*.unitigs.fa.zst | xargs -P 8 -I{} bash -c 'split_one {}'
 cat fa/*.ok > accs_ok.txt
+N_DL=$(ls dl/*.unitigs.fa.zst | wc -l); N_OK=$(wc -l < accs_ok.txt)
+[ "$N_DL" -eq "$N_OK" ] || { echo "split lost runs: $N_OK of $N_DL"; exit 4; }
 find fa -name "*.long.fa" -exec cat {} + > long.fa; find fa -name "*.short.fa" -exec cat {} + > short.fa
 rm -rf fa dl  # node-local temporaries
 stamp split
