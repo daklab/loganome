@@ -1,7 +1,7 @@
 #!/bin/bash
 # Validate finished batches, then submit every batch that is neither done nor queued.
 set -euo pipefail
-REPO=/gpfs/commons/home/daknowles/projects/loganRNA; cd $REPO
+REPO=/gpfs/commons/home/daknowles/projects/loganRNA; cd $REPO; export TMPDIR=$REPO/data/v1/tmp
 Q=$(mktemp); for j in $(cat data/v1/batch_jobids); do { squeue -h -r -j $j -o %i 2>/dev/null || true; } | awk -F_ '{print $2}'; done | sort -u > $Q
 R=$(~/venv/loganrna/bin/python scripts/v1/check_batches.py --move | tr ',' '\n' | { grep -v -x -f $Q || true; } | ~/venv/loganrna/bin/python scripts/v1/ranges.py)
 [ -z "$R" ] && { echo "nothing to requeue"; exit 0; }
