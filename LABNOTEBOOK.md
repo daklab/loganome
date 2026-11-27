@@ -102,7 +102,7 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - `paper/loganome.tex` (+ `refs.bib`) covers the comparison of contigs, unitigs and reads: junctions, alternative splicing, expression, coverage, splice-site usage, SpliceAI2-style targets, and resources. QC and EDA sections are to be added.
 - Figures: `scripts/paper/make_figures.py` writes one PDF per panel to `paper/figures/` and numbers to `paper/stats.json`. It runs in about 3 min on 4 cores. Build the PDF with latexmk.
 - New observation: pooled SpliceAI2-style site usage in zebrafish is systematically lower for non-dominant sites in unitigs than in reads. Also, unitig TPM is lower than read TPM for lowly expressed genes (low-abundance k-mer loss).
-- References were written from memory: check the Logan, AlphaGenome, Ensembl 2025 and SpliceAI2 entries before submission.
+- References checked against PubMed and bioRxiv (2026-11-27). AlphaGenome now cites the Nature version, Logan the current preprint author list, and Ensembl 2025 has pages and DOI. DuckDB (SIGMOD 2019) and figwig (GitHub) are not indexed there.
 
 ## Open issues
 
