@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\newcommand{\figdir}{figures}
+\newcommand{\panel}[2]{\includegraphics[width=#1]{\figdir/#2.pdf}}
+
+\title{The Loganome: transcriptome quantification across vertebrates from assemblies of public RNA-seq}
+\author{David A. Knowles}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Sequence Read Archive holds millions of RNA-seq runs from thousands of species, but reusing them requires downloading, storing and realigning petabytes of reads. Logan provides de Bruijn graph assemblies, unitigs and contigs, of every public run. We ask whether these assemblies can replace raw reads for transcriptome quantification. We aligned Logan unitigs and contigs from eight \textit{Drosophila melanogaster} and zebrafish runs to their reference genomes and compared splice junctions, alternative splicing, gene expression, base-level coverage and splice-site usage with the same quantities from read alignments. Unitigs recovered 99\% of junctions supported by at least ten reads and both splice forms of a median 95\% of cassette exons detected in reads, while contigs recovered both forms for 14\%, because contig construction merges alternative paths. Gene expression from unitigs correlated with read-based estimates at a median Spearman $\rho = 0.96$, gene-body coverage profiles at a median $r = 0.97$, and splice-site usage targets of the form used to train SpliceAI2 at $r = 0.88$--$0.96$. Results were unchanged without gene annotation. For 38 vertebrate species with at least 1,000 runs each (410,606 runs), unitigs occupy 79 TB against 765 TB of compressed reads, and aligning them takes about a third of the time of read alignment. We are using this approach to build the Loganome, a uniformly processed atlas of splicing and expression across vertebrates.
+\end{abstract}
+
+\section{Introduction}
+
+Public sequencing archives contain a large and growing fraction of all RNA-seq data ever generated. The Sequence Read Archive (SRA) holds tens of petabases of reads \citep{katz2022sra}, including millions of transcriptomic runs from thousands of species, tissues, developmental stages and perturbations. This collection is a resource for comparative transcriptomics and, increasingly, for training models that predict splicing and expression from DNA sequence \citep{jaganathan2019spliceai,zeng2022pangolin,avsec2025alphagenome,jaganathan2026spliceai2}.
+
+Using these data is labor, storage and compute intensive. Each study must be located, downloaded, converted from the SRA format and realigned, and metadata must be harmonized across submitters. Resources such as recount3 \citep{wilks2021recount3} have done this for human and mouse, but most other species remain available only as raw reads. Uniform reprocessing at the scale of the archive has been out of reach for most groups.
+
+Logan \citep{chikhi2024logan} assembled every public SRA run, producing compacted de Bruijn graph unitigs and contigs ($k = 31$) annotated with the mean abundance of their $k$-mers. These assemblies are an order of magnitude smaller than the reads and are available without credentials. Whether they retain the information needed for transcriptome quantification is not known. Assemblies discard read-level counts and strand, keep only $k$-mers above an abundance threshold, and, for contigs, simplify the graph by removing tips and merging bubbles, which could remove minor isoforms.
+
+Here we compare Logan unitigs, Logan contigs and raw reads for the quantities needed in a cross-species splicing and expression atlas: splice junctions, alternative exon inclusion, gene expression, base-level coverage and splice-site usage. We find that unitigs reproduce read-based estimates closely and contigs lose most alternative splicing. We then describe the set of species and runs for which we are applying this approach.
+
+\section{Results}
+
+\subsection{RNA-seq in Logan across species}
+
+Of 38.1 million runs in Logan, 7.7 million are transcriptomic and 6.0 million are bulk short-read RNA-seq (Fig.~\ref{fig:overview}a). Excluding human and mouse, which account for 3.7 million bulk runs, and requiring a species-level taxonomic assignment and an assembly leaves 1.8 million runs. Of these, 1.6 million come from eukaryotic species with at least 30 runs, and 1.25 million from the 923 of those species with an annotated genome in Ensembl \citep{dyer2025ensembl}. Runs are concentrated in few species: among the 923, the ten largest hold 48\% of runs.
+
+For a first release we selected the 38 vertebrate species with at least 1,000 bulk runs each, totalling 410,606 runs (Fig.~\ref{fig:overview}b). These comprise 22 mammals (275,608 runs), 10 ray-finned fish (94,811), 4 birds (33,660) and 2 amphibians (6,527). We excluded four rhesus macaque projects with about 40 Gb per run, 10--20 times typical bulk depth, which together accounted for 48 TB of unitigs.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}\panel{\linewidth}{fig1a_funnel}\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}\vspace{0pt}\panel{\linewidth}{fig1b_v1_species}\end{minipage}
+\caption{RNA-seq in Logan. \textbf{a}, Runs remaining after each selection step, from all Logan runs to bulk short-read RNA-seq from non-human, non-mouse eukaryotic species with at least 30 runs and an Ensembl genome. \textbf{b}, Bulk runs per species for the 38 vertebrate species with at least 1,000 runs, coloured by class.}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Aligning Logan assemblies to reference genomes}
+
+To assess what is lost relative to reads, we selected eight bulk, paired-end, poly(A)-selected runs of 2--5 Gb, four from \textit{D. melanogaster} and four from zebrafish, each from a different BioProject (Methods). For each run we aligned the raw reads with STAR \citep{dobin2013star} and aligned the Logan unitigs and contigs to the same genome. Logan sequences are short: a median 96\% of unitigs and 45\% of contigs are under 100 bp. A spliced long-sequence aligner, minimap2 \citep{li2018minimap2}, placed almost none of these, so we aligned sequences of at least 100 bp with minimap2 and shorter sequences with STAR as single-end reads. We weighted each aligned sequence by its mean $k$-mer abundance $\kappa$, which plays the role of a read count. After filtering for unique alignments, a median 84\% of the abundance-weighted unitig sequence aligned (80\% for contigs).
+
+\subsection{Unitigs recover read-supported splice junctions}
+
+We defined a junction weight as the summed $\kappa$ of the Logan sequences whose alignment contains that intron, and compared junctions with those from uniquely mapped reads. Unitigs recovered a median 94\% of read junctions supported by 3--9 reads and 99\% of those supported by 10 or more, while contigs recovered 56\% and 88--90\% (Fig.~\ref{fig:junctions}a). Of the junctions found in unitigs, a median 89\% were also observed in reads, rising to 95\% for junctions with weight at least 5 (Fig.~\ref{fig:junctions}c). Contig junctions had higher support (98\%) but were fewer, a median 36,000 per run against 70,000 for unitigs.
+
+Both aligners used gene annotation in this comparison. To test whether annotation inflated recovery, we repeated all alignments without annotation for reads and Logan sequences. Recovery changed by at most 1.5 percentage points for unitigs (Fig.~\ref{fig:junctions}a). Without annotation, unitigs recovered a median 83\% (range 38--92\%) of unannotated junctions supported by at least 10 reads, compared with 34\% for contigs (Fig.~\ref{fig:junctions}b). The lowest value came from a run in which 56\% of reads mapped to multiple loci, consistent with abundant ribosomal RNA.
+
+\begin{figure}[t]
+\centering
+\panel{0.56\textwidth}{fig2a_recall}%
+\panel{0.21\textwidth}{fig2b_novel}%
+\panel{0.21\textwidth}{fig2c_precision}
+\caption{Splice junction recovery. \textbf{a}, Fraction of junctions detected in uniquely mapped reads that are also found in Logan contigs or unitigs, by number of supporting reads, with gene annotation used by both aligners (left) or by neither (right). Points are runs ($n = 8$), lines connect medians. \textbf{b}, Recovery of annotated and unannotated junctions with at least 10 supporting reads, without annotation. \textbf{c}, Fraction of junctions found in Logan sequences that are also observed in reads, for all junctions and for those with weight $w \geq 5$. Horizontal bars, medians.}
+\label{fig:junctions}
+\end{figure}
+
+\subsection{Contig construction removes alternative splice forms}
+
+Alternative splicing creates bubbles in the de Bruijn graph, and contig construction merges bubbles. We identified cassette exons from read junctions, requiring the skipping junction and both inclusion junctions to be supported by at least three reads, at least ten reads in total, and a percent spliced in (PSI) between 0.1 and 0.9. Unitigs contained the skipping junction and both inclusion junctions for a median 95\% of these exons (range 80--97\%), while contigs did so for 14\% (range 8--28\%; Fig.~\ref{fig:splicing}a). Contigs typically retained only the inclusion or only the skipping form (Fig.~\ref{fig:splicing}b). Where both forms were found, PSI from unitig weights correlated with PSI from reads at Spearman $\rho = 0.94$ across 6,367 exons (Fig.~\ref{fig:splicing}c), compared with a median $\rho = 0.89$ for contigs. These results were the same without annotation (95\% and 14\%). Figure~\ref{fig:expression}d shows an example in a \textit{D. melanogaster} ovary sample: reads and unitigs support both inclusion junctions and the skipping junction of an exon in FBgn0250753 (read PSI 0.59), and contigs contain only the inclusion junctions.
+
+\begin{figure}[t]
+\centering
+\panel{0.36\textwidth}{fig3a_cassette}%
+\panel{0.27\textwidth}{fig3b_categories}%
+\panel{0.33\textwidth}{fig3c_psi}
+\caption{Alternative splicing. \textbf{a}, Fraction of cassette exons detected in reads (PSI between 0.1 and 0.9) for which the skipping junction and both inclusion junctions are found in contigs or unitigs, per run. \textbf{b}, Median fractions of these exons for which contigs or unitigs contain both forms, only the inclusion junctions, only the skipping junction, or neither complete form. \textbf{c}, PSI estimated from unitig junction weights against PSI from read counts, pooled over runs, for exons with both forms found in unitigs. Colour, $\log_{10}$ number of exons per bin.}
+\label{fig:splicing}
+\end{figure}
+
+\subsection{Expression and coverage}
+
+We estimated gene expression from Logan alignments as abundance-weighted exonic coverage normalized by exonic length, analogous to transcripts per million (TPM; Methods). For genes with at least ten reads, unitig estimates correlated with read-based TPM at a median Spearman $\rho = 0.96$ (range 0.94--0.97) and contig estimates at 0.93 (0.89--0.95; Fig.~\ref{fig:expression}a,b). Unitigs detected over 99.9\% of genes with TPM at least 10 in reads. Unitig estimates were lower than read estimates for lowly expressed genes (Fig.~\ref{fig:expression}a), consistent with the absence of low-abundance $k$-mers from the assemblies.
+
+Sequence-to-function models such as AlphaGenome are trained on base-level RNA-seq coverage \citep{avsec2025alphagenome}. We computed abundance-weighted unitig coverage at each genomic position and compared it with unique-read coverage over the bodies of genes with TPM at least 10 and length at least 1 kb. Per gene, the profiles of $\log(1 + \text{coverage})$ in 32 bp bins correlated at a median Pearson $r = 0.97$ across 50,436 gene-run pairs (Fig.~\ref{fig:expression}c), and 99.9\% of 128 bp bins with mean read coverage of at least 5 had unitig coverage. Unitig coverage is unstranded, because Logan counts canonical $k$-mers.
+
+\begin{figure}[t]
+\centering
+\panel{0.38\textwidth}{fig4a_tpm}%
+\panel{0.18\textwidth}{fig4b_tpm_runs}%
+\panel{0.42\textwidth}{fig4c_shape}\\[4pt]
+\panel{0.9\textwidth}{fig4d_locus}
+\caption{Expression and coverage. \textbf{a}, Gene expression from unitigs against reads for one zebrafish intestine run. Colour, $\log_{10}$ number of genes per bin. \textbf{b}, Spearman correlation between Logan and read-based TPM for genes with at least 10 reads, per run. \textbf{c}, Pearson correlation of per-gene coverage profiles ($\log(1 + x)$ in 32 bp bins) between unitigs and reads, for genes with TPM at least 10, per run. \textbf{d}, Coverage and junctions at a cassette exon in a \textit{D. melanogaster} ovary run, from reads (uniquely mapped), unitigs and contigs (abundance weighted). Coverage is scaled to the maximum of each track; arcs show the inclusion and skipping junctions labelled with read counts or summed abundance.}
+\label{fig:expression}
+\end{figure}
+
+\subsection{Splice-site usage and training targets}
+
+Pangolin and SpliceAI2 are trained on splice-site usage \citep{zeng2022pangolin,jaganathan2026spliceai2}. We first computed per-run splice-site usage as the junction weight at a splice site divided by the junction weight plus the weight of unspliced sequence spanning the site (Methods). At sites with at least 20 supporting reads, 99\% had unitig support, and unitig usage correlated with read usage at a median Spearman $\rho = 0.84$ among sites with read usage below 0.9 (range 0.72--0.93), with a median absolute difference of 0.017 (Fig.~\ref{fig:ssu}a).
+
+SpliceAI2 uses targets derived from junction counts alone, summed over all runs of a species and normalized within each gene \citep{jaganathan2026spliceai2}. We computed these targets from reads and from unitigs, pooling the four runs of each species. Site usage correlated at Pearson $r = 0.96$ for \textit{D. melanogaster} (74,140 sites in 6,110 genes) and $r = 0.88$ for zebrafish (163,120 sites in 6,822 genes), and junction usage at $r = 0.97$ and $0.92$ (Fig.~\ref{fig:ssu}b). In zebrafish, unitig usage of non-dominant sites was systematically lower than read usage. Sites present in reads but absent from unitigs had a median of one supporting read; 0.15\% (\textit{D. melanogaster}) and 0.9\% (zebrafish) of sites with usage at least 5\% were missing.
+
+\begin{figure}[t]
+\centering
+\panel{0.36\textwidth}{fig5a_ssu}%
+\panel{0.62\textwidth}{fig5b_spliceai2}
+\caption{Splice-site usage. \textbf{a}, Per-run splice-site usage from unitigs against reads, pooled over runs, for sites with at least 20 supporting reads. \textbf{b}, SpliceAI2-style site usage (junction counts summed over the four runs of each species, normalized by the largest site count in the gene, cube root) from unitigs against reads. Colour, $\log_{10}$ number of sites per bin.}
+\label{fig:ssu}
+\end{figure}
+
+\subsection{Storage and compute}
+
+Per pilot run, the compressed reads occupied a median 1.47 GB, the unitigs 106 MB and the contigs 10 MB (Fig.~\ref{fig:resources}a). The aligned features needed to recompute every quantity above took 38 MB per run, and an integer coverage track 7 MB. Aligning unitigs took 3.2 times less wall time than aligning reads for zebrafish and 4.7 times less across all eight runs, excluding the conversion of SRA files to FASTQ that read alignment also requires (Fig.~\ref{fig:resources}b). For the 38 selected species, unitigs occupy 79 TB and 137 Tbp against 765 TB and 2,000 Tbp for the reads (Table~\ref{tab:resources}).
+
+\begin{figure}[t]
+\centering
+\panel{0.45\textwidth}{fig6a_storage}%
+\panel{0.4\textwidth}{fig6b_time}
+\caption{Resources. \textbf{a}, Storage per pilot run for compressed reads (SRA), Logan unitigs and contigs (zstd), aligned unitig features (blocks, junctions; parquet) and an integer unitig coverage track (figwig). Bars, medians; points, runs. \textbf{b}, Alignment wall time per run with 16 threads for reads (STAR) and unitigs (minimap2 for sequences of at least 100 bp, STAR for shorter ones). Lines connect the same run.}
+\label{fig:resources}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Raw reads and Logan assemblies for the 38 selected vertebrate species (410,606 runs).}
+\label{tab:resources}
+\begin{tabular}{lrr}
+\toprule
+ & Sequence (Tbp) & Compressed size (TB) \\
+\midrule
+Reads (SRA) & 2,000 & 765 \\
+Logan unitigs & 137 & 79 \\
+Logan contigs & 24 & 9 \\
+\midrule
+Reduction, reads to unitigs & 14.6$\times$ & 9.6$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+
+Logan unitigs retain the splice junctions, alternative exon inclusion, gene expression, coverage profiles and splice-site usage that read alignments provide, at a tenth of the storage and about a third of the alignment time. Contigs do not: merging bubbles during contig construction removes one form of most alternatively spliced exons, and contigs should not be used for splicing analyses.
+
+Several properties of the assemblies limit what can be measured. Coverage is unstranded, so strand must be assigned from splice-site motifs or annotation, and antisense or overlapping transcription cannot be separated. The mean $k$-mer abundance is not a read count, and low-abundance $k$-mers are absent, so lowly expressed genes and junctions with one or two reads are under-recovered (Fig.~\ref{fig:junctions}a). In zebrafish, usage of non-dominant splice sites was lower in unitigs than in reads, which may reflect ambiguous $k$-mers from duplicated genes or the nonlinear relation between $k$-mer abundance and read depth; per-species calibration may be needed. The pilot comprises eight runs from two species, and the comparison will be extended to mammals as the full set is processed.
+
+The Loganome will provide, for each run, aligned junctions and coverage, and for each species, pooled junction tables and splice-site usage targets. Quality control of runs and exploratory analysis of the atlas will be described in a later version.
+
+\section{Methods}
+
+\subsection{Run selection}
+We used the Logan accession table (v1.2), which combines SRA run metadata with Logan assembly statistics, and the Logan run-to-taxon table. We classified runs with library source TRANSCRIPTOMIC as single-cell (library source TRANSCRIPTOMIC SINGLE CELL), other assays (assay type other than RNA-Seq), non-standard selections (for example small RNA, CAGE, RACE, capture), long-read (non-short-read platforms), or bulk short-read RNA-seq. We mapped each run's taxon to species rank with the NCBI taxonomy and matched species to Ensembl release 116, Ensembl Genomes and Ensembl Rapid Release genomes by species taxon, preferring the main release and the genome whose production name matches the binomial. We required a non-empty Logan contig set.
+
+\subsection{Pilot runs and alignment}
+Pilot runs were bulk, paired-end Illumina runs with cDNA, poly(A) or oligo(dT) selection, 2--5 Gb, read length at least 100 bp, an annotated tissue, released in 2016 or later, one per BioProject, from \textit{D. melanogaster} (BDGP6.54) and zebrafish (GRCz11), with Ensembl gene annotation. Reads were aligned with STAR 2.7.11b with a genome index built with the annotation, or without it for the annotation-free comparison, and only uniquely mapped reads (MAPQ 255) were used. Logan unitig and contig files were split at 100 bp. Sequences of at least 100 bp were aligned with minimap2 2.29 (\texttt{-x splice:hq}, with annotated junctions supplied as a BED file in the annotated comparison) and shorter sequences with STAR as single-end reads. We kept primary alignments with mapping quality at least 5.
+
+\subsection{Junctions and alternative splicing}
+For a Logan sequence $s$ let $\kappa_s$ (scalar) be its mean $k$-mer abundance. For an intron $j$, defined by its genomic start and end, the junction weight is
+\begin{equation}
+w_j = \sum_{s \in S_j} \kappa_s,
+\end{equation}
+where $S_j$ is the set of aligned sequences whose alignment contains a gap equal to $j$. Read junction counts are the uniquely mapped read counts reported by STAR. A read junction is recovered if a Logan junction with the same coordinates exists. Cassette exons $[b, c)$ were defined from read junctions as a skipping junction $(a, d)$ and inclusion junctions $(a, b)$ and $(c, d)$ with $a < b < c < d$, each supported by at least 3 reads, with at least 10 reads in total and read PSI between 0.1 and 0.9, where
+\begin{equation}
+\psi = \frac{(w_{ab} + w_{cd})/2}{(w_{ab} + w_{cd})/2 + w_{ad}},
+\end{equation}
+computed with read counts or Logan weights in place of $w$.
+
+\subsection{Expression and coverage}
+For a gene $g$ let $E_g$ be the union of its exons, $\ell_g$ (bp) its length, and $o_{sg}$ (bp) the number of aligned bases of sequence $s$ that overlap $E_g$. The abundance-weighted coverage is $c_g = \sum_s \kappa_s o_{sg}$ and the expression estimate is
+\begin{equation}
+\mathrm{TPM}_g = 10^6 \, \frac{c_g / \ell_g}{\sum_h c_h / \ell_h},
+\end{equation}
+with the sum over all genes $h$. The read-based estimate uses STAR gene counts in place of $c_g$. Base-level coverage at position $p$ is $x_p = \sum_s \kappa_s \, \mathbb{1}[p \in A_s]$, where $A_s$ is the set of positions covered by the aligned blocks of $s$ (excluding introns). For coverage tracks we store $\lfloor x_p + 0.5 \rfloor$ as integers in figwig files.
+
+\subsection{Splice-site usage}
+For a splice site at position $p$, let $J_p$ be the summed weight of junctions with an end at $p$ and $U_p$ the summed weight of unspliced aligned blocks covering $[p - 5, p + 5)$. Per-run splice-site usage is $u_p = J_p / (J_p + U_p)$, computed with read counts or Logan weights. Following SpliceAI2 \citep{jaganathan2026spliceai2}, pooled targets use junction counts summed over runs, restricted to junctions with both ends in the same protein-coding gene $G$ and at least one annotated end. Donor and acceptor usage are
+\begin{equation}
+v_p = \left( \frac{J_p}{\max_{q \in G} J_q} \right)^{1/3},
+\end{equation}
+where the maximum is over donor and acceptor sites of $G$, and junction usage is $(n_j / \max_{q \in G} J_q)^{1/3}$ for a junction with count or weight $n_j$. For reads we kept genes with a maximum site count of at least 100 in the pooled pilot data.
+
+\subsection{Processing of the selected species}
+For the 38 selected species, unitigs are processed in batches of up to 100 runs of one species, with genome indices built without annotation. Per run we store junction weights, alignment summaries and an integer coverage track. Runs were classified, joined and summarized with DuckDB \citep{raasveldt2019duckdb} and Polars, and coverage tracks are written with figwig \citep{figwig}.
+
+\subsection*{Code availability}
+Code is available at \url{https://github.com/davidaknowles/loganome}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+
+\end{document}

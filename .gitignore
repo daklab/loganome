@@ -2,3 +2,13 @@ data/
 logs/
 __pycache__/
 *.parquet
+
+# LaTeX build files
+paper/*.aux
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.bbl
+paper/*.blg
+paper/*.out
+paper/build.log

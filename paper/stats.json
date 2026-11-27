@@ -1,0 +1,217 @@
+{
+ "funnel": {
+  "All Logan runs": 38072291,
+  "Transcriptomic": 7741977,
+  "Bulk short-read RNA-seq": 6019219,
+  "Non-human, non-mouse": 1832507,
+  "Eukaryotic species": 1697477,
+  "Species with \u226530 runs": 1597796,
+  "Species with Ensembl genome": 1251272
+ },
+ "n_species_loganome": 923,
+ "v1": {
+  "species": 38,
+  "runs": 410606,
+  "by_class": [
+   {
+    "class": "Amphibians",
+    "n_species": 2,
+    "n_runs": 6527
+   },
+   {
+    "class": "Birds",
+    "n_species": 4,
+    "n_runs": 33660
+   },
+   {
+    "class": "Mammals",
+    "n_species": 22,
+    "n_runs": 275608
+   },
+   {
+    "class": "Ray-finned fish",
+    "n_species": 10,
+    "n_runs": 94811
+   }
+  ]
+ },
+ "recall_annot_contigs_1-2": 0.07272816259891345,
+ "recall_annot_contigs_3-9": 0.5571778281194835,
+ "recall_annot_contigs_10-99": 0.8750074025490009,
+ "recall_annot_contigs_>=100": 0.900053956550474,
+ "precision_any_annot_contigs": 0.9764041032666226,
+ "precision_w5_annot_contigs": 0.9819222031865005,
+ "cassette_both_annot_contigs": 0.13558207833896802,
+ "psi_spearman_annot_contigs": 0.8890554414244602,
+ "n_logan_junc_annot_contigs": 36232.5,
+ "recall_annot_unitigs_1-2": 0.3494581098094938,
+ "recall_annot_unitigs_3-9": 0.9414886444183502,
+ "recall_annot_unitigs_10-99": 0.9894867014721856,
+ "recall_annot_unitigs_>=100": 0.991256940570965,
+ "precision_any_annot_unitigs": 0.8898269529060597,
+ "precision_w5_annot_unitigs": 0.9538448416030213,
+ "cassette_both_annot_unitigs": 0.9492163930049393,
+ "psi_spearman_annot_unitigs": 0.931377636072211,
+ "n_logan_junc_annot_unitigs": 69624.0,
+ "recall_noannot_contigs_1-2": 0.10496239544357676,
+ "recall_noannot_contigs_3-9": 0.6220253652941253,
+ "recall_noannot_contigs_10-99": 0.8900267964998878,
+ "recall_noannot_contigs_>=100": 0.8999980605454608,
+ "precision_any_noannot_contigs": 0.9723620258837201,
+ "precision_w5_noannot_contigs": 0.9779653754490992,
+ "cassette_both_noannot_contigs": 0.13748296349225253,
+ "psi_spearman_noannot_contigs": 0.8960226469892989,
+ "n_logan_junc_noannot_contigs": 36175.0,
+ "recall_noannot_unitigs_1-2": 0.3604823757322737,
+ "recall_noannot_unitigs_3-9": 0.9569132521624268,
+ "recall_noannot_unitigs_10-99": 0.9861768220176585,
+ "recall_noannot_unitigs_>=100": 0.9860516867194077,
+ "precision_any_noannot_unitigs": 0.8732166574980622,
+ "precision_w5_noannot_unitigs": 0.9465325473097853,
+ "cassette_both_noannot_unitigs": 0.9403441662671197,
+ "psi_spearman_noannot_unitigs": 0.947852174675766,
+ "n_logan_junc_noannot_unitigs": 68487.5,
+ "recall10_novel_contigs": 0.33769147116524856,
+ "recall10_annot_contigs": 0.9116090663942014,
+ "recall10_novel_range_contigs": [
+  0.08280254777070063,
+  0.6898852415265546
+ ],
+ "recall10_novel_unitigs": 0.8263919179121855,
+ "recall10_annot_unitigs": 0.9913110103034724,
+ "recall10_novel_range_unitigs": [
+  0.37579617834394907,
+  0.924434638720353
+ ],
+ "n_reads10_novel_median": 906.5,
+ "psi_pooled_unitigs_spearman": 0.9355878607642226,
+ "psi_pooled_unitigs_n": 6367,
+ "tpm_example": {
+  "acc": "SRR19805443",
+  "spearman": 0.9682425549654352
+ },
+ "tpm_spearman_contigs": 0.9324610927307811,
+ "tpm_spearman_range_contigs": [
+  0.8884616065413484,
+  0.9473909432832963
+ ],
+ "detect_tpm10_contigs": 0.9874504266746902,
+ "frac_lt100_contigs": 0.44602318443669475,
+ "frac_kabp_aligned_contigs": 0.8040812483558686,
+ "n_seq_contigs": 140322.5,
+ "tpm_spearman_unitigs": 0.9611230523802806,
+ "tpm_spearman_range_unitigs": [
+  0.9423201161498383,
+  0.969528952010922
+ ],
+ "detect_tpm10_unitigs": 0.999285913562689,
+ "frac_lt100_unitigs": 0.9599321200875599,
+ "frac_kabp_aligned_unitigs": 0.8362760020608048,
+ "n_seq_unitigs": 3814614.0,
+ "coverage_shape_median": 0.9667985439300537,
+ "coverage_shape_n_genes": 50436,
+ "feat_cov_gene_shape_r_median": 0.969682514667511,
+ "feat_cov_bins128_pearson_log": 0.9749917984008789,
+ "feat_cov_read_bins_with_logan": 0.9985237027175169,
+ "feat_ssu_sites_covered": 0.9934886792166044,
+ "feat_ssu_spearman": 0.8102965532726027,
+ "feat_ssu_spearman_lt0.9": 0.8382651882559106,
+ "feat_ssu_mae": 0.01713288427752363,
+ "feat_n_sites_lt0.9": 4528.0,
+ "feat_intermediate_bytes": 37591179.5,
+ "feat_ssu_spearman_lt0.9_range": [
+  0.7245523427096581,
+  0.9328083294826166
+ ],
+ "locus": {
+  "acc": "SRR8515676",
+  "chrom": "3R",
+  "start": 5598964,
+  "end": 5600687,
+  "gene": "FBgn0250753",
+  "reads_inclusion": 368.0,
+  "reads_skip": 257,
+  "psi_reads": 0.5888
+ },
+ "ssu_pooled_spearman": 0.7772302609375189,
+ "spliceai2_dmel": {
+  "genes": 6110,
+  "sites": 74140,
+  "site_r": 0.961555881981827,
+  "junction_r": 0.9711137286906486
+ },
+ "spliceai2_drer": {
+  "genes": 6822,
+  "sites": 163120,
+  "site_r": 0.8825305879538166,
+  "junction_r": 0.918315661953539
+ },
+ "storage_median_mb": {
+  "Alignment features": 37.5911795,
+  "Coverage track": 7.333429625,
+  "SRA reads": 1474.5,
+  "Unitigs": 105.873566,
+  "Contigs": 9.8460625
+ },
+ "align_seconds": [
+  {
+   "acc": "SRR10606778",
+   "species": "D. melanogaster",
+   "Reads (STAR)": 467.0,
+   "Unitigs (minimap2 + STAR)": 33.431
+  },
+  {
+   "acc": "SRR8515676",
+   "species": "D. melanogaster",
+   "Reads (STAR)": 74.0,
+   "Unitigs (minimap2 + STAR)": 17.154
+  },
+  {
+   "acc": "SRR7963528",
+   "species": "D. melanogaster",
+   "Reads (STAR)": 93.0,
+   "Unitigs (minimap2 + STAR)": 19.756999999999998
+  },
+  {
+   "acc": "SRR8497627",
+   "species": "D. melanogaster",
+   "Reads (STAR)": 228.0,
+   "Unitigs (minimap2 + STAR)": 40.239999999999995
+  },
+  {
+   "acc": "SRR22985554",
+   "species": "D. rerio",
+   "Reads (STAR)": 182.0,
+   "Unitigs (minimap2 + STAR)": 47.219
+  },
+  {
+   "acc": "SRR8356793",
+   "species": "D. rerio",
+   "Reads (STAR)": 75.0,
+   "Unitigs (minimap2 + STAR)": 56.282
+  },
+  {
+   "acc": "SRR19805443",
+   "species": "D. rerio",
+   "Reads (STAR)": 187.0,
+   "Unitigs (minimap2 + STAR)": 52.122
+  },
+  {
+   "acc": "SRR7244611",
+   "species": "D. rerio",
+   "Reads (STAR)": 275.0,
+   "Unitigs (minimap2 + STAR)": 72.38900000000001
+  }
+ ],
+ "align_ratio_total": 4.669308965900163,
+ "align_ratio_drer": 3.153342806518955,
+ "v1_totals": {
+  "read_tbp": 1999.539142,
+  "sra_tb": 764.623551,
+  "unitig_tbp": 136.899756879436,
+  "unitig_tb": 79.4122149789,
+  "contig_tbp": 23.931846038268,
+  "contig_tb": 8.937525244564,
+  "runs": 410606
+ }
+}

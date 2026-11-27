@@ -97,6 +97,13 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 
 - 2026-11-20: dropped the four deep macaque BioProjects (16,184 runs; `EXCLUDE_BIOPROJECTS` in `scripts/03_select_vertebrate_v1.py`); v1 is now 38 species and 410,606 runs. 241 pending batches (oversized, or containing excluded runs) were superseded (`data/v1/superseded_tasks.txt`). Their remaining 7,912 runs were re-split by `scripts/v1/resplit.py` into 490 batches (tasks 4290–4779) of ≤100 runs and ≤30 GB. Four oversized batches already running were left to finish.
 
+## Manuscript draft (2026-11-27)
+
+- `paper/loganome.tex` (+ `refs.bib`) covers the comparison of contigs, unitigs and reads: junctions, alternative splicing, expression, coverage, splice-site usage, SpliceAI2-style targets, and resources. QC and EDA sections are to be added.
+- Figures: `scripts/paper/make_figures.py` writes one PDF per panel to `paper/figures/` and numbers to `paper/stats.json`. It runs in about 3 min on 4 cores. Build the PDF with latexmk.
+- New observation: pooled SpliceAI2-style site usage in zebrafish is systematically lower for non-dominant sites in unitigs than in reads. Also, unitig TPM is lower than read TPM for lowly expressed genes (low-abundance k-mer loss).
+- References were written from memory: check the Logan, AlphaGenome, Ensembl 2025 and SpliceAI2 entries before submission.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
