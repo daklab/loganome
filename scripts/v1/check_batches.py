@@ -12,7 +12,7 @@ import polars as pl
 D = Path("data/v1")
 move = "--move" in sys.argv
 m = pl.read_csv(D / "manifest.tsv", separator="\t")
-bad_dir = Path(f"/scratch/{Path.home().name}_loganome_v1_bad")
+bad_dir = D / "bad"  # on GPFS: moving to node or VM /scratch filled local disks
 sup_f = D / "superseded_tasks.txt"
 superseded = {int(x) for x in sup_f.read_text().split()} if sup_f.exists() else set()
 rerun, n_good, n_bad = [], 0, 0
