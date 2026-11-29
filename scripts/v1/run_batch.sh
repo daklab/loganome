@@ -31,7 +31,16 @@ FREE_GB=$(df -BG --output=avail /scratch | tail -1 | tr -dc 0-9)
 if [ -n "$NEED_GB" ] && [ "$FREE_GB" -lt "$NEED_GB" ]; then echo "insufficient scratch: need ${NEED_GB}G, free ${FREE_GB}G"; exit 3; fi
 
 # 1. download unitigs (8 parallel streams)
-cat "$RUNS" | xargs -P 8 -I{} sh -c 'aws s3 cp --no-sign-request --quiet s3://logan-pub/u/{}/{}.unitigs.fa.zst dl/ || echo {} >> missing.txt'
+# up to 3 attempts per run; a run is "missing" only if absent from the bucket, any other failure fails the batch
+fetch() {
+  for i in 1 2 3; do aws s3 cp --no-sign-request --quiet s3://logan-pub/u/$1/$1.unitigs.fa.zst dl/ && return 0; sleep $((20 * i)); done
+  if aws s3 ls --no-sign-request s3://logan-pub/u/$1/$1.unitigs.fa.zst > /dev/null 2>&1; then echo $1 >> dl_failed.txt; else echo $1 >> missing.txt; fi
+}
+export -f fetch
+cat "$RUNS" | xargs -P 8 -I{} bash -c 'fetch {}'
+[ -s dl_failed.txt ] && { echo "download failed for $(wc -l < dl_failed.txt) runs present in the bucket"; exit 5; }
+N_EXP=$(grep -c . "$RUNS"); N_MISS=$( [ -f missing.txt ] && wc -l < missing.txt || echo 0 ); N_GOT=$(ls dl/*.unitigs.fa.zst 2>/dev/null | wc -l)
+[ "$N_GOT" -eq $(( N_EXP - N_MISS )) ] || { echo "downloaded $N_GOT of $N_EXP runs ($N_MISS missing)"; exit 5; }
 stamp download
 du -sb dl | cut -f1 > download_bytes.txt
 
