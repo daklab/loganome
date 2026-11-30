@@ -14,7 +14,7 @@ module load minimap2/2.29 samtools/1.21 bedtools/2.31.0-GCC-12.3.0 awscli
 # STAR is loaded only in a subshell: its GCC 13.2 / HTSlib 1.19 libraries break samtools 1.21, and
 # the GCC 12.3 libraries of bedtools break STAR
 # remove stale leftovers of earlier batches on this node (batches still running here are kept)
-PURGE=1 $REPO/scripts/v1/scrub_node.sh > /dev/null 2>&1 || true
+PURGE=1 SELF_NAME="${PROD}_b$BATCH" $REPO/scripts/v1/scrub_node.sh > /dev/null 2>&1 || true
 TMP=/scratch/${USER}_loganome_v1/${PROD}_b$BATCH
 rm -rf "$TMP"; mkdir -p "$TMP"/{dl,ka,fa} "$OUT"
 cd "$TMP"
