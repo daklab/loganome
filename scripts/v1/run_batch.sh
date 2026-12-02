@@ -32,8 +32,17 @@ if [ -n "$NEED_GB" ] && [ "$FREE_GB" -lt "$NEED_GB" ]; then echo "insufficient s
 
 # 1. download unitigs (8 parallel streams)
 # up to 3 attempts per run; a run is "missing" only if absent from the bucket, any other failure fails the batch
+# a file that downloads but stays corrupt (some Logan files are damaged at source) is recorded and skipped
 fetch() {
-  for i in 1 2 3; do aws s3 cp --no-sign-request --quiet s3://logan-pub/u/$1/$1.unitigs.fa.zst dl/ && return 0; sleep $((20 * i)); done
+  local corrupt=0
+  for i in 1 2 3; do
+    if aws s3 cp --no-sign-request --quiet s3://logan-pub/u/$1/$1.unitigs.fa.zst dl/; then
+      zstd -tq "dl/$1.unitigs.fa.zst" 2>/dev/null && return 0
+      rm -f "dl/${1:?}.unitigs.fa.zst"; corrupt=1
+    fi
+    sleep $((20 * i))
+  done
+  [ $corrupt = 1 ] && { echo $1 >> corrupt.txt; echo $1 >> missing.txt; return 0; }
   if aws s3 ls --no-sign-request s3://logan-pub/u/$1/$1.unitigs.fa.zst > /dev/null 2>&1; then echo $1 >> dl_failed.txt; else echo $1 >> missing.txt; fi
 }
 export -f fetch
@@ -81,6 +90,7 @@ stamp process
 
 cp junctions.parquet qc.parquet coverage.fw timing_py.tsv timing_sh.tsv download_bytes.txt star_Log.final.out minimap2.log "$OUT"/
 [ -f missing.txt ] && cp missing.txt "$OUT"/
+[ -f corrupt.txt ] && cp corrupt.txt "$OUT"/
 touch "$OUT/DONE"
 cd /; rm -rf "$TMP"   # node-local download/alignment cache for this batch
 echo "batch done"

@@ -20,7 +20,7 @@ def blocks_and_junctions(bed12_files: list, ka_files: list, tmp: Path, threads: 
     con = duckdb.connect(str(tmp / "batch.duckdb"))
     con.execute(f"SET threads={threads}; SET memory_limit='{memory}'; SET temp_directory='{tmp / 'duck_tmp'}'")
     con.execute(f"""CREATE TABLE ka AS SELECT * FROM read_csv({[str(f) for f in ka_files]}, delim='\t',
-                    header=false, columns={{'id': 'VARCHAR', 'ka': 'DOUBLE', 'len': 'INTEGER'}})""")
+                    header=false, columns={{'id': 'VARCHAR', 'ka': 'DOUBLE', 'len': 'BIGINT'}})""")
     con.execute(f"""
       CREATE TABLE blocks AS
       WITH a AS (
