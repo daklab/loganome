@@ -58,9 +58,10 @@ split_one() {  # per-run ka/length table and length split of one unitig file
   set -o pipefail
   a=$(basename $1 .unitigs.fa.zst)
   # ids are rewritten as <acc>_<index>: some Logan files name unitigs by bare index, which would not
-  # identify the run and would collide between runs of a batch
+  # identify the run and would collide between runs of a batch. Records whose header lacks exactly one
+  # numeric ka:f: field (garbled headers occur in a few Logan files) are skipped.
   zstd -dc $1 | awk -v A=$a -v K=ka/$a.tsv -v L=fa/$a.long.fa -v S=fa/$a.short.fa \
-    '/^>/{id=substr($1,2); sub(/^.*_/, "", id); id=A"_"id; split($2,x,":"); ka=x[3]; next} {n=length($0); print id"\t"ka"\t"n > K; if(n>=100) print ">"id"\n"$0 > L; else print ">"id"\n"$0 > S}' \
+    '/^>/{id=substr($1,2); sub(/^.*_/, "", id); id=A"_"id; ka=""; if (gsub(/ka:f:/, "&") == 1 && match($0, /ka:f:[0-9.eE+-]+/)) ka=substr($0, RSTART+5, RLENGTH-5); next} ka=="" {next} {n=length($0); print id"\t"ka"\t"n > K; if(n>=100) print ">"id"\n"$0 > L; else print ">"id"\n"$0 > S}' \
     && echo $a > fa/$a.ok
 }
 export -f split_one
