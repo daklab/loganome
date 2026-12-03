@@ -37,6 +37,8 @@ fetch() {
   local corrupt=0
   for i in 1 2 3; do
     if aws s3 cp --no-sign-request --quiet s3://logan-pub/u/$1/$1.unitigs.fa.zst dl/; then
+      # aws sets mtime to the S3 object's date; a nightly scratch cleanup deletes files that look old
+      touch "dl/$1.unitigs.fa.zst"
       zstd -tq "dl/$1.unitigs.fa.zst" 2>/dev/null && return 0
       rm -f "dl/${1:?}.unitigs.fa.zst"; corrupt=1
     fi

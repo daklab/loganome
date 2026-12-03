@@ -104,6 +104,8 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - New observation: pooled SpliceAI2-style site usage in zebrafish is systematically lower for non-dominant sites in unitigs than in reads. Also, unitig TPM is lower than read TPM for lowly expressed genes (low-abundance k-mer loss).
 - References checked against PubMed and bioRxiv (2026-11-27). AlphaGenome now cites the Nature version, Logan the current preprint author list, and Ensembl 2025 has pages and DOI. DuckDB (SIGMOD 2019) and figwig (GitHub) are not indexed there.
 
+- 2026-12-03: files vanishing from node scratch mid-batch (21 of 39 such failures ended 03:00–03:59) came from a nightly cleanup that deletes old files from /scratch by mtime. `aws s3 cp` sets the local mtime to the S3 object date, so the downloads looked old. Downloads are now touched. Earlier fixes: download retries, a zstd integrity check (one Logan file is corrupt at source, SRR22458445), skipping garbled unitig headers (SRR11458788), and scratch-purge safety checks.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
