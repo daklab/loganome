@@ -12,3 +12,4 @@ paper/*.bbl
 paper/*.blg
 paper/*.out
 paper/build.log
+portal/data/

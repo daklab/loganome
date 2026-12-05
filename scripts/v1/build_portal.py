@@ -1,0 +1,63 @@
+"""Build the portal's data files from data/v1/agg/*: portal/data/summary.json and portal/data/sp_<prod>.json.
+
+Each species file is one JSON array with a record per line:
+acc, x, y (UMAP; null for runs failing QC), t (tissue label), p (BioProject), a (fraction aligned),
+j (junctions with weight >= 5), q (1 if passing QC).
+usage: build_portal.py
+"""
+import json
+from pathlib import Path
+
+import polars as pl
+
+from loganome import taxonomy
+
+D = Path("data/v1")
+OUT = Path("portal/data")
+OUT.mkdir(parents=True, exist_ok=True)
+FLAGS = {"flag_low_alignment": "under 30% of abundance aligned", "flag_few_junctions": "under 1,000 junctions with weight ≥ 5",
+         "flag_low_annotated": "under 50% of junction weight at annotated introns",
+         "flag_low_splicing": "junction density under a tenth of the species median", "qc_pass": "pass all checks"}
+
+sp = pl.read_csv("results/loganome_v1_species.tsv", separator="\t")
+v1 = pl.read_parquet("results/loganome_v1_runs.parquet")
+nodes = taxonomy.load_nodes("data/ncbi_taxonomy")
+cls = {}
+for anc, lab in [(40674, "Mammal"), (8782, "Bird"), (7898, "Ray-finned fish"), (8292, "Amphibian")]:
+    for t, hit in taxonomy.lineage_has(nodes, sp["species_taxid"].to_list(), anc).items():
+        if hit:
+            cls.setdefault(t, lab)
+
+species, all_t = [], []
+for r in sp.iter_rows(named=True):
+    prod = r["ensembl_production_name"]
+    vr = v1.filter(pl.col("species_taxid") == r["species_taxid"])
+    rec = {"prod": prod, "name": r["species_name"], "common": r.get("ensembl_name") or "", "clade": cls.get(r["species_taxid"], "Other"),
+           "assembly": r["assembly"], "runs": vr.height, "bioprojects": vr["bioproject"].n_unique(), "aggregated": False}
+    agg = D / "agg" / prod
+    if (agg / "DONE").exists():
+        runs = pl.read_parquet(agg / "runs.parquet")
+        tc = pl.read_parquet(agg / "tissue_counts.parquet")
+        rec.update(aggregated=True, runs=runs.height, qc_pass=int(runs["qc_pass"].sum()),
+                   tissues_labelled=int(tc.filter(pl.col("tissue_label") != "unknown").height),
+                   tissue_top=[{"tissue": t, "runs": n, "pass": p, "bioprojects": b} for t, n, p, b in tc.head(60).iter_rows()],
+                   flags=[{"label": lab, "n": int(runs[c].sum())} for c, lab in FLAGS.items()])
+        all_t.append(tc.select("tissue_label", "runs").with_columns(pl.lit(prod).alias("prod")))
+        has = "umap1" in runs.columns
+        cols = runs.select("acc", (pl.col("umap1").cast(pl.Float64).round(3) if has else pl.lit(None)).alias("x"),
+                           (pl.col("umap2").cast(pl.Float64).round(3) if has else pl.lit(None)).alias("y"),
+                           pl.col("tissue_label").alias("t"), pl.col("bioproject").fill_null("").alias("p"),
+                           pl.col("frac_kabp_aligned").round(3).alias("a"), pl.col("n_junc_w5").cast(pl.Int64).alias("j"),
+                           pl.col("qc_pass").cast(pl.Int8).alias("q"))
+        with open(OUT / f"sp_{prod}.json", "w") as f:
+            f.write("[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in cols.iter_rows(named=True)) + "\n]\n")
+    species.append(rec)
+species.sort(key=lambda s: -s["runs"])
+tissues = []
+if all_t:
+    t = pl.concat(all_t).filter(pl.col("tissue_label") != "unknown").group_by("tissue_label").agg(
+        pl.col("runs").sum(), pl.col("prod").n_unique().alias("species")).sort("runs", descending=True).head(200)
+    tissues = [{"tissue": a, "runs": b, "species": c} for a, b, c in t.iter_rows()]
+json.dump({"species": species, "tissues": tissues, "bioprojects": v1["bioproject"].n_unique()},
+          open(OUT / "summary.json", "w"), separators=(",", ":"))
+print(f"{sum(s['aggregated'] for s in species)} of {len(species)} species summarised")
