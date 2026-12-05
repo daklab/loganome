@@ -70,7 +70,7 @@ async function species(prod) {
   view.innerHTML = `<p class="load" id="prog">Loading runs…</p>`;
   if (!cache[prod]) cache[prod] = await getJSON(`data/sp_${prod}.json`, n => { const p = document.getElementById('prog'); if (p) p.textContent = `Loading runs… ${(n / 1e6).toFixed(1)} MB`; });
   const R = cache[prod];
-  const tis = s.tissue_top.map(t => t.tissue);
+  const tis = s.tissue_top.map(t => t.tissue).filter(t => t !== 'unknown');  // unknown is drawn grey with other
   view.innerHTML = `
     <div class="row two">
       <section><h2>Expression map</h2>

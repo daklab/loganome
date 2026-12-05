@@ -91,12 +91,13 @@ def expression_embedding(con, gene_sums: Path, accs: list, n_hvg: int = 2000, n_
     hvg = con.sql(f"""SELECT gene_id, sum(x) / {n} AS mean, sum(x * x) / {n} - pow(sum(x) / {n}, 2) AS var
                       FROM lc GROUP BY 1 HAVING count(*) >= {max(10, n // 100)} ORDER BY var DESC LIMIT {n_hvg}""").pl()
     genes = hvg["gene_id"].to_list()
-    gi = {g: i for i, g in enumerate(genes)}
-    ai = {a: i for i, a in enumerate(accs)}
-    con.register("hv", hvg.select("gene_id").to_arrow())
-    long = con.sql("SELECT acc, gene_id, x FROM lc SEMI JOIN hv USING (gene_id)").pl()
+    # integer indices joined in DuckDB: string-keyed rows for ~10^8 entries exhausted memory for large species
+    con.register("hv", pl.DataFrame({"gene_id": genes, "gi": np.arange(len(genes), dtype=np.int32)}).to_arrow())
+    con.register("ai", pl.DataFrame({"acc": accs, "ai": np.arange(n, dtype=np.int32)}).to_arrow())
+    m = con.sql("SELECT ai.ai, hv.gi, lc.x FROM lc JOIN hv USING (gene_id) JOIN ai USING (acc)").fetchnumpy()
     X = np.zeros((n, len(genes)), dtype=np.float32)
-    X[long["acc"].replace_strict(ai).to_numpy(), long["gene_id"].replace_strict(gi).to_numpy()] = long["x"].to_numpy()
+    X[m["ai"], m["gi"]] = m["x"]
+    del m
     pcs = PCA(n_components=min(n_pcs, len(genes), n - 1), random_state=seed).fit_transform(X)
     emb = umap.UMAP(n_neighbors=15, min_dist=0.3, random_state=seed).fit_transform(pcs)
     return pl.DataFrame({"acc": accs, "umap1": emb[:, 0], "umap2": emb[:, 1], "pc1": pcs[:, 0], "pc2": pcs[:, 1]})
