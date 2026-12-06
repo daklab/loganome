@@ -106,6 +106,11 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 
 - 2026-12-03: files vanishing from node scratch mid-batch (21 of 39 such failures ended 03:00–03:59) came from a nightly cleanup that deletes old files from /scratch by mtime. `aws s3 cp` sets the local mtime to the S3 object date, so the downloads looked old. Downloads are now touched. Earlier fixes: download retries, a zstd integrity check (one Logan file is corrupt at source, SRR22458445), skipping garbled unitig headers (SRR11458788), and scratch-purge safety checks.
 
+## v1 alignment complete (2026-12-06)
+
+- All 4,857 active batches are done and validated (one QC row per downloaded run). One run is corrupt at source (SRR22458445), and 3 runs are missing from the Logan bucket.
+- Per-species aggregation (`scripts/v1/aggregate_species.py`): 29 of 38 species done, 175,368 runs, 147,870 (84%) passing QC; the remaining 9 are queued. The portal (static, `portal/`) is rebuilt with `scripts/v1/build_portal.py`.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
