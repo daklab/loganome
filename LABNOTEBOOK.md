@@ -109,7 +109,7 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 ## v1 alignment complete (2026-12-06)
 
 - All 4,857 active batches are done and validated (one QC row per downloaded run). One run is corrupt at source (SRR22458445), and 3 runs are missing from the Logan bucket.
-- Per-species aggregation (`scripts/v1/aggregate_species.py`): 29 of 38 species done, 175,368 runs, 147,870 (84%) passing QC; the remaining 9 are queued. The portal (static, `portal/`) is rebuilt with `scripts/v1/build_portal.py`.
+- Per-species aggregation (`scripts/v1/aggregate_species.py`): all 38 species, 410,918 runs, 332,442 (81%) passing QC. Lowest pass rates: *M. nemestrina* 38%, *M. mulatta* 47%, *M. fascicularis* 71%, zebrafish 73%. The macaque failures are dominated by a few projects of tiny libraries (median 2–15 Mbases per run, e.g. PRJNA694992 with 14,122 dorsal root ganglion runs), likely single-cell or Patch-seq data labelled as bulk. The portal (static, `portal/`) is rebuilt with `scripts/v1/build_portal.py`.
 
 ## Open issues
 
