@@ -14,9 +14,9 @@ import polars as pl
 GROUPS = [
     ("UBERON:0000966", "retina"), ("UBERON:0000970", "eye"), ("UBERON:0000007", "pituitary gland"),
     ("UBERON:0002240", "spinal cord"), ("UBERON:0000955", "brain"), ("UBERON:0000045", "ganglion"),
-    ("UBERON:0001016", "nervous system"), ("UBERON:0002107", "liver"), ("UBERON:0002113", "kidney"),
+    ("UBERON:0001016", "nervous system"), ("UBERON:0002107", "liver"), ("UBERON:0007132", "head kidney"), ("UBERON:0002113", "kidney"),  # teleost head kidney is the main hematopoietic organ
     ("UBERON:0000948", "heart"), ("UBERON:0002048", "lung"), ("UBERON:0001004", "respiratory system"), ("UBERON:0002535", "gill"),
-    ("UBERON:0001013", "adipose tissue"), ("UBERON:0001134", "skeletal muscle"), ("UBERON:0001630", "muscle"), ("UBERON:0002385", "muscle"),
+    ("UBERON:0001013", "adipose tissue"), ("UBERON:0001134", "skeletal muscle"), ("UBERON:0001630", "skeletal muscle"), ("UBERON:0002385", "muscle"),  # muscle organs are skeletal unless under heart etc.
     ("UBERON:0002106", "spleen"), ("UBERON:0002370", "thymus"), ("UBERON:0000029", "lymph node"),
     ("UBERON:0002371", "bone marrow"), ("UBERON:0000178", "blood"), ("UBERON:0002193", "immune organ"), ("UBERON:0002097", "skin"),
     ("UBERON:0001911", "mammary gland"), ("UBERON:0000310", "mammary gland"), ("UBERON:0000945", "stomach"), ("UBERON:0001043", "esophagus"),
@@ -26,6 +26,8 @@ GROUPS = [
     ("UBERON:0001255", "urinary bladder"), ("UBERON:0000990", "reproductive system"), ("UBERON:0001981", "blood vessel"), ("UBERON:0001474", "bone"),
     ("UBERON:0002418", "cartilage"), ("UBERON:0001434", "skeletal system"), ("UBERON:0008897", "fin"), ("UBERON:0000922", "embryo"), ("UBERON:0000068", "embryo"),
     ("UBERON:0000105", "whole organism"), ("UBERON:0000463", "organism substance"),
+    # cell types that identify an organ
+    ("CL:0000182", "liver"), ("CL:0000746", "heart"), ("CL:0000169", "pancreas"), ("CL:0000084", "hematopoietic cells"),
     ("CL:0000988", "hematopoietic cells"), ("CL:0002319", "neural cells"), ("CL:0000034", "stem cells"),
     ("CL:0000057", "fibroblasts"), ("CL:0000066", "epithelial cells"), ("CL:0000187", "muscle cells"),
     ("CL:0000586", "germ cells"), ("CL:0000000", "other cells"),
@@ -38,10 +40,40 @@ STOP = {"tissue", "tissues", "sample", "samples", "whole", "the", "of", "total",
         "equine", "rabbit", "hamster", "frog", "xenopus", "duck", "quail", "turkey", "primary", "sorted", "facs",
         "dissociated", "cultured", "isolated", "derived", "slice", "slices", "biopsy"}
 
+# named cell lines: (regex, UBERON/CL term of the tissue of origin, sample type); applied before ontology matching
+CELL_LINES = [
+    (r"\bcho\b|\bcho[- ]?(k1|s|dg44|dxb11)|chinese hamster ovary", "UBERON:0000992"),  # CHO: ovary
+    (r"\bvero\b", "UBERON:0002113"), (r"\bmdck\b", "UBERON:0002113"), (r"\bpk[- ]?15\b", "UBERON:0002113"),
+    (r"\bmarc[- ]?145\b", "UBERON:0002113"), (r"\bbhk[- ]?21\b|\bbhk\b", "UBERON:0002113"), (r"\bcos[- ]?[17]\b", "UBERON:0002113"),
+    (r"\bdf[- ]?1\b", "CL:0000057"), (r"\brtgill[- ]?w1\b", "UBERON:0002535"), (r"\brtl[- ]?w1\b", "UBERON:0002107"),
+    (r"\bzf4\b|\bpac2\b", "CL:0000057"), (r"\bipec[- ]?j2\b", "UBERON:0000160"), (r"\bmdbk\b", "UBERON:0002113"),
+    (r"\bcrfk\b", "UBERON:0002113"), (r"\bpc[- ]?12\b", "UBERON:0002369"), (r"\bh9c2\b", "UBERON:0000948"),
+    (r"\bins[- ]?1e?\b", "UBERON:0001264"), (r"\bxtc\b|\ba6 cells?\b", "UBERON:0002113"),
+]
+
+
+def label_family(label: str) -> str:
+    """Strip replicate/sample numbering and animal_hemisphere_ prefixes so that related labels can be
+    harmonized: "34_l_46v_rep1" -> "46v", "tcc1506 rep2" -> "tcc", "follicle 11" -> "follicle"."""
+    s = re.sub(r"[\s_#.()-]*(\(?replicate\s*\d+\)?|rep\s*\d+)$", "", label)
+    code = re.sub(r"^[a-z0-9]+_[lr]_", "", s)
+    if code != s:  # area codes such as f1/f2, v1/v4: the digits are meaningful
+        return code
+    stem = re.sub(r"[\s_#.-]*\d+(\.\d+)?(#\d+)?$", "", s).strip()
+    return stem if len(stem) >= 3 else s
+
+
+def cell_line_term(label: str):
+    for pat, term in CELL_LINES:
+        if re.search(pat, label):
+            return term
+    return None
+
+
 SAMPLE_TYPES = [  # first matching rule wins
     ("organoid", r"organoid|spheroid|assembloid"),
     ("stem cell-derived", r"\bipsc|\bips\b|\bips-|induced pluripotent|embryonic stem|\besc\b|hesc|\bipsc-derived"),
-    ("cell line", r"cell line|\bline\b|-w1\b"),
+    ("cell line", r"cell line|\bline\b|-w1\b|" + "|".join(p for p, _ in CELL_LINES)),
     ("cells", r"\bprimary\b|cultured|\bculture|\bsorted\b|\bfacs\b|dissociated|\bcells?\b|lavage|\bbal\b"),
     ("whole organism", r"whole (larva|larvae|embryo|body|fish|animal|organism)|^larvae?$|^embryos?$|whole body|whole fish"),
 ]
@@ -143,6 +175,25 @@ class Matcher:
         # "whole organism" only for terms that are an organism, not for every part of one
         for t in WHOLE:
             self.group_of[t] = "whole organism"
+
+    def candidates(self, query: str, k: int = 8) -> list:
+        """Nearest term names/synonyms to a free-text query: [(term_id, term_name, matched key, score)]."""
+        q = normalize(query) or query.lower()
+        out, seen = [], set()
+        for kk in (q, singular(q)):
+            if kk in self.exact and self.exact[kk] not in seen:
+                t = self.exact[kk]
+                seen.add(t)
+                out.append((t, self.terms[t]["name"], kk, 1.0))
+        sc = (self.vec.transform([q]) @ self.M.T).toarray().ravel()
+        for j in np.argsort(-sc)[:4 * k]:
+            t = self.exact[self.keys[j]]
+            if t not in seen and sc[j] > 0:
+                seen.add(t)
+                out.append((t, self.terms[t]["name"], self.keys[j], float(sc[j])))
+            if len(out) >= k:
+                break
+        return out
 
     def match(self, labels: list, min_score: float = 0.8) -> pl.DataFrame:
         rows, todo = [], []

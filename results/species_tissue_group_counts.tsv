@@ -1,1258 +1,1307 @@
 prod	tissue_group	runs	runs_qc_pass
 anas_platyrhynchos	no label	608	597
 anas_platyrhynchos	liver	310	310
-anas_platyrhynchos	muscle	294	294
-anas_platyrhynchos	unmapped	197	186
+anas_platyrhynchos	skeletal muscle	296	296
+anas_platyrhynchos	adipose tissue	123	121
 anas_platyrhynchos	blood	123	123
-anas_platyrhynchos	adipose tissue	119	117
-anas_platyrhynchos	brain	98	98
+anas_platyrhynchos	brain	110	110
+anas_platyrhynchos	skin	99	99
+anas_platyrhynchos	ovary	94	88
 anas_platyrhynchos	intestine	88	88
-anas_platyrhynchos	ovary	88	82
+anas_platyrhynchos	fibroblasts	78	72
+anas_platyrhynchos	reproductive system	78	78
 anas_platyrhynchos	spleen	67	67
-anas_platyrhynchos	skin	65	65
-anas_platyrhynchos	fibroblasts	57	57
+anas_platyrhynchos	lung	56	56
 anas_platyrhynchos	ganglion	48	48
 anas_platyrhynchos	organism substance	45	45
-anas_platyrhynchos	lung	45	45
+anas_platyrhynchos	hematopoietic cells	41	36
+anas_platyrhynchos	unmapped	41	41
 anas_platyrhynchos	gonad	35	35
 anas_platyrhynchos	pituitary gland	30	30
-anas_platyrhynchos	hematopoietic cells	30	30
-anas_platyrhynchos	reproductive system	29	29
+anas_platyrhynchos	testis	20	17
 anas_platyrhynchos	other cells	16	16
-anas_platyrhynchos	testis	16	13
 anas_platyrhynchos	embryo	12	12
+anas_platyrhynchos	muscle	10	10
 anas_platyrhynchos	nervous system	10	10
+anas_platyrhynchos	kidney	9	9
 anas_platyrhynchos	heart	9	9
-anas_platyrhynchos	skeletal muscle	6	6
-anas_platyrhynchos	blood vessel	6	6
-anas_platyrhynchos	thyroid gland	6	6
 anas_platyrhynchos	bone	6	6
-anas_platyrhynchos	mammary gland	4	4
-anas_platyrhynchos	kidney	3	3
-bos_taurus	blood	5143	4185
+anas_platyrhynchos	thyroid gland	6	6
+anas_platyrhynchos	stem cells	2	2
+bos_taurus	blood	5201	4243
 bos_taurus	no label	5140	4685
-bos_taurus	unmapped	4365	4143
-bos_taurus	mammary gland	2598	1348
-bos_taurus	liver	1758	1732
-bos_taurus	hematopoietic cells	1698	1680
-bos_taurus	muscle	1662	1614
-bos_taurus	embryo	1226	1132
-bos_taurus	uterus	1206	1205
-bos_taurus	adipose tissue	819	805
-bos_taurus	skeletal muscle	813	813
-bos_taurus	intestine	786	764
-bos_taurus	epithelial cells	667	633
-bos_taurus	respiratory system	632	587
-bos_taurus	brain	583	552
-bos_taurus	stomach	555	525
-bos_taurus	skin	555	516
-bos_taurus	other cells	442	431
-bos_taurus	conceptus	398	392
-bos_taurus	ovary	367	290
-bos_taurus	pituitary gland	364	334
-bos_taurus	placenta	353	353
-bos_taurus	lymph node	351	328
-bos_taurus	lung	334	330
-bos_taurus	germ cells	297	248
-bos_taurus	reproductive system	294	294
-bos_taurus	organism substance	288	253
-bos_taurus	testis	160	160
-bos_taurus	kidney	138	130
-bos_taurus	stem cells	92	92
-bos_taurus	blood vessel	78	78
-bos_taurus	fibroblasts	71	70
+bos_taurus	mammary gland	2646	1396
+bos_taurus	hematopoietic cells	2390	2361
+bos_taurus	skeletal muscle	1869	1849
+bos_taurus	uterus	1843	1839
+bos_taurus	liver	1806	1780
+bos_taurus	embryo	1713	1565
+bos_taurus	intestine	881	859
+bos_taurus	adipose tissue	867	853
+bos_taurus	lung	798	792
+bos_taurus	epithelial cells	751	708
+bos_taurus	respiratory system	679	634
+bos_taurus	stomach	667	629
+bos_taurus	muscle	663	635
+bos_taurus	brain	612	581
+bos_taurus	skin	579	540
+bos_taurus	organism substance	546	498
+bos_taurus	placenta	538	538
+bos_taurus	conceptus	480	435
+bos_taurus	reproductive system	413	396
+bos_taurus	lymph node	411	388
+bos_taurus	other cells	393	384
+bos_taurus	ovary	389	306
+bos_taurus	germ cells	381	306
+bos_taurus	pituitary gland	369	339
+bos_taurus	unmapped	327	295
+bos_taurus	kidney	203	195
+bos_taurus	testis	182	182
+bos_taurus	stem cells	162	160
+bos_taurus	fibroblasts	160	158
+bos_taurus	neural cells	100	98
 bos_taurus	spleen	70	70
-bos_taurus	heart	59	58
+bos_taurus	heart	68	67
 bos_taurus	skeletal system	52	50
 bos_taurus	adrenal gland	40	40
-bos_taurus	cartilage	30	30
-bos_taurus	digestive tract	30	30
-bos_taurus	muscle cells	25	25
+bos_taurus	eye	37	37
+bos_taurus	cartilage	36	36
+bos_taurus	digestive tract	35	35
+bos_taurus	immune organ	33	33
+bos_taurus	blood vessel	21	21
 bos_taurus	spinal cord	18	18
 bos_taurus	bone marrow	15	15
-bos_taurus	eye	15	15
-bos_taurus	thymus	13	13
 bos_taurus	ganglion	13	13
+bos_taurus	thymus	13	13
 bos_taurus	thyroid gland	8	8
 bos_taurus	esophagus	7	7
+bos_taurus	muscle cells	6	6
 bos_taurus	urinary bladder	5	5
-bos_taurus	bone	5	4
-bos_taurus	pancreas	3	3
 bos_taurus	gonad	3	3
+bos_taurus	pancreas	3	3
+bos_taurus	prostate gland	3	3
 bos_taurus	retina	3	3
 bos_taurus	whole organism	2	2
-bos_taurus	prostate gland	1	1
 bubalus_bubalis	no label	2164	2153
 bubalus_bubalis	blood	62	62
-bubalus_bubalis	organism substance	49	13
-bubalus_bubalis	unmapped	47	41
+bubalus_bubalis	organism substance	52	16
 bubalus_bubalis	adipose tissue	47	47
+bubalus_bubalis	ovary	27	14
+bubalus_bubalis	brain	27	27
 bubalus_bubalis	liver	24	24
-bubalus_bubalis	spleen	22	22
 bubalus_bubalis	lymph node	22	22
+bubalus_bubalis	spleen	22	22
 bubalus_bubalis	mammary gland	22	22
-bubalus_bubalis	brain	21	21
-bubalus_bubalis	muscle	19	19
 bubalus_bubalis	germ cells	18	12
+bubalus_bubalis	unmapped	18	18
 bubalus_bubalis	hematopoietic cells	18	18
 bubalus_bubalis	stomach	16	16
-bubalus_bubalis	ovary	15	14
+bubalus_bubalis	skeletal muscle	12	12
+bubalus_bubalis	other cells	12	12
+bubalus_bubalis	muscle	11	11
 bubalus_bubalis	testis	11	11
 bubalus_bubalis	epithelial cells	10	10
 bubalus_bubalis	fibroblasts	9	9
 bubalus_bubalis	skin	9	9
 bubalus_bubalis	eye	8	8
-bubalus_bubalis	blood vessel	6	0
-bubalus_bubalis	embryo	6	6
+bubalus_bubalis	embryo	7	7
 bubalus_bubalis	kidney	5	5
 bubalus_bubalis	lung	5	5
 bubalus_bubalis	heart	5	5
-bubalus_bubalis	adrenal gland	4	4
-bubalus_bubalis	skeletal muscle	4	4
 bubalus_bubalis	pituitary gland	4	4
+bubalus_bubalis	adrenal gland	4	4
 bubalus_bubalis	intestine	3	3
 bubalus_bubalis	uterus	1	1
+bubalus_bubalis	conceptus	1	1
 bubalus_bubalis	digestive tract	1	1
-callithrix_jacchus	unmapped	360	256
-callithrix_jacchus	brain	193	121
-callithrix_jacchus	other cells	142	106
-callithrix_jacchus	retina	75	57
-callithrix_jacchus	stem cells	72	61
-callithrix_jacchus	no label	58	54
+callithrix_jacchus	brain	201	128
+callithrix_jacchus	other cells	155	118
+callithrix_jacchus	stem cells	149	137
+callithrix_jacchus	unmapped	101	97
+callithrix_jacchus	neural cells	81	17
+callithrix_jacchus	retina	76	57
+callithrix_jacchus	embryo	76	54
 callithrix_jacchus	intestine	58	50
+callithrix_jacchus	no label	58	54
 callithrix_jacchus	lung	50	8
-callithrix_jacchus	epithelial cells	34	34
+callithrix_jacchus	hematopoietic cells	24	8
 callithrix_jacchus	liver	18	18
 callithrix_jacchus	fibroblasts	15	14
-callithrix_jacchus	kidney	14	14
 callithrix_jacchus	skin	14	14
-callithrix_jacchus	embryo	12	4
+callithrix_jacchus	kidney	14	14
+callithrix_jacchus	conceptus	12	12
 callithrix_jacchus	heart	10	10
 callithrix_jacchus	testis	8	8
+callithrix_jacchus	spinal cord	7	7
+callithrix_jacchus	lymph node	6	4
 callithrix_jacchus	gonad	4	3
+callithrix_jacchus	skeletal muscle	3	3
 callithrix_jacchus	spleen	2	2
-callithrix_jacchus	skeletal muscle	2	2
-callithrix_jacchus	muscle	2	2
+callithrix_jacchus	adipose tissue	2	2
 callithrix_jacchus	nervous system	2	2
-callithrix_jacchus	adrenal gland	1	1
-callithrix_jacchus	ovary	1	1
-callithrix_jacchus	urinary bladder	1	1
-callithrix_jacchus	adipose tissue	1	1
-callithrix_jacchus	eye	1	1
 callithrix_jacchus	pituitary gland	1	1
+callithrix_jacchus	urinary bladder	1	1
+callithrix_jacchus	stomach	1	1
 callithrix_jacchus	bone marrow	1	1
-callithrix_jacchus	spinal cord	1	1
-callithrix_jacchus	lymph node	1	1
-canis_lupus_familiaris	unmapped	2917	2625
+callithrix_jacchus	eye	1	1
+callithrix_jacchus	ovary	1	1
+callithrix_jacchus	adrenal gland	1	1
+callithrix_jacchus	muscle	1	1
+canis_lupus_familiaris	unmapped	850	747
+canis_lupus_familiaris	hematopoietic cells	587	571
 canis_lupus_familiaris	no label	582	539
-canis_lupus_familiaris	blood	463	405
-canis_lupus_familiaris	hematopoietic cells	410	394
-canis_lupus_familiaris	brain	282	276
-canis_lupus_familiaris	other cells	263	198
-canis_lupus_familiaris	digestive tract	227	227
-canis_lupus_familiaris	muscle	218	216
-canis_lupus_familiaris	urinary bladder	216	216
-canis_lupus_familiaris	kidney	196	185
-canis_lupus_familiaris	intestine	165	145
-canis_lupus_familiaris	heart	152	148
+canis_lupus_familiaris	kidney	554	474
+canis_lupus_familiaris	mammary gland	503	460
+canis_lupus_familiaris	blood	467	405
+canis_lupus_familiaris	brain	321	311
+canis_lupus_familiaris	lymph node	312	312
+canis_lupus_familiaris	urinary bladder	291	287
+canis_lupus_familiaris	bone	270	270
+canis_lupus_familiaris	digestive tract	249	249
+canis_lupus_familiaris	intestine	179	154
+canis_lupus_familiaris	nervous system	178	176
+canis_lupus_familiaris	adrenal gland	175	58
+canis_lupus_familiaris	epithelial cells	169	169
+canis_lupus_familiaris	heart	161	157
+canis_lupus_familiaris	skeletal muscle	157	152
 canis_lupus_familiaris	spleen	147	126
-canis_lupus_familiaris	lymph node	123	123
-canis_lupus_familiaris	mammary gland	117	117
+canis_lupus_familiaris	liver	134	127
+canis_lupus_familiaris	muscle	120	118
+canis_lupus_familiaris	prostate gland	116	116
 canis_lupus_familiaris	testis	113	106
-canis_lupus_familiaris	liver	112	105
+canis_lupus_familiaris	skin	100	77
+canis_lupus_familiaris	retina	96	96
 canis_lupus_familiaris	lung	93	73
 canis_lupus_familiaris	bone marrow	83	60
 canis_lupus_familiaris	adipose tissue	79	79
-canis_lupus_familiaris	adrenal gland	78	58
-canis_lupus_familiaris	skin	76	68
-canis_lupus_familiaris	eye	71	71
-canis_lupus_familiaris	nervous system	70	68
-canis_lupus_familiaris	ganglion	66	66
-canis_lupus_familiaris	stomach	55	55
-canis_lupus_familiaris	ovary	55	55
-canis_lupus_familiaris	retina	54	54
-canis_lupus_familiaris	blood vessel	50	50
+canis_lupus_familiaris	ganglion	74	74
+canis_lupus_familiaris	eye	72	72
+canis_lupus_familiaris	ovary	71	71
+canis_lupus_familiaris	other cells	69	69
+canis_lupus_familiaris	respiratory system	56	48
+canis_lupus_familiaris	stomach	56	56
+canis_lupus_familiaris	blood vessel	56	56
+canis_lupus_familiaris	gonad	54	54
+canis_lupus_familiaris	pancreas	53	49
+canis_lupus_familiaris	skeletal system	52	52
 canis_lupus_familiaris	reproductive system	48	48
-canis_lupus_familiaris	skeletal muscle	46	45
-canis_lupus_familiaris	pancreas	45	41
 canis_lupus_familiaris	spinal cord	43	43
-canis_lupus_familiaris	skeletal system	38	38
+canis_lupus_familiaris	neural cells	39	38
 canis_lupus_familiaris	pituitary gland	37	37
 canis_lupus_familiaris	thyroid gland	34	34
 canis_lupus_familiaris	uterus	33	33
-canis_lupus_familiaris	bone	32	32
-canis_lupus_familiaris	respiratory system	28	28
-canis_lupus_familiaris	epithelial cells	23	23
-canis_lupus_familiaris	fibroblasts	15	15
-canis_lupus_familiaris	prostate gland	12	12
+canis_lupus_familiaris	fibroblasts	18	18
+canis_lupus_familiaris	stem cells	16	16
+canis_lupus_familiaris	immune organ	12	12
 canis_lupus_familiaris	placenta	10	10
 canis_lupus_familiaris	germ cells	9	7
-canis_lupus_familiaris	stem cells	9	9
-canis_lupus_familiaris	thymus	6	1
 canis_lupus_familiaris	cartilage	6	4
-canis_lupus_familiaris	embryo	3	3
+canis_lupus_familiaris	thymus	6	1
 canis_lupus_familiaris	organism substance	1	1
-capra_hircus	unmapped	580	493
-capra_hircus	stomach	553	551
-capra_hircus	skin	504	456
-capra_hircus	muscle	495	454
-capra_hircus	hematopoietic cells	316	309
+capra_hircus	stomach	594	592
+capra_hircus	skin	562	513
+capra_hircus	skeletal muscle	486	440
+capra_hircus	hematopoietic cells	350	333
+capra_hircus	brain	314	292
 capra_hircus	no label	299	287
-capra_hircus	brain	279	257
-capra_hircus	mammary gland	235	171
-capra_hircus	liver	208	208
-capra_hircus	ovary	193	152
-capra_hircus	intestine	170	170
-capra_hircus	skeletal muscle	100	79
-capra_hircus	testis	97	97
-capra_hircus	blood	89	70
+capra_hircus	mammary gland	247	183
+capra_hircus	ovary	215	173
+capra_hircus	liver	210	210
+capra_hircus	intestine	198	198
+capra_hircus	muscle	147	131
+capra_hircus	testis	130	130
+capra_hircus	blood	118	91
+capra_hircus	epithelial cells	94	33
+capra_hircus	unmapped	90	90
+capra_hircus	embryo	81	81
 capra_hircus	digestive tract	80	59
 capra_hircus	germ cells	78	76
-capra_hircus	blood vessel	77	76
-capra_hircus	pituitary gland	70	70
-capra_hircus	heart	68	66
-capra_hircus	adipose tissue	66	66
-capra_hircus	lung	64	62
-capra_hircus	epithelial cells	60	26
-capra_hircus	embryo	60	60
-capra_hircus	uterus	56	56
+capra_hircus	heart	76	74
+capra_hircus	pituitary gland	71	71
+capra_hircus	adipose tissue	70	70
+capra_hircus	organism substance	68	23
+capra_hircus	lung	66	64
+capra_hircus	uterus	65	65
+capra_hircus	lymph node	50	50
+capra_hircus	fibroblasts	44	41
 capra_hircus	spleen	40	40
-capra_hircus	kidney	32	31
-capra_hircus	lymph node	32	32
-capra_hircus	respiratory system	32	32
-capra_hircus	fibroblasts	28	25
+capra_hircus	kidney	40	39
+capra_hircus	respiratory system	34	34
+capra_hircus	nervous system	27	27
+capra_hircus	other cells	25	20
 capra_hircus	reproductive system	21	21
-capra_hircus	other cells	20	15
 capra_hircus	adrenal gland	17	17
-capra_hircus	nervous system	12	12
+capra_hircus	placenta	13	13
 capra_hircus	stem cells	12	12
-capra_hircus	placenta	11	11
+capra_hircus	gonad	10	10
+capra_hircus	blood vessel	9	9
 capra_hircus	bone	9	9
+capra_hircus	retina	7	7
 capra_hircus	esophagus	6	6
 capra_hircus	thyroid gland	5	5
-capra_hircus	organism substance	4	0
+capra_hircus	pancreas	3	3
 capra_hircus	urinary bladder	3	3
 capra_hircus	eye	3	3
-capra_hircus	pancreas	3	3
 capra_hircus	whole organism	2	2
-capra_hircus	thymus	2	2
 capra_hircus	spinal cord	2	2
+capra_hircus	thymus	2	2
 capra_hircus	immune organ	1	1
 cavia_porcellus	brain	163	158
 cavia_porcellus	liver	118	118
-cavia_porcellus	unmapped	104	101
 cavia_porcellus	skin	81	79
 cavia_porcellus	blood	74	74
 cavia_porcellus	kidney	64	56
-cavia_porcellus	placenta	40	40
+cavia_porcellus	placenta	61	61
 cavia_porcellus	lung	38	37
 cavia_porcellus	heart	38	19
 cavia_porcellus	embryo	30	30
+cavia_porcellus	other cells	29	29
 cavia_porcellus	intestine	26	26
+cavia_porcellus	unmapped	26	26
 cavia_porcellus	adrenal gland	25	25
-cavia_porcellus	blood vessel	24	24
 cavia_porcellus	pituitary gland	24	24
 cavia_porcellus	thyroid gland	24	24
+cavia_porcellus	blood vessel	24	24
+cavia_porcellus	eye	22	22
 cavia_porcellus	skeletal system	21	21
 cavia_porcellus	no label	20	15
 cavia_porcellus	uterus	16	16
+cavia_porcellus	ovary	15	15
 cavia_porcellus	retina	15	15
 cavia_porcellus	respiratory system	15	15
-cavia_porcellus	ovary	15	15
 cavia_porcellus	testis	14	14
-cavia_porcellus	eye	12	12
+cavia_porcellus	epithelial cells	12	12
 cavia_porcellus	spleen	9	9
+cavia_porcellus	skeletal muscle	8	8
+cavia_porcellus	fibroblasts	8	5
 cavia_porcellus	germ cells	6	4
-cavia_porcellus	muscle	6	6
 cavia_porcellus	neural cells	4	4
 cavia_porcellus	hematopoietic cells	4	0
-cavia_porcellus	skeletal muscle	2	2
-cavia_porcellus	fibroblasts	2	2
 cavia_porcellus	adipose tissue	1	1
 chlorocebus_sabaeus	blood	523	507
-chlorocebus_sabaeus	unmapped	332	225
+chlorocebus_sabaeus	kidney	460	322
 chlorocebus_sabaeus	brain	236	227
-chlorocebus_sabaeus	kidney	183	138
-chlorocebus_sabaeus	other cells	106	102
 chlorocebus_sabaeus	pituitary gland	103	103
+chlorocebus_sabaeus	other cells	85	85
 chlorocebus_sabaeus	fibroblasts	79	79
 chlorocebus_sabaeus	adrenal gland	73	73
+chlorocebus_sabaeus	unmapped	59	47
 chlorocebus_sabaeus	no label	40	34
 chlorocebus_sabaeus	epithelial cells	27	27
+chlorocebus_sabaeus	hematopoietic cells	14	8
 chlorocebus_sabaeus	lymph node	11	11
 chlorocebus_sabaeus	liver	10	10
 chlorocebus_sabaeus	spleen	6	3
-cricetulus_griseus_picr	unmapped	892	834
-cricetulus_griseus_picr	ovary	478	474
+chlorocebus_sabaeus	organism substance	3	3
+cricetulus_griseus_picr	ovary	1220	1165
 cricetulus_griseus_picr	no label	242	232
+cricetulus_griseus_picr	unmapped	105	98
+cricetulus_griseus_picr	fibroblasts	56	56
 cricetulus_griseus_picr	other cells	28	28
 cricetulus_griseus_picr	lung	18	18
-cricetulus_griseus_picr	fibroblasts	12	12
-cricetulus_griseus_picr	germ cells	7	5
+cricetulus_griseus_picr	germ cells	8	6
 cricetulus_griseus_picr	brain	6	6
+cricetulus_griseus_picr	heart	3	2
 cricetulus_griseus_picr	liver	3	3
 cricetulus_griseus_picr	kidney	3	3
-cricetulus_griseus_picr	heart	3	2
-cricetulus_griseus_picr	neural cells	2	2
-cricetulus_griseus_picr	whole organism	1	1
-cricetulus_griseus_picr	pancreas	1	0
-cricetulus_griseus_picr	reproductive system	1	1
-cricetulus_griseus_picr	muscle	1	1
 cricetulus_griseus_picr	testis	1	1
+cricetulus_griseus_picr	epithelial cells	1	1
+cricetulus_griseus_picr	whole organism	1	1
+cricetulus_griseus_picr	immune organ	1	1
+cricetulus_griseus_picr	reproductive system	1	1
+cricetulus_griseus_picr	pancreas	1	0
+cricetulus_griseus_picr	muscle	1	1
 cyprinus_carpio_carpio	no label	215	210
-cyprinus_carpio_carpio	brain	180	179
-cyprinus_carpio_carpio	liver	149	149
+cyprinus_carpio_carpio	brain	192	191
+cyprinus_carpio_carpio	liver	151	151
 cyprinus_carpio_carpio	muscle	132	132
 cyprinus_carpio_carpio	skin	106	103
-cyprinus_carpio_carpio	unmapped	106	102
-cyprinus_carpio_carpio	kidney	79	79
+cyprinus_carpio_carpio	respiratory system	75	73
 cyprinus_carpio_carpio	spleen	71	71
-cyprinus_carpio_carpio	respiratory system	69	67
 cyprinus_carpio_carpio	digestive tract	58	58
-cyprinus_carpio_carpio	embryo	55	55
+cyprinus_carpio_carpio	hematopoietic cells	54	54
+cyprinus_carpio_carpio	head kidney	54	54
+cyprinus_carpio_carpio	intestine	50	50
+cyprinus_carpio_carpio	embryo	49	49
 cyprinus_carpio_carpio	heart	38	38
 cyprinus_carpio_carpio	testis	30	27
-cyprinus_carpio_carpio	intestine	29	29
-cyprinus_carpio_carpio	gonad	22	22
+cyprinus_carpio_carpio	gonad	30	30
+cyprinus_carpio_carpio	kidney	26	26
+cyprinus_carpio_carpio	unmapped	23	21
 cyprinus_carpio_carpio	ovary	21	21
-cyprinus_carpio_carpio	hematopoietic cells	18	18
-cyprinus_carpio_carpio	whole organism	15	15
+cyprinus_carpio_carpio	whole organism	16	16
 cyprinus_carpio_carpio	fin	11	11
 cyprinus_carpio_carpio	blood	10	10
 cyprinus_carpio_carpio	eye	6	5
-cyprinus_carpio_carpio	bone	4	4
-cyprinus_carpio_carpio	thymus	4	4
 cyprinus_carpio_carpio	pituitary gland	4	4
+cyprinus_carpio_carpio	thymus	4	4
+cyprinus_carpio_carpio	bone	4	4
+cyprinus_carpio_carpio	epithelial cells	2	0
 cyprinus_carpio_carpio	retina	2	2
+cyprinus_carpio_carpio	skeletal muscle	1	1
 cyprinus_carpio_carpio	germ cells	1	1
-cyprinus_carpio_carpio	other cells	1	1
 cyprinus_carpio_carpio	conceptus	1	1
 danio_rerio	no label	19562	9946
-danio_rerio	embryo	10267	7945
-danio_rerio	unmapped	10075	9147
-danio_rerio	brain	4319	3840
-danio_rerio	whole organism	3793	3778
-danio_rerio	hematopoietic cells	3278	1887
-danio_rerio	heart	2420	1711
-danio_rerio	pancreas	2257	1116
-danio_rerio	liver	1400	1362
-danio_rerio	kidney	1112	990
-danio_rerio	retina	642	624
-danio_rerio	spinal cord	566	239
-danio_rerio	neural cells	483	298
-danio_rerio	fin	424	368
-danio_rerio	other cells	394	350
-danio_rerio	intestine	392	383
-danio_rerio	skeletal muscle	297	297
-danio_rerio	ovary	290	266
-danio_rerio	eye	271	248
-danio_rerio	testis	269	255
-danio_rerio	germ cells	232	132
-danio_rerio	muscle	231	231
+danio_rerio	embryo	12337	10256
+danio_rerio	whole organism	4891	4843
+danio_rerio	brain	4462	3966
+danio_rerio	hematopoietic cells	3696	2261
+danio_rerio	unmapped	3051	2861
+danio_rerio	heart	2684	1962
+danio_rerio	pancreas	2279	1138
+danio_rerio	other cells	1712	1228
+danio_rerio	liver	1614	1559
+danio_rerio	neural cells	928	407
+danio_rerio	retina	725	704
+danio_rerio	head kidney	653	567
+danio_rerio	spinal cord	651	324
+danio_rerio	fin	573	474
+danio_rerio	kidney	485	447
+danio_rerio	intestine	464	455
+danio_rerio	skin	386	370
+danio_rerio	eye	377	323
+danio_rerio	skeletal muscle	340	340
+danio_rerio	ovary	331	330
+danio_rerio	germ cells	291	190
+danio_rerio	testis	278	264
+danio_rerio	digestive tract	232	227
 danio_rerio	respiratory system	227	224
-danio_rerio	skin	204	204
+danio_rerio	muscle	206	206
 danio_rerio	spleen	190	178
-danio_rerio	digestive tract	159	154
-danio_rerio	gonad	152	148
-danio_rerio	epithelial cells	85	79
+danio_rerio	gonad	153	149
+danio_rerio	epithelial cells	110	104
+danio_rerio	stem cells	109	105
 danio_rerio	blood	82	71
-danio_rerio	skeletal system	75	75
-danio_rerio	immune organ	67	62
+danio_rerio	immune organ	73	68
+danio_rerio	nervous system	73	72
+danio_rerio	adipose tissue	56	53
+danio_rerio	thymus	55	55
 danio_rerio	bone	52	52
-danio_rerio	adipose tissue	50	47
-danio_rerio	bone marrow	48	48
-danio_rerio	nervous system	44	44
-danio_rerio	thymus	39	39
-danio_rerio	stem cells	37	37
-danio_rerio	blood vessel	26	26
-danio_rerio	fibroblasts	25	25
-danio_rerio	muscle cells	24	24
-danio_rerio	pituitary gland	22	22
+danio_rerio	fibroblasts	50	49
+danio_rerio	skeletal system	43	43
+danio_rerio	blood vessel	42	42
+danio_rerio	pituitary gland	28	28
+danio_rerio	thyroid gland	19	19
+danio_rerio	muscle cells	14	14
 danio_rerio	cartilage	11	11
-danio_rerio	thyroid gland	2	2
-dicentrarchus_labrax	brain	377	372
-dicentrarchus_labrax	kidney	359	359
+dicentrarchus_labrax	brain	386	381
+dicentrarchus_labrax	head kidney	359	359
 dicentrarchus_labrax	no label	234	234
-dicentrarchus_labrax	unmapped	73	73
+dicentrarchus_labrax	unmapped	43	43
 dicentrarchus_labrax	liver	35	35
 dicentrarchus_labrax	whole organism	31	31
+dicentrarchus_labrax	hematopoietic cells	26	26
 dicentrarchus_labrax	nervous system	24	24
+dicentrarchus_labrax	respiratory system	21	21
 dicentrarchus_labrax	testis	17	17
-dicentrarchus_labrax	hematopoietic cells	17	17
 dicentrarchus_labrax	pituitary gland	10	10
 dicentrarchus_labrax	skeletal muscle	10	10
-dicentrarchus_labrax	respiratory system	9	9
 dicentrarchus_labrax	blood	7	7
-dicentrarchus_labrax	digestive tract	6	6
 dicentrarchus_labrax	thymus	6	6
+dicentrarchus_labrax	digestive tract	6	6
 dicentrarchus_labrax	muscle	5	5
 dicentrarchus_labrax	skin	4	4
-equus_caballus	hematopoietic cells	886	885
-equus_caballus	unmapped	695	645
-equus_caballus	uterus	424	420
-equus_caballus	muscle	405	405
+equus_caballus	hematopoietic cells	949	948
+equus_caballus	uterus	645	602
+equus_caballus	skeletal muscle	419	419
 equus_caballus	no label	363	355
 equus_caballus	blood	225	217
-equus_caballus	epithelial cells	189	185
+equus_caballus	skin	178	124
+equus_caballus	conceptus	171	168
 equus_caballus	embryo	165	151
-equus_caballus	conceptus	165	162
-equus_caballus	liver	148	148
-equus_caballus	skin	115	61
-equus_caballus	respiratory system	80	56
+equus_caballus	epithelial cells	165	163
+equus_caballus	liver	150	150
+equus_caballus	respiratory system	114	90
+equus_caballus	unmapped	111	105
+equus_caballus	fibroblasts	103	99
+equus_caballus	lung	80	64
 equus_caballus	brain	71	70
-equus_caballus	stem cells	55	55
-equus_caballus	lung	51	35
-equus_caballus	fibroblasts	50	46
-equus_caballus	other cells	46	46
-equus_caballus	cartilage	44	44
-equus_caballus	bone marrow	42	40
-equus_caballus	testis	36	34
-equus_caballus	intestine	36	36
-equus_caballus	skeletal muscle	29	29
-equus_caballus	germ cells	28	25
+equus_caballus	stem cells	70	70
+equus_caballus	cartilage	53	51
+equus_caballus	other cells	44	43
+equus_caballus	intestine	43	43
+equus_caballus	testis	42	40
+equus_caballus	bone	42	42
+equus_caballus	reproductive system	41	41
+equus_caballus	heart	36	36
+equus_caballus	bone marrow	33	31
+equus_caballus	germ cells	32	26
+equus_caballus	muscle	29	29
 equus_caballus	organism substance	28	5
 equus_caballus	lymph node	23	23
-equus_caballus	reproductive system	22	22
 equus_caballus	ovary	21	21
+equus_caballus	placenta	20	20
 equus_caballus	spinal cord	18	18
 equus_caballus	pituitary gland	14	14
-equus_caballus	heart	12	12
-equus_caballus	bone	11	11
+equus_caballus	adipose tissue	11	10
 equus_caballus	blood vessel	10	10
 equus_caballus	digestive tract	8	8
-equus_caballus	whole organism	8	8
 equus_caballus	kidney	7	7
 equus_caballus	skeletal system	6	4
-equus_caballus	adipose tissue	4	4
 equus_caballus	spleen	4	4
 equus_caballus	esophagus	4	4
 equus_caballus	mammary gland	3	3
-equus_caballus	thyroid gland	2	2
+equus_caballus	adrenal gland	2	2
+equus_caballus	thymus	2	2
 equus_caballus	urinary bladder	2	2
+equus_caballus	thyroid gland	2	2
 equus_caballus	stomach	2	2
 equus_caballus	pancreas	2	2
-equus_caballus	thymus	2	2
-equus_caballus	adrenal gland	2	2
 felis_catus	heart	216	208
 felis_catus	skeletal muscle	131	127
-felis_catus	unmapped	130	116
-felis_catus	adipose tissue	90	79
-felis_catus	digestive tract	72	69
-felis_catus	eye	62	43
+felis_catus	adipose tissue	96	85
+felis_catus	unmapped	88	75
+felis_catus	digestive tract	78	75
+felis_catus	eye	64	45
 felis_catus	kidney	60	54
 felis_catus	hematopoietic cells	56	48
-felis_catus	skin	42	42
-felis_catus	brain	40	38
+felis_catus	skin	50	50
+felis_catus	brain	42	40
 felis_catus	lung	39	39
 felis_catus	intestine	36	35
-felis_catus	skeletal system	34	34
+felis_catus	skeletal system	36	36
 felis_catus	no label	31	25
-felis_catus	organism substance	30	11
+felis_catus	organism substance	31	11
 felis_catus	lymph node	24	24
 felis_catus	testis	24	18
-felis_catus	liver	24	24
 felis_catus	blood	23	21
 felis_catus	thyroid gland	20	20
+felis_catus	other cells	20	20
 felis_catus	retina	18	18
+felis_catus	epithelial cells	18	18
+felis_catus	liver	18	18
 felis_catus	reproductive system	15	15
-felis_catus	ovary	15	15
-felis_catus	epithelial cells	13	13
 felis_catus	pancreas	11	11
+felis_catus	ovary	9	9
 felis_catus	spleen	9	9
 felis_catus	fibroblasts	8	8
+felis_catus	stem cells	7	6
 felis_catus	germ cells	4	4
-felis_catus	stem cells	4	3
-felis_catus	uterus	4	4
 felis_catus	stomach	4	4
+felis_catus	uterus	4	4
 felis_catus	embryo	4	4
 felis_catus	muscle	2	2
-felis_catus	spinal cord	1	1
+felis_catus	thymus	1	1
 felis_catus	bone marrow	1	1
 felis_catus	esophagus	1	1
-felis_catus	thymus	1	1
-felis_catus	cartilage	1	1
+felis_catus	spinal cord	1	1
 gallus_gallus	no label	5426	5339
-gallus_gallus	unmapped	4840	4133
-gallus_gallus	liver	2468	2401
-gallus_gallus	brain	2394	1679
-gallus_gallus	intestine	1791	1782
-gallus_gallus	embryo	1634	1357
-gallus_gallus	muscle	1481	1312
-gallus_gallus	spleen	880	880
-gallus_gallus	ovary	844	827
-gallus_gallus	retina	754	752
-gallus_gallus	eye	656	653
-gallus_gallus	adipose tissue	438	423
-gallus_gallus	immune organ	394	392
-gallus_gallus	skin	342	338
-gallus_gallus	heart	328	321
-gallus_gallus	lung	320	319
-gallus_gallus	reproductive system	275	275
-gallus_gallus	blood	265	248
-gallus_gallus	hematopoietic cells	223	216
+gallus_gallus	liver	2670	2598
+gallus_gallus	unmapped	2595	1911
+gallus_gallus	brain	2551	1836
+gallus_gallus	intestine	1901	1892
+gallus_gallus	embryo	1800	1517
+gallus_gallus	skeletal muscle	1369	1214
+gallus_gallus	ovary	978	961
+gallus_gallus	spleen	905	905
+gallus_gallus	retina	798	796
+gallus_gallus	eye	749	746
+gallus_gallus	skin	530	526
+gallus_gallus	adipose tissue	463	452
+gallus_gallus	immune organ	421	413
+gallus_gallus	heart	383	376
+gallus_gallus	hematopoietic cells	376	364
+gallus_gallus	reproductive system	347	346
+gallus_gallus	lung	338	337
+gallus_gallus	fibroblasts	327	323
+gallus_gallus	muscle	299	288
+gallus_gallus	blood	271	254
+gallus_gallus	respiratory system	230	225
+gallus_gallus	pituitary gland	227	224
+gallus_gallus	other cells	219	219
 gallus_gallus	uterus	210	210
-gallus_gallus	pituitary gland	205	202
-gallus_gallus	respiratory system	201	201
-gallus_gallus	skeletal muscle	162	161
-gallus_gallus	testis	142	132
-gallus_gallus	epithelial cells	141	141
-gallus_gallus	gonad	126	122
-gallus_gallus	kidney	123	122
-gallus_gallus	bone	113	113
-gallus_gallus	fibroblasts	112	111
-gallus_gallus	digestive tract	108	102
-gallus_gallus	other cells	100	99
-gallus_gallus	stomach	97	97
+gallus_gallus	epithelial cells	199	199
+gallus_gallus	testis	184	168
+gallus_gallus	gonad	181	177
+gallus_gallus	kidney	167	166
+gallus_gallus	digestive tract	134	128
+gallus_gallus	bone	117	117
+gallus_gallus	stem cells	106	95
+gallus_gallus	stomach	89	89
 gallus_gallus	thymus	88	87
+gallus_gallus	ganglion	71	71
 gallus_gallus	nervous system	64	64
-gallus_gallus	ganglion	62	62
 gallus_gallus	mammary gland	61	61
-gallus_gallus	conceptus	56	56
-gallus_gallus	blood vessel	46	39
+gallus_gallus	conceptus	60	60
+gallus_gallus	spinal cord	38	38
 gallus_gallus	bone marrow	35	35
-gallus_gallus	stem cells	34	24
-gallus_gallus	neural cells	20	17
+gallus_gallus	neural cells	32	29
+gallus_gallus	skeletal system	26	26
+gallus_gallus	germ cells	19	11
+gallus_gallus	muscle cells	17	17
+gallus_gallus	cartilage	14	14
 gallus_gallus	pancreas	12	12
-gallus_gallus	germ cells	11	3
-gallus_gallus	skeletal system	10	10
-gallus_gallus	cartilage	8	8
 gallus_gallus	thyroid gland	8	8
-gallus_gallus	muscle cells	8	8
+gallus_gallus	lymph node	6	6
+gallus_gallus	blood vessel	5	4
 gallus_gallus	organism substance	2	0
 gallus_gallus	adrenal gland	1	1
-gasterosteus_aculeatus	brain	1155	1146
+gasterosteus_aculeatus	brain	1157	1148
 gasterosteus_aculeatus	respiratory system	305	301
-gasterosteus_aculeatus	liver	209	185
-gasterosteus_aculeatus	kidney	199	199
-gasterosteus_aculeatus	unmapped	164	164
+gasterosteus_aculeatus	liver	211	187
+gasterosteus_aculeatus	head kidney	169	169
+gasterosteus_aculeatus	bone	133	128
 gasterosteus_aculeatus	no label	127	127
-gasterosteus_aculeatus	bone	115	110
+gasterosteus_aculeatus	embryo	113	112
+gasterosteus_aculeatus	fin	90	87
 gasterosteus_aculeatus	spleen	76	76
-gasterosteus_aculeatus	fin	72	69
-gasterosteus_aculeatus	embryo	64	63
-gasterosteus_aculeatus	skin	53	53
-gasterosteus_aculeatus	skeletal system	48	48
+gasterosteus_aculeatus	skin	63	63
+gasterosteus_aculeatus	unmapped	55	55
+gasterosteus_aculeatus	skeletal system	42	42
 gasterosteus_aculeatus	testis	41	40
-gasterosteus_aculeatus	ovary	29	29
+gasterosteus_aculeatus	kidney	30	30
 gasterosteus_aculeatus	muscle	29	29
+gasterosteus_aculeatus	ovary	29	29
 gasterosteus_aculeatus	pituitary gland	13	13
 gasterosteus_aculeatus	heart	12	12
 gasterosteus_aculeatus	gonad	12	12
+gasterosteus_aculeatus	eye	10	10
 gasterosteus_aculeatus	germ cells	8	7
-gasterosteus_aculeatus	eye	8	8
-gasterosteus_aculeatus	stomach	6	6
+gasterosteus_aculeatus	skeletal muscle	7	7
 gasterosteus_aculeatus	adipose tissue	6	6
+gasterosteus_aculeatus	stomach	6	6
 gasterosteus_aculeatus	intestine	6	6
-macaca_fascicularis	embryo	2615	1295
-macaca_fascicularis	unmapped	1814	1549
-macaca_fascicularis	brain	1557	1012
-macaca_fascicularis	blood	1253	1118
+gasterosteus_aculeatus	digestive tract	4	4
+gasterosteus_aculeatus	epithelial cells	3	3
+macaca_fascicularis	embryo	2623	1303
+macaca_fascicularis	brain	2462	1910
+macaca_fascicularis	blood	1451	1285
 macaca_fascicularis	heart	797	146
-macaca_fascicularis	hematopoietic cells	443	395
-macaca_fascicularis	liver	377	375
+macaca_fascicularis	hematopoietic cells	501	447
+macaca_fascicularis	liver	414	412
+macaca_fascicularis	lung	350	239
 macaca_fascicularis	germ cells	235	117
 macaca_fascicularis	intestine	224	216
-macaca_fascicularis	lung	196	172
-macaca_fascicularis	retina	134	99
+macaca_fascicularis	retina	156	121
+macaca_fascicularis	other cells	145	86
+macaca_fascicularis	unmapped	134	130
+macaca_fascicularis	stem cells	130	67
 macaca_fascicularis	no label	126	117
 macaca_fascicularis	digestive tract	117	117
 macaca_fascicularis	kidney	110	110
 macaca_fascicularis	eye	99	87
-macaca_fascicularis	muscle	86	86
+macaca_fascicularis	skeletal muscle	92	92
 macaca_fascicularis	spleen	82	68
+macaca_fascicularis	blood vessel	81	64
 macaca_fascicularis	pancreas	80	65
-macaca_fascicularis	adipose tissue	76	75
+macaca_fascicularis	adipose tissue	77	76
+macaca_fascicularis	lymph node	72	41
+macaca_fascicularis	ovary	69	52
+macaca_fascicularis	adrenal gland	67	66
 macaca_fascicularis	nervous system	66	66
-macaca_fascicularis	blood vessel	66	62
-macaca_fascicularis	adrenal gland	61	60
-macaca_fascicularis	ovary	60	43
-macaca_fascicularis	respiratory system	60	47
-macaca_fascicularis	lymph node	58	33
-macaca_fascicularis	other cells	53	48
-macaca_fascicularis	spinal cord	52	52
+macaca_fascicularis	spinal cord	63	63
 macaca_fascicularis	stomach	51	51
 macaca_fascicularis	esophagus	47	47
+macaca_fascicularis	respiratory system	43	43
 macaca_fascicularis	bone marrow	43	39
-macaca_fascicularis	reproductive system	41	28
+macaca_fascicularis	neural cells	43	42
 macaca_fascicularis	ganglion	40	32
+macaca_fascicularis	uterus	39	39
 macaca_fascicularis	skin	38	26
+macaca_fascicularis	muscle	37	37
+macaca_fascicularis	reproductive system	36	28
 macaca_fascicularis	pituitary gland	36	36
-macaca_fascicularis	bone	33	28
-macaca_fascicularis	uterus	32	32
-macaca_fascicularis	thyroid gland	30	14
-macaca_fascicularis	stem cells	30	22
-macaca_fascicularis	skeletal muscle	26	26
-macaca_fascicularis	fibroblasts	25	24
+macaca_fascicularis	thyroid gland	31	15
+macaca_fascicularis	gonad	27	2
+macaca_fascicularis	immune organ	27	27
+macaca_fascicularis	fibroblasts	26	25
 macaca_fascicularis	urinary bladder	25	25
 macaca_fascicularis	testis	23	23
 macaca_fascicularis	thymus	14	13
-macaca_fascicularis	neural cells	14	13
 macaca_fascicularis	prostate gland	12	12
 macaca_fascicularis	conceptus	11	1
-macaca_fascicularis	immune organ	4	4
 macaca_fascicularis	placenta	3	3
-macaca_fascicularis	skeletal system	2	1
 macaca_fascicularis	mammary gland	2	2
+macaca_fascicularis	skeletal system	2	1
 macaca_fascicularis	epithelial cells	1	1
-macaca_mulatta	ganglion	22361	444
-macaca_mulatta	blood	12195	9333
-macaca_mulatta	unmapped	5531	4736
-macaca_mulatta	brain	4562	3087
-macaca_mulatta	hematopoietic cells	4430	3673
-macaca_mulatta	lymph node	758	716
-macaca_mulatta	lung	572	509
-macaca_mulatta	intestine	538	374
+macaca_mulatta	ganglion	22364	447
+macaca_mulatta	blood	12642	9674
+macaca_mulatta	hematopoietic cells	5588	4731
+macaca_mulatta	brain	5294	3788
+macaca_mulatta	unmapped	1613	1439
+macaca_mulatta	lymph node	1059	949
+macaca_mulatta	lung	720	645
+macaca_mulatta	intestine	600	429
 macaca_mulatta	no label	526	452
-macaca_mulatta	liver	340	325
-macaca_mulatta	fibroblasts	297	185
-macaca_mulatta	digestive tract	207	164
-macaca_mulatta	organism substance	196	45
-macaca_mulatta	embryo	181	144
+macaca_mulatta	liver	368	353
+macaca_mulatta	immune organ	366	109
+macaca_mulatta	fibroblasts	317	205
+macaca_mulatta	other cells	259	241
+macaca_mulatta	embryo	250	207
+macaca_mulatta	organism substance	231	80
+macaca_mulatta	digestive tract	210	164
+macaca_mulatta	retina	183	159
 macaca_mulatta	bone marrow	160	143
-macaca_mulatta	adipose tissue	128	109
-macaca_mulatta	retina	115	91
-macaca_mulatta	kidney	113	79
+macaca_mulatta	adipose tissue	156	134
+macaca_mulatta	stem cells	132	118
+macaca_mulatta	germ cells	118	76
+macaca_mulatta	kidney	114	80
 macaca_mulatta	spleen	113	68
-macaca_mulatta	stem cells	107	99
-macaca_mulatta	germ cells	107	65
-macaca_mulatta	testis	99	99
-macaca_mulatta	heart	85	68
-macaca_mulatta	muscle	82	82
-macaca_mulatta	respiratory system	75	72
-macaca_mulatta	skin	66	65
-macaca_mulatta	placenta	57	54
+macaca_mulatta	heart	104	87
+macaca_mulatta	testis	101	101
+macaca_mulatta	skeletal muscle	94	93
+macaca_mulatta	skin	78	68
+macaca_mulatta	respiratory system	77	74
+macaca_mulatta	conceptus	72	71
+macaca_mulatta	neural cells	71	71
+macaca_mulatta	placenta	58	55
+macaca_mulatta	blood vessel	48	48
+macaca_mulatta	nervous system	43	42
 macaca_mulatta	ovary	42	33
-macaca_mulatta	skeletal muscle	37	36
+macaca_mulatta	muscle	37	37
 macaca_mulatta	eye	36	22
-macaca_mulatta	blood vessel	33	33
-macaca_mulatta	neural cells	32	32
 macaca_mulatta	uterus	32	22
-macaca_mulatta	nervous system	27	26
+macaca_mulatta	adrenal gland	32	12
 macaca_mulatta	pituitary gland	27	23
-macaca_mulatta	other cells	26	26
-macaca_mulatta	adrenal gland	23	9
 macaca_mulatta	stomach	22	12
-macaca_mulatta	conceptus	19	19
+macaca_mulatta	spinal cord	20	20
 macaca_mulatta	esophagus	18	12
 macaca_mulatta	bone	16	6
 macaca_mulatta	pancreas	15	14
 macaca_mulatta	reproductive system	13	5
-macaca_mulatta	urinary bladder	12	11
 macaca_mulatta	thyroid gland	12	11
-macaca_mulatta	mammary gland	12	0
 macaca_mulatta	cartilage	12	12
+macaca_mulatta	urinary bladder	12	11
 macaca_mulatta	epithelial cells	7	2
-macaca_mulatta	immune organ	6	6
 macaca_mulatta	prostate gland	6	4
-macaca_mulatta	spinal cord	4	4
-macaca_mulatta	skeletal system	3	3
+macaca_mulatta	skeletal system	5	5
 macaca_mulatta	thymus	1	1
-macaca_nemestrina	brain	1354	353
-macaca_nemestrina	unmapped	106	105
+macaca_nemestrina	brain	1398	397
 macaca_nemestrina	blood	61	60
 macaca_nemestrina	no label	46	27
 macaca_nemestrina	hematopoietic cells	45	37
+macaca_nemestrina	unmapped	29	28
 macaca_nemestrina	spinal cord	24	24
+macaca_nemestrina	fibroblasts	20	20
+macaca_nemestrina	stem cells	8	8
 macaca_nemestrina	testis	7	7
-macaca_nemestrina	heart	1	1
-macaca_nemestrina	lymph node	1	1
-macaca_nemestrina	thymus	1	1
-macaca_nemestrina	liver	1	1
-macaca_nemestrina	lung	1	1
-macaca_nemestrina	pituitary gland	1	1
-macaca_nemestrina	intestine	1	1
+macaca_nemestrina	bone marrow	5	5
+macaca_nemestrina	kidney	1	1
 macaca_nemestrina	spleen	1	1
 macaca_nemestrina	skeletal muscle	1	1
+macaca_nemestrina	lymph node	1	1
+macaca_nemestrina	intestine	1	1
+macaca_nemestrina	pituitary gland	1	1
+macaca_nemestrina	thymus	1	1
+macaca_nemestrina	liver	1	1
+macaca_nemestrina	heart	1	1
 macaca_nemestrina	other cells	1	1
-macaca_nemestrina	kidney	1	1
+macaca_nemestrina	lung	1	1
 meleagris_gallopavo	no label	302	302
 meleagris_gallopavo	immune organ	291	288
 meleagris_gallopavo	liver	126	126
 meleagris_gallopavo	intestine	117	116
-meleagris_gallopavo	unmapped	103	99
 meleagris_gallopavo	stomach	78	78
+meleagris_gallopavo	reproductive system	62	61
 meleagris_gallopavo	hematopoietic cells	58	57
 meleagris_gallopavo	spleen	53	52
-meleagris_gallopavo	heart	50	50
 meleagris_gallopavo	brain	50	50
+meleagris_gallopavo	heart	50	50
 meleagris_gallopavo	ovary	44	43
 meleagris_gallopavo	pancreas	40	40
+meleagris_gallopavo	unmapped	40	37
 meleagris_gallopavo	mammary gland	38	38
 meleagris_gallopavo	thymus	35	34
-meleagris_gallopavo	muscle	16	16
+meleagris_gallopavo	skeletal muscle	16	16
+meleagris_gallopavo	testis	13	13
 meleagris_gallopavo	pituitary gland	12	12
-meleagris_gallopavo	reproductive system	10	10
 meleagris_gallopavo	gonad	10	10
 meleagris_gallopavo	germ cells	6	6
-meleagris_gallopavo	testis	5	5
+meleagris_gallopavo	other cells	3	3
 meleagris_gallopavo	fibroblasts	2	2
-mesocricetus_auratus	lung	1118	980
-mesocricetus_auratus	brain	839	744
-mesocricetus_auratus	unmapped	410	277
-mesocricetus_auratus	respiratory system	240	212
+mesocricetus_auratus	lung	1176	1008
+mesocricetus_auratus	brain	858	759
+mesocricetus_auratus	kidney	286	155
+mesocricetus_auratus	respiratory system	241	213
 mesocricetus_auratus	no label	231	228
 mesocricetus_auratus	intestine	201	197
 mesocricetus_auratus	ganglion	197	173
-mesocricetus_auratus	kidney	192	127
 mesocricetus_auratus	liver	167	161
+mesocricetus_auratus	unmapped	146	120
 mesocricetus_auratus	heart	95	83
 mesocricetus_auratus	testis	87	87
-mesocricetus_auratus	germ cells	49	47
+mesocricetus_auratus	nervous system	70	69
+mesocricetus_auratus	germ cells	59	57
+mesocricetus_auratus	embryo	46	45
 mesocricetus_auratus	blood	46	46
-mesocricetus_auratus	other cells	36	21
 mesocricetus_auratus	spleen	36	36
-mesocricetus_auratus	nervous system	34	33
+mesocricetus_auratus	skeletal system	34	34
+mesocricetus_auratus	other cells	30	15
 mesocricetus_auratus	hematopoietic cells	26	26
-mesocricetus_auratus	embryo	21	21
-mesocricetus_auratus	skeletal system	21	21
 mesocricetus_auratus	skeletal muscle	21	21
-mesocricetus_auratus	adipose tissue	18	18
+mesocricetus_auratus	adipose tissue	21	21
+mesocricetus_auratus	organism substance	10	4
 mesocricetus_auratus	mammary gland	10	5
 mesocricetus_auratus	uterus	6	6
 mesocricetus_auratus	skin	4	4
 mesocricetus_auratus	muscle	4	4
 mesocricetus_auratus	pancreas	4	4
-mesocricetus_auratus	stomach	3	3
 mesocricetus_auratus	lymph node	3	3
 mesocricetus_auratus	thymus	3	3
 mesocricetus_auratus	reproductive system	3	3
+mesocricetus_auratus	stomach	3	3
 mesocricetus_auratus	urinary bladder	2	2
-mesocricetus_auratus	digestive tract	1	1
+mesocricetus_auratus	eye	1	1
 mesocricetus_auratus	blood vessel	1	1
-micropterus_salmoides_gca022435785v1	liver	576	576
+mesocricetus_auratus	digestive tract	1	1
+micropterus_salmoides_gca022435785v1	liver	594	594
 micropterus_salmoides_gca022435785v1	spleen	159	159
 micropterus_salmoides_gca022435785v1	whole organism	96	5
-micropterus_salmoides_gca022435785v1	unmapped	79	79
 micropterus_salmoides_gca022435785v1	respiratory system	73	73
+micropterus_salmoides_gca022435785v1	unmapped	62	62
 micropterus_salmoides_gca022435785v1	intestine	46	32
 micropterus_salmoides_gca022435785v1	gonad	44	44
-micropterus_salmoides_gca022435785v1	kidney	30	30
+micropterus_salmoides_gca022435785v1	head kidney	30	30
 micropterus_salmoides_gca022435785v1	muscle	23	22
-micropterus_salmoides_gca022435785v1	ovary	14	14
 micropterus_salmoides_gca022435785v1	testis	14	14
-micropterus_salmoides_gca022435785v1	digestive tract	12	12
+micropterus_salmoides_gca022435785v1	ovary	14	14
 micropterus_salmoides_gca022435785v1	fin	12	12
-micropterus_salmoides_gca022435785v1	skeletal muscle	12	12
+micropterus_salmoides_gca022435785v1	digestive tract	12	12
 micropterus_salmoides_gca022435785v1	brain	11	3
+micropterus_salmoides_gca022435785v1	kidney	11	11
 micropterus_salmoides_gca022435785v1	retina	7	7
 micropterus_salmoides_gca022435785v1	blood	5	5
-micropterus_salmoides_gca022435785v1	no label	1	1
 micropterus_salmoides_gca022435785v1	skin	1	1
+micropterus_salmoides_gca022435785v1	no label	1	1
 monodelphis_domestica	thymus	462	449
 monodelphis_domestica	no label	342	319
-monodelphis_domestica	unmapped	138	125
-monodelphis_domestica	brain	51	47
+monodelphis_domestica	brain	82	78
 monodelphis_domestica	spinal cord	48	48
 monodelphis_domestica	uterus	41	33
 monodelphis_domestica	testis	37	37
 monodelphis_domestica	conceptus	34	34
 monodelphis_domestica	liver	33	31
+monodelphis_domestica	adipose tissue	28	21
+monodelphis_domestica	unmapped	26	26
 monodelphis_domestica	blood	25	18
+monodelphis_domestica	kidney	23	23
+monodelphis_domestica	heart	21	21
 monodelphis_domestica	spleen	19	19
 monodelphis_domestica	other cells	17	17
-monodelphis_domestica	adipose tissue	10	10
+monodelphis_domestica	fibroblasts	12	12
+monodelphis_domestica	digestive tract	10	4
 monodelphis_domestica	lung	9	9
 monodelphis_domestica	skin	7	7
-monodelphis_domestica	heart	6	6
-monodelphis_domestica	kidney	6	6
-monodelphis_domestica	ovary	4	4
+monodelphis_domestica	embryo	5	5
+monodelphis_domestica	stem cells	4	4
 monodelphis_domestica	placenta	4	4
-monodelphis_domestica	embryo	2	2
-monodelphis_domestica	intestine	2	2
+monodelphis_domestica	ovary	4	4
+monodelphis_domestica	whole organism	3	3
 monodelphis_domestica	skeletal muscle	2	2
-monodelphis_domestica	respiratory system	1	1
+monodelphis_domestica	intestine	2	2
 monodelphis_domestica	eye	1	1
-monodelphis_domestica	stomach	1	1
-monodelphis_domestica	digestive tract	1	1
-monodelphis_domestica	pancreas	1	1
 monodelphis_domestica	thyroid gland	1	1
+monodelphis_domestica	respiratory system	1	1
+monodelphis_domestica	pancreas	1	1
+monodelphis_domestica	stomach	1	1
 mustela_putorius_furo	no label	340	312
 mustela_putorius_furo	blood	330	329
-mustela_putorius_furo	unmapped	177	157
 mustela_putorius_furo	hematopoietic cells	171	171
-mustela_putorius_furo	lung	81	81
-mustela_putorius_furo	respiratory system	41	41
+mustela_putorius_furo	lung	116	116
+mustela_putorius_furo	respiratory system	113	93
+mustela_putorius_furo	brain	58	58
 mustela_putorius_furo	skeletal system	39	38
-mustela_putorius_furo	brain	22	22
+mustela_putorius_furo	unmapped	28	28
 mustela_putorius_furo	stomach	9	9
 mustela_putorius_furo	liver	7	7
+mustela_putorius_furo	epithelial cells	6	6
 mustela_putorius_furo	pancreas	6	6
 mustela_putorius_furo	intestine	3	3
-mustela_putorius_furo	fibroblasts	1	1
-mustela_putorius_furo	heart	1	1
 mustela_putorius_furo	kidney	1	1
-mustela_putorius_furo	skeletal muscle	1	1
 mustela_putorius_furo	testis	1	1
+mustela_putorius_furo	skeletal muscle	1	1
+mustela_putorius_furo	fibroblasts	1	1
 mustela_putorius_furo	stem cells	1	1
-nothobranchius_furzeri	unmapped	426	388
+mustela_putorius_furo	heart	1	1
 nothobranchius_furzeri	brain	410	400
-nothobranchius_furzeri	fin	257	257
+nothobranchius_furzeri	fin	347	347
+nothobranchius_furzeri	liver	278	278
+nothobranchius_furzeri	embryo	253	215
 nothobranchius_furzeri	skin	242	242
-nothobranchius_furzeri	liver	239	239
-nothobranchius_furzeri	embryo	101	101
 nothobranchius_furzeri	muscle	91	91
+nothobranchius_furzeri	whole organism	88	88
 nothobranchius_furzeri	adipose tissue	51	51
+nothobranchius_furzeri	ovary	36	36
+nothobranchius_furzeri	testis	36	36
 nothobranchius_furzeri	retina	30	30
 nothobranchius_furzeri	spleen	19	19
 nothobranchius_furzeri	no label	18	18
 nothobranchius_furzeri	heart	18	18
 nothobranchius_furzeri	intestine	16	16
-nothobranchius_furzeri	ovary	15	15
-nothobranchius_furzeri	testis	13	13
+nothobranchius_furzeri	unmapped	11	11
 nothobranchius_furzeri	skeletal muscle	9	9
 nothobranchius_furzeri	kidney	6	6
-nothobranchius_furzeri	whole organism	1	1
-oncorhynchus_mykiss	respiratory system	937	430
-oncorhynchus_mykiss	liver	782	758
-oncorhynchus_mykiss	unmapped	619	273
+nothobranchius_furzeri	gonad	3	3
+oncorhynchus_mykiss	respiratory system	1280	458
+oncorhynchus_mykiss	liver	786	762
 oncorhynchus_mykiss	no label	344	332
-oncorhynchus_mykiss	intestine	304	301
-oncorhynchus_mykiss	kidney	215	212
+oncorhynchus_mykiss	intestine	339	336
 oncorhynchus_mykiss	whole organism	183	183
+oncorhynchus_mykiss	embryo	168	143
 oncorhynchus_mykiss	spleen	165	151
-oncorhynchus_mykiss	embryo	150	125
+oncorhynchus_mykiss	brain	135	135
 oncorhynchus_mykiss	muscle	130	124
-oncorhynchus_mykiss	brain	129	129
+oncorhynchus_mykiss	unmapped	124	93
+oncorhynchus_mykiss	kidney	114	114
+oncorhynchus_mykiss	head kidney	101	98
 oncorhynchus_mykiss	fin	80	79
 oncorhynchus_mykiss	skeletal muscle	59	59
 oncorhynchus_mykiss	blood	55	12
-oncorhynchus_mykiss	heart	51	48
-oncorhynchus_mykiss	hematopoietic cells	46	34
-oncorhynchus_mykiss	skin	46	45
+oncorhynchus_mykiss	skin	55	54
+oncorhynchus_mykiss	heart	52	49
+oncorhynchus_mykiss	hematopoietic cells	49	37
 oncorhynchus_mykiss	gonad	37	35
+oncorhynchus_mykiss	spinal cord	32	32
+oncorhynchus_mykiss	retina	22	22
+oncorhynchus_mykiss	ovary	22	22
+oncorhynchus_mykiss	germ cells	21	21
 oncorhynchus_mykiss	testis	13	13
 oncorhynchus_mykiss	eye	12	12
-oncorhynchus_mykiss	ovary	11	11
-oncorhynchus_mykiss	germ cells	9	9
-oncorhynchus_mykiss	blood vessel	9	9
+oncorhynchus_mykiss	digestive tract	11	11
 oncorhynchus_mykiss	bone	3	3
-oncorhynchus_mykiss	digestive tract	2	2
-oncorhynchus_mykiss	adipose tissue	1	1
-oncorhynchus_mykiss	skeletal system	1	1
 oncorhynchus_mykiss	stomach	1	1
-oreochromis_niloticus	liver	283	257
-oreochromis_niloticus	gonad	269	161
+oncorhynchus_mykiss	adipose tissue	1	1
+oreochromis_niloticus	liver	292	266
+oreochromis_niloticus	gonad	271	163
 oreochromis_niloticus	brain	198	197
 oreochromis_niloticus	respiratory system	114	111
 oreochromis_niloticus	muscle	112	100
 oreochromis_niloticus	no label	104	102
-oreochromis_niloticus	unmapped	95	79
 oreochromis_niloticus	spleen	88	88
-oreochromis_niloticus	kidney	77	77
 oreochromis_niloticus	testis	73	72
 oreochromis_niloticus	skin	72	72
-oreochromis_niloticus	skeletal muscle	42	18
-oreochromis_niloticus	pituitary gland	40	32
+oreochromis_niloticus	head kidney	68	68
+oreochromis_niloticus	skeletal muscle	47	23
+oreochromis_niloticus	pituitary gland	34	26
+oreochromis_niloticus	hematopoietic cells	33	33
 oreochromis_niloticus	heart	31	31
+oreochromis_niloticus	intestine	30	30
 oreochromis_niloticus	stomach	20	20
-oreochromis_niloticus	intestine	17	17
+oreochromis_niloticus	unmapped	17	17
+oreochromis_niloticus	ovary	14	14
 oreochromis_niloticus	whole organism	12	12
 oreochromis_niloticus	eye	12	12
-oreochromis_niloticus	ovary	7	7
-oreochromis_niloticus	blood vessel	6	6
+oreochromis_niloticus	kidney	12	12
+oreochromis_niloticus	other cells	8	0
+oreochromis_niloticus	neural cells	8	0
 oreochromis_niloticus	thymus	6	6
-oreochromis_niloticus	digestive tract	3	3
+oreochromis_niloticus	embryo	4	4
 oreochromis_niloticus	blood	3	3
-oreochromis_niloticus	embryo	2	2
-oryctolagus_cuniculus	unmapped	622	578
-oryctolagus_cuniculus	heart	534	195
+oreochromis_niloticus	digestive tract	3	3
+oryctolagus_cuniculus	heart	542	203
 oryctolagus_cuniculus	no label	405	405
-oryctolagus_cuniculus	muscle	263	263
-oryctolagus_cuniculus	liver	191	191
-oryctolagus_cuniculus	embryo	155	150
-oryctolagus_cuniculus	skin	152	142
-oryctolagus_cuniculus	eye	128	123
-oryctolagus_cuniculus	lung	106	104
-oryctolagus_cuniculus	intestine	72	71
-oryctolagus_cuniculus	stem cells	64	52
-oryctolagus_cuniculus	brain	63	63
+oryctolagus_cuniculus	skeletal muscle	247	246
+oryctolagus_cuniculus	liver	199	199
+oryctolagus_cuniculus	embryo	188	181
+oryctolagus_cuniculus	skin	179	169
+oryctolagus_cuniculus	unmapped	173	171
+oryctolagus_cuniculus	eye	168	163
+oryctolagus_cuniculus	lung	160	158
+oryctolagus_cuniculus	adipose tissue	106	84
+oryctolagus_cuniculus	stem cells	93	75
+oryctolagus_cuniculus	intestine	84	83
+oryctolagus_cuniculus	brain	79	79
+oryctolagus_cuniculus	blood vessel	72	72
+oryctolagus_cuniculus	muscle	61	61
 oryctolagus_cuniculus	blood	60	60
-oryctolagus_cuniculus	adipose tissue	56	55
-oryctolagus_cuniculus	placenta	47	47
-oryctolagus_cuniculus	hematopoietic cells	46	20
-oryctolagus_cuniculus	blood vessel	44	44
-oryctolagus_cuniculus	other cells	42	40
-oryctolagus_cuniculus	uterus	41	41
+oryctolagus_cuniculus	hematopoietic cells	58	32
+oryctolagus_cuniculus	other cells	56	54
+oryctolagus_cuniculus	respiratory system	50	50
+oryctolagus_cuniculus	placenta	48	48
+oryctolagus_cuniculus	uterus	45	45
+oryctolagus_cuniculus	immune organ	41	41
 oryctolagus_cuniculus	testis	40	39
-oryctolagus_cuniculus	skeletal muscle	37	36
-oryctolagus_cuniculus	conceptus	34	24
+oryctolagus_cuniculus	fibroblasts	34	33
 oryctolagus_cuniculus	kidney	32	32
-oryctolagus_cuniculus	respiratory system	27	27
+oryctolagus_cuniculus	conceptus	32	22
+oryctolagus_cuniculus	bone	31	25
+oryctolagus_cuniculus	germ cells	28	20
 oryctolagus_cuniculus	reproductive system	27	27
 oryctolagus_cuniculus	retina	26	26
 oryctolagus_cuniculus	ovary	25	25
-oryctolagus_cuniculus	germ cells	25	20
-oryctolagus_cuniculus	fibroblasts	24	24
 oryctolagus_cuniculus	spleen	22	22
 oryctolagus_cuniculus	digestive tract	21	21
-oryctolagus_cuniculus	bone	15	15
+oryctolagus_cuniculus	epithelial cells	13	10
 oryctolagus_cuniculus	gonad	12	12
 oryctolagus_cuniculus	cartilage	11	11
-oryctolagus_cuniculus	muscle cells	11	9
+oryctolagus_cuniculus	muscle cells	9	9
 oryctolagus_cuniculus	lymph node	9	9
 oryctolagus_cuniculus	ganglion	7	7
 oryctolagus_cuniculus	skeletal system	6	6
 oryctolagus_cuniculus	esophagus	3	3
-oryctolagus_cuniculus	spinal cord	2	2
-oryctolagus_cuniculus	adrenal gland	2	2
 oryctolagus_cuniculus	stomach	2	2
-oryctolagus_cuniculus	urinary bladder	2	2
-oryctolagus_cuniculus	thyroid gland	2	2
+oryctolagus_cuniculus	spinal cord	2	2
 oryctolagus_cuniculus	thymus	2	2
+oryctolagus_cuniculus	organism substance	2	0
+oryctolagus_cuniculus	adrenal gland	2	2
+oryctolagus_cuniculus	thyroid gland	2	2
 oryctolagus_cuniculus	pituitary gland	2	2
-oryctolagus_cuniculus	bone marrow	1	0
+oryctolagus_cuniculus	urinary bladder	2	2
+oryctolagus_cuniculus	neural cells	1	1
 oryctolagus_cuniculus	pancreas	1	1
+oryctolagus_cuniculus	bone marrow	1	0
 oryzias_latipes	no label	395	395
-oryzias_latipes	whole organism	337	337
+oryzias_latipes	whole organism	361	361
 oryzias_latipes	embryo	318	313
-oryzias_latipes	unmapped	317	310
-oryzias_latipes	ovary	103	103
-oryzias_latipes	pituitary gland	98	96
+oryzias_latipes	unmapped	172	165
+oryzias_latipes	ovary	143	143
 oryzias_latipes	liver	95	95
-oryzias_latipes	brain	66	66
+oryzias_latipes	pituitary gland	94	94
+oryzias_latipes	brain	78	78
 oryzias_latipes	germ cells	63	61
 oryzias_latipes	testis	50	50
 oryzias_latipes	heart	43	43
-oryzias_latipes	respiratory system	28	28
-oryzias_latipes	digestive tract	28	28
+oryzias_latipes	other cells	35	35
+oryzias_latipes	respiratory system	34	34
+oryzias_latipes	fin	26	26
 oryzias_latipes	kidney	24	23
+oryzias_latipes	digestive tract	22	22
 oryzias_latipes	muscle	21	21
 oryzias_latipes	intestine	13	13
+oryzias_latipes	spinal cord	10	10
 oryzias_latipes	eye	8	8
+oryzias_latipes	skin	7	7
 oryzias_latipes	bone	7	7
-oryzias_latipes	spinal cord	6	6
 oryzias_latipes	spleen	6	6
+oryzias_latipes	gonad	5	5
 oryzias_latipes	skeletal system	4	4
-oryzias_latipes	gonad	4	4
-oryzias_latipes	skin	4	4
+oryzias_latipes	neural cells	4	2
 ovis_aries	no label	4416	4061
-ovis_aries	unmapped	1725	1561
-ovis_aries	muscle	1694	1601
-ovis_aries	liver	1006	976
-ovis_aries	stomach	939	890
+ovis_aries	stomach	1219	1153
+ovis_aries	skeletal muscle	1163	1100
+ovis_aries	liver	1059	1028
+ovis_aries	adipose tissue	991	904
+ovis_aries	brain	723	697
 ovis_aries	intestine	721	670
-ovis_aries	brain	593	569
-ovis_aries	heart	568	562
-ovis_aries	adipose tissue	550	530
+ovis_aries	heart	668	662
+ovis_aries	muscle	663	605
 ovis_aries	blood	507	412
 ovis_aries	pituitary gland	358	325
-ovis_aries	skin	260	257
-ovis_aries	ovary	258	227
-ovis_aries	lung	250	244
-ovis_aries	uterus	228	223
-ovis_aries	lymph node	184	155
-ovis_aries	hematopoietic cells	177	164
+ovis_aries	skin	299	285
+ovis_aries	ovary	291	251
+ovis_aries	unmapped	282	263
+ovis_aries	lung	275	268
+ovis_aries	uterus	236	231
+ovis_aries	hematopoietic cells	221	197
+ovis_aries	lymph node	204	175
+ovis_aries	testis	175	163
 ovis_aries	spleen	159	158
-ovis_aries	testis	148	136
 ovis_aries	kidney	127	123
-ovis_aries	blood vessel	126	126
+ovis_aries	blood vessel	123	123
 ovis_aries	germ cells	110	82
-ovis_aries	epithelial cells	103	103
-ovis_aries	mammary gland	100	79
-ovis_aries	embryo	88	51
-ovis_aries	reproductive system	78	66
-ovis_aries	conceptus	57	54
-ovis_aries	fibroblasts	56	54
-ovis_aries	stem cells	54	51
+ovis_aries	embryo	104	67
+ovis_aries	mammary gland	102	81
+ovis_aries	reproductive system	98	84
+ovis_aries	epithelial cells	86	86
+ovis_aries	placenta	65	65
+ovis_aries	stem cells	63	60
+ovis_aries	conceptus	59	54
+ovis_aries	other cells	54	54
 ovis_aries	adrenal gland	51	35
-ovis_aries	neural cells	39	39
-ovis_aries	digestive tract	36	30
-ovis_aries	other cells	32	32
-ovis_aries	placenta	30	30
-ovis_aries	thyroid gland	29	27
-ovis_aries	skeletal muscle	29	24
-ovis_aries	pancreas	28	28
-ovis_aries	respiratory system	24	19
+ovis_aries	respiratory system	47	42
+ovis_aries	pancreas	44	44
+ovis_aries	organism substance	43	41
+ovis_aries	digestive tract	42	36
+ovis_aries	thyroid gland	38	36
+ovis_aries	fibroblasts	31	31
 ovis_aries	esophagus	21	15
-ovis_aries	bone	15	15
-ovis_aries	thymus	11	11
+ovis_aries	neural cells	15	15
+ovis_aries	nervous system	12	12
+ovis_aries	thymus	12	11
+ovis_aries	bone	10	10
 ovis_aries	skeletal system	9	9
 ovis_aries	retina	8	0
 ovis_aries	eye	5	4
-ovis_aries	immune organ	4	2
 ovis_aries	spinal cord	4	4
+ovis_aries	immune organ	4	2
 ovis_aries	urinary bladder	3	3
-ovis_aries	organism substance	2	0
-pan_troglodytes	brain	2468	2325
-pan_troglodytes	unmapped	880	837
+pan_troglodytes	brain	2589	2446
+pan_troglodytes	heart	429	395
+pan_troglodytes	stem cells	351	349
 pan_troglodytes	no label	295	268
-pan_troglodytes	fibroblasts	255	239
-pan_troglodytes	stem cells	188	188
-pan_troglodytes	hematopoietic cells	93	93
-pan_troglodytes	blood	86	86
-pan_troglodytes	heart	49	49
+pan_troglodytes	fibroblasts	275	259
+pan_troglodytes	hematopoietic cells	143	140
+pan_troglodytes	other cells	112	109
+pan_troglodytes	blood	91	91
+pan_troglodytes	neural cells	50	47
 pan_troglodytes	liver	26	26
-pan_troglodytes	neural cells	25	22
-pan_troglodytes	embryo	19	19
+pan_troglodytes	embryo	20	20
 pan_troglodytes	kidney	18	18
+pan_troglodytes	unmapped	15	11
 pan_troglodytes	skin	15	15
 pan_troglodytes	muscle	12	12
-pan_troglodytes	other cells	10	7
 pan_troglodytes	lung	6	6
 pan_troglodytes	nervous system	5	5
 pan_troglodytes	retina	4	4
-pan_troglodytes	muscle cells	4	4
+pan_troglodytes	skeletal muscle	2	2
+pan_troglodytes	muscle cells	2	2
 pan_troglodytes	placenta	2	2
 pan_troglodytes	testis	2	2
-pan_troglodytes	skeletal muscle	2	2
+pan_troglodytes	spleen	1	1
+pan_troglodytes	intestine	1	1
 pan_troglodytes	thymus	1	1
 pan_troglodytes	lymph node	1	1
 pan_troglodytes	pituitary gland	1	1
-pan_troglodytes	intestine	1	1
-pan_troglodytes	spleen	1	1
 pan_troglodytes	bone marrow	1	1
-papio_anubis	brain	361	130
-papio_anubis	unmapped	307	166
-papio_anubis	hematopoietic cells	258	215
-papio_anubis	adipose tissue	243	207
-papio_anubis	muscle	231	231
-papio_anubis	liver	215	214
+papio_anubis	brain	385	133
+papio_anubis	adipose tissue	279	226
+papio_anubis	liver	271	269
+papio_anubis	hematopoietic cells	262	219
+papio_anubis	muscle	208	208
 papio_anubis	spleen	129	101
-papio_anubis	lymph node	100	80
+papio_anubis	lymph node	124	103
+papio_anubis	reproductive system	106	6
 papio_anubis	blood	94	94
 papio_anubis	intestine	72	65
-papio_anubis	retina	52	41
+papio_anubis	retina	69	58
 papio_anubis	kidney	42	37
 papio_anubis	urinary bladder	40	40
-papio_anubis	heart	38	22
+papio_anubis	skeletal muscle	39	39
+papio_anubis	heart	26	14
+papio_anubis	respiratory system	24	23
+papio_anubis	stomach	24	24
 papio_anubis	adrenal gland	24	17
-papio_anubis	pancreas	23	23
 papio_anubis	eye	23	20
-papio_anubis	respiratory system	22	21
+papio_anubis	pancreas	23	23
+papio_anubis	fibroblasts	21	21
+papio_anubis	bone marrow	19	13
 papio_anubis	stem cells	17	17
-papio_anubis	pituitary gland	13	12
-papio_anubis	bone marrow	13	13
-papio_anubis	lung	13	12
-papio_anubis	other cells	12	10
-papio_anubis	blood vessel	12	12
-papio_anubis	testis	12	12
-papio_anubis	esophagus	12	12
-papio_anubis	skin	12	12
+papio_anubis	lung	14	13
+papio_anubis	pituitary gland	14	13
 papio_anubis	thyroid gland	12	12
-papio_anubis	stomach	12	12
+papio_anubis	testis	12	12
 papio_anubis	prostate gland	12	12
+papio_anubis	skin	12	12
+papio_anubis	blood vessel	12	12
+papio_anubis	esophagus	12	12
+papio_anubis	uterus	11	11
 papio_anubis	organism substance	8	0
-papio_anubis	uterus	7	7
 papio_anubis	no label	5	5
-papio_anubis	skeletal muscle	4	4
+papio_anubis	epithelial cells	4	3
 papio_anubis	thymus	2	2
-rattus_norvegicus	brain	16683	14827
-rattus_norvegicus	unmapped	10449	9252
-rattus_norvegicus	liver	7716	6605
+papio_anubis	unmapped	1	1
+rattus_norvegicus	brain	18847	16841
+rattus_norvegicus	liver	9637	7589
 rattus_norvegicus	no label	6011	4433
-rattus_norvegicus	kidney	4150	3214
-rattus_norvegicus	heart	3134	2741
-rattus_norvegicus	muscle	2449	2417
-rattus_norvegicus	lung	2310	1918
-rattus_norvegicus	adipose tissue	2277	2184
-rattus_norvegicus	blood	1572	1541
-rattus_norvegicus	epithelial cells	1523	874
-rattus_norvegicus	ganglion	1421	1401
-rattus_norvegicus	neural cells	1417	1366
-rattus_norvegicus	intestine	1024	925
-rattus_norvegicus	pancreas	973	878
-rattus_norvegicus	other cells	891	850
-rattus_norvegicus	spinal cord	738	713
+rattus_norvegicus	heart	4272	3827
+rattus_norvegicus	kidney	4259	3313
+rattus_norvegicus	unmapped	2667	2457
+rattus_norvegicus	adipose tissue	2463	2362
+rattus_norvegicus	skeletal muscle	2463	2345
+rattus_norvegicus	lung	2419	2020
+rattus_norvegicus	neural cells	2043	1904
+rattus_norvegicus	blood	1663	1630
+rattus_norvegicus	ganglion	1495	1475
+rattus_norvegicus	pancreas	1407	1297
+rattus_norvegicus	spinal cord	1161	1102
+rattus_norvegicus	intestine	1121	1021
+rattus_norvegicus	adrenal gland	933	600
+rattus_norvegicus	other cells	910	856
+rattus_norvegicus	hematopoietic cells	727	660
 rattus_norvegicus	spleen	722	365
-rattus_norvegicus	adrenal gland	636	328
-rattus_norvegicus	thyroid gland	625	290
-rattus_norvegicus	testis	611	424
-rattus_norvegicus	fibroblasts	605	446
-rattus_norvegicus	muscle cells	558	547
-rattus_norvegicus	hematopoietic cells	523	469
-rattus_norvegicus	nervous system	523	505
-rattus_norvegicus	skin	522	514
-rattus_norvegicus	ovary	509	328
-rattus_norvegicus	skeletal muscle	500	483
-rattus_norvegicus	bone	470	467
-rattus_norvegicus	blood vessel	446	412
+rattus_norvegicus	testis	719	532
+rattus_norvegicus	fibroblasts	691	528
+rattus_norvegicus	thyroid gland	641	302
+rattus_norvegicus	muscle	600	594
+rattus_norvegicus	bone	595	592
+rattus_norvegicus	skin	543	535
+rattus_norvegicus	mammary gland	531	519
+rattus_norvegicus	ovary	523	342
+rattus_norvegicus	nervous system	521	511
+rattus_norvegicus	blood vessel	485	439
+rattus_norvegicus	skeletal system	482	449
+rattus_norvegicus	retina	465	449
+rattus_norvegicus	uterus	448	279
 rattus_norvegicus	thymus	437	107
-rattus_norvegicus	skeletal system	428	398
-rattus_norvegicus	retina	389	375
-rattus_norvegicus	uterus	372	203
-rattus_norvegicus	mammary gland	356	351
-rattus_norvegicus	bone marrow	353	352
-rattus_norvegicus	germ cells	318	227
-rattus_norvegicus	pituitary gland	257	246
-rattus_norvegicus	placenta	241	241
-rattus_norvegicus	digestive tract	238	141
-rattus_norvegicus	stem cells	221	201
-rattus_norvegicus	cartilage	200	200
-rattus_norvegicus	respiratory system	198	198
-rattus_norvegicus	organism substance	191	94
-rattus_norvegicus	eye	165	157
-rattus_norvegicus	reproductive system	159	157
-rattus_norvegicus	prostate gland	149	141
-rattus_norvegicus	whole organism	131	131
-rattus_norvegicus	embryo	114	112
-rattus_norvegicus	urinary bladder	76	76
-rattus_norvegicus	stomach	48	45
-rattus_norvegicus	esophagus	35	35
-rattus_norvegicus	conceptus	28	28
-rattus_norvegicus	lymph node	20	16
-rattus_norvegicus	immune organ	15	15
+rattus_norvegicus	bone marrow	413	412
+rattus_norvegicus	germ cells	351	235
+rattus_norvegicus	pituitary gland	321	310
+rattus_norvegicus	epithelial cells	307	278
+rattus_norvegicus	stem cells	269	249
+rattus_norvegicus	digestive tract	266	169
+rattus_norvegicus	organism substance	257	136
+rattus_norvegicus	placenta	249	249
+rattus_norvegicus	cartilage	248	248
+rattus_norvegicus	prostate gland	214	200
+rattus_norvegicus	respiratory system	199	199
+rattus_norvegicus	eye	190	182
+rattus_norvegicus	urinary bladder	186	119
+rattus_norvegicus	reproductive system	165	163
+rattus_norvegicus	whole organism	127	127
+rattus_norvegicus	muscle cells	115	115
+rattus_norvegicus	embryo	106	98
+rattus_norvegicus	stomach	71	62
+rattus_norvegicus	conceptus	50	32
+rattus_norvegicus	lymph node	43	39
+rattus_norvegicus	esophagus	43	43
+rattus_norvegicus	immune organ	36	24
 rattus_norvegicus	gonad	5	5
 salmo_salar	no label	5313	5269
-salmo_salar	respiratory system	3417	3336
-salmo_salar	liver	765	763
-salmo_salar	intestine	661	476
-salmo_salar	kidney	597	582
-salmo_salar	unmapped	472	463
-salmo_salar	skin	409	403
-salmo_salar	digestive tract	361	341
-salmo_salar	brain	293	291
+salmo_salar	respiratory system	3420	3339
+salmo_salar	liver	973	961
+salmo_salar	intestine	673	483
+salmo_salar	head kidney	474	463
+salmo_salar	skin	418	410
+salmo_salar	digestive tract	389	369
+salmo_salar	brain	305	303
+salmo_salar	unmapped	287	275
 salmo_salar	muscle	238	238
 salmo_salar	heart	232	232
-salmo_salar	epithelial cells	208	198
+salmo_salar	kidney	183	179
 salmo_salar	bone	131	130
 salmo_salar	spleen	126	122
+salmo_salar	whole organism	124	124
 salmo_salar	pituitary gland	70	70
-salmo_salar	embryo	52	52
 salmo_salar	ovary	40	40
 salmo_salar	testis	39	39
+salmo_salar	hematopoietic cells	32	31
 salmo_salar	eye	30	30
-salmo_salar	hematopoietic cells	29	29
 salmo_salar	gonad	18	18
 salmo_salar	stomach	15	15
 salmo_salar	blood	13	12
-salmo_salar	other cells	12	0
 salmo_salar	skeletal system	9	9
-salmo_salar	whole organism	8	8
-salmo_salar	blood vessel	6	6
+salmo_salar	fin	8	7
+salmo_salar	embryo	4	4
 salmo_salar	fibroblasts	4	4
 salmo_salar	pancreas	2	2
 salmo_salar	germ cells	1	0
 sus_scrofa	no label	10023	9885
-sus_scrofa	unmapped	4253	3875
-sus_scrofa	muscle	2504	2467
-sus_scrofa	intestine	2131	2026
-sus_scrofa	liver	2059	2024
-sus_scrofa	blood	1769	1610
-sus_scrofa	brain	1396	1116
-sus_scrofa	lung	1034	1005
-sus_scrofa	heart	999	812
-sus_scrofa	hematopoietic cells	850	829
-sus_scrofa	conceptus	770	352
-sus_scrofa	embryo	619	600
-sus_scrofa	testis	595	570
-sus_scrofa	ganglion	563	0
-sus_scrofa	adipose tissue	547	531
-sus_scrofa	kidney	541	489
-sus_scrofa	ovary	536	529
-sus_scrofa	other cells	465	459
-sus_scrofa	uterus	394	381
-sus_scrofa	spleen	393	385
-sus_scrofa	skeletal muscle	371	371
-sus_scrofa	respiratory system	315	308
-sus_scrofa	skin	279	263
-sus_scrofa	stem cells	268	75
-sus_scrofa	bone	247	247
-sus_scrofa	blood vessel	238	225
-sus_scrofa	placenta	203	200
-sus_scrofa	germ cells	180	162
-sus_scrofa	organism substance	172	116
+sus_scrofa	skeletal muscle	2570	2545
+sus_scrofa	intestine	2483	2356
+sus_scrofa	liver	2102	2063
+sus_scrofa	blood	1777	1618
+sus_scrofa	brain	1524	1244
+sus_scrofa	hematopoietic cells	1354	1319
+sus_scrofa	adipose tissue	1163	1111
+sus_scrofa	lung	1155	1100
+sus_scrofa	heart	1117	930
+sus_scrofa	embryo	1017	989
+sus_scrofa	conceptus	799	381
+sus_scrofa	ganglion	705	0
+sus_scrofa	unmapped	663	582
+sus_scrofa	other cells	642	636
+sus_scrofa	testis	637	611
+sus_scrofa	muscle	625	611
+sus_scrofa	kidney	604	552
+sus_scrofa	ovary	554	547
+sus_scrofa	stem cells	483	290
+sus_scrofa	uterus	427	410
+sus_scrofa	spleen	395	387
+sus_scrofa	respiratory system	344	318
+sus_scrofa	skin	326	310
+sus_scrofa	germ cells	238	219
+sus_scrofa	placenta	215	212
+sus_scrofa	epithelial cells	202	201
+sus_scrofa	organism substance	197	138
+sus_scrofa	lymph node	173	172
 sus_scrofa	pituitary gland	160	148
-sus_scrofa	lymph node	145	144
-sus_scrofa	epithelial cells	129	129
+sus_scrofa	blood vessel	143	119
+sus_scrofa	fibroblasts	133	132
 sus_scrofa	nervous system	123	123
+sus_scrofa	cartilage	120	118
 sus_scrofa	skeletal system	119	118
-sus_scrofa	cartilage	99	99
-sus_scrofa	fibroblasts	98	97
-sus_scrofa	pancreas	79	67
-sus_scrofa	reproductive system	71	71
-sus_scrofa	digestive tract	67	66
-sus_scrofa	stomach	54	54
-sus_scrofa	bone marrow	52	52
-sus_scrofa	thymus	34	34
+sus_scrofa	pancreas	111	99
+sus_scrofa	digestive tract	89	88
+sus_scrofa	thymus	82	82
+sus_scrofa	reproductive system	76	76
+sus_scrofa	immune organ	67	67
+sus_scrofa	bone	65	65
+sus_scrofa	stomach	59	59
+sus_scrofa	bone marrow	53	53
 sus_scrofa	mammary gland	32	29
+sus_scrofa	muscle cells	21	21
 sus_scrofa	whole organism	19	19
-sus_scrofa	muscle cells	13	13
+sus_scrofa	neural cells	19	19
+sus_scrofa	retina	16	16
 sus_scrofa	adrenal gland	12	12
-sus_scrofa	retina	10	10
+sus_scrofa	urinary bladder	10	10
 sus_scrofa	prostate gland	10	10
-sus_scrofa	immune organ	8	8
-sus_scrofa	urinary bladder	6	6
 sus_scrofa	thyroid gland	4	4
 sus_scrofa	spinal cord	4	4
 sus_scrofa	gonad	3	3
+sus_scrofa	eye	2	2
 sus_scrofa	esophagus	1	1
-sus_scrofa	neural cells	1	1
-taeniopygia_guttata	brain	1017	1010
-taeniopygia_guttata	unmapped	203	203
+taeniopygia_guttata	brain	1079	1072
+taeniopygia_guttata	unmapped	120	120
+taeniopygia_guttata	hematopoietic cells	70	70
+taeniopygia_guttata	skin	70	70
 taeniopygia_guttata	liver	64	64
 taeniopygia_guttata	testis	64	64
-taeniopygia_guttata	hematopoietic cells	63	63
-taeniopygia_guttata	skin	62	62
-taeniopygia_guttata	gonad	42	42
+taeniopygia_guttata	gonad	43	43
 taeniopygia_guttata	no label	32	32
 taeniopygia_guttata	blood	18	18
 taeniopygia_guttata	spleen	17	17
-taeniopygia_guttata	muscle	15	15
+taeniopygia_guttata	skeletal muscle	13	13
 taeniopygia_guttata	digestive tract	6	6
+taeniopygia_guttata	retina	6	6
+taeniopygia_guttata	pancreas	3	3
+taeniopygia_guttata	lung	3	3
 taeniopygia_guttata	stomach	3	3
 taeniopygia_guttata	heart	3	3
-taeniopygia_guttata	lung	3	3
-taeniopygia_guttata	pancreas	3	3
-taeniopygia_guttata	adipose tissue	3	3
 taeniopygia_guttata	kidney	3	3
+taeniopygia_guttata	adipose tissue	3	3
 taeniopygia_guttata	intestine	3	3
+taeniopygia_guttata	muscle	2	2
 taeniopygia_guttata	esophagus	2	2
 taeniopygia_guttata	ovary	1	1
 taeniopygia_guttata	fibroblasts	1	1
-taeniopygia_guttata	embryo	1	1
-xenopus_laevis_gca017654675v1	unmapped	2029	1721
-xenopus_laevis_gca017654675v1	embryo	1556	1266
-xenopus_laevis_gca017654675v1	germ cells	164	118
+xenopus_laevis_gca017654675v1	embryo	2610	2121
+xenopus_laevis_gca017654675v1	unmapped	550	477
+xenopus_laevis_gca017654675v1	skin	313	312
+xenopus_laevis_gca017654675v1	germ cells	218	146
 xenopus_laevis_gca017654675v1	no label	162	148
-xenopus_laevis_gca017654675v1	skin	139	139
-xenopus_laevis_gca017654675v1	brain	101	88
+xenopus_laevis_gca017654675v1	spinal cord	133	118
+xenopus_laevis_gca017654675v1	brain	119	104
+xenopus_laevis_gca017654675v1	digestive tract	57	55
 xenopus_laevis_gca017654675v1	eye	44	44
 xenopus_laevis_gca017654675v1	whole organism	33	32
-xenopus_laevis_gca017654675v1	spinal cord	24	9
-xenopus_laevis_gca017654675v1	intestine	23	23
-xenopus_laevis_gca017654675v1	digestive tract	17	17
-xenopus_laevis_gca017654675v1	liver	17	17
-xenopus_laevis_gca017654675v1	heart	15	15
-xenopus_laevis_gca017654675v1	bone	12	12
-xenopus_laevis_gca017654675v1	nervous system	12	12
+xenopus_laevis_gca017654675v1	kidney	31	31
+xenopus_laevis_gca017654675v1	liver	26	26
+xenopus_laevis_gca017654675v1	heart	17	17
+xenopus_laevis_gca017654675v1	neural cells	15	11
+xenopus_laevis_gca017654675v1	epithelial cells	12	12
 xenopus_laevis_gca017654675v1	testis	11	10
+xenopus_laevis_gca017654675v1	intestine	10	10
 xenopus_laevis_gca017654675v1	lung	9	9
-xenopus_laevis_gca017654675v1	neural cells	8	4
+xenopus_laevis_gca017654675v1	fibroblasts	8	3
 xenopus_laevis_gca017654675v1	muscle	8	8
-xenopus_laevis_gca017654675v1	kidney	7	7
 xenopus_laevis_gca017654675v1	respiratory system	5	5
 xenopus_laevis_gca017654675v1	ovary	4	4
 xenopus_laevis_gca017654675v1	pancreas	3	3
-xenopus_laevis_gca017654675v1	spleen	2	2
-xenopus_laevis_gca017654675v1	stomach	2	2
-xenopus_laevis_gca017654675v1	blood	2	2
+xenopus_laevis_gca017654675v1	other cells	3	3
 xenopus_laevis_gca017654675v1	hematopoietic cells	2	2
+xenopus_laevis_gca017654675v1	spleen	2	2
+xenopus_laevis_gca017654675v1	retina	2	2
+xenopus_laevis_gca017654675v1	stomach	2	2
 xenopus_laevis_gca017654675v1	bone marrow	2	2
-xenopus_laevis_gca017654675v1	reproductive system	1	1
+xenopus_laevis_gca017654675v1	blood	2	2
 xenopus_laevis_gca017654675v1	urinary bladder	1	1
-xenopus_tropicalis	embryo	983	920
-xenopus_tropicalis	unmapped	421	325
+xenopus_laevis_gca017654675v1	reproductive system	1	1
+xenopus_tropicalis	embryo	1090	1026
+xenopus_tropicalis	unmapped	265	171
 xenopus_tropicalis	no label	148	147
 xenopus_tropicalis	liver	107	106
-xenopus_tropicalis	brain	76	76
+xenopus_tropicalis	brain	88	88
 xenopus_tropicalis	intestine	52	52
+xenopus_tropicalis	skin	41	41
 xenopus_tropicalis	whole organism	39	38
-xenopus_tropicalis	germ cells	33	16
-xenopus_tropicalis	skin	31	31
-xenopus_tropicalis	bone	30	30
+xenopus_tropicalis	germ cells	34	16
+xenopus_tropicalis	bone	34	34
 xenopus_tropicalis	blood	27	27
 xenopus_tropicalis	heart	21	21
 xenopus_tropicalis	kidney	20	20
 xenopus_tropicalis	testis	17	17
+xenopus_tropicalis	fin	17	17
 xenopus_tropicalis	ovary	16	16
-xenopus_tropicalis	adipose tissue	13	13
 xenopus_tropicalis	lung	13	13
+xenopus_tropicalis	adipose tissue	13	13
+xenopus_tropicalis	muscle	12	12
 xenopus_tropicalis	eye	12	12
 xenopus_tropicalis	pancreas	12	12
-xenopus_tropicalis	muscle	12	12
 xenopus_tropicalis	spleen	11	11
+xenopus_tropicalis	other cells	8	8
 xenopus_tropicalis	digestive tract	7	7
-xenopus_tropicalis	other cells	5	5
 xenopus_tropicalis	stomach	4	4
+xenopus_tropicalis	skeletal system	2	2
 xenopus_tropicalis	skeletal muscle	1	1
 xenopus_tropicalis	hematopoietic cells	1	1

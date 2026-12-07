@@ -141,8 +141,29 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - Cross-project neighbour agreement (`aggregate.cross_project_agreement`): among a run's 30 UMAP neighbours from other BioProjects, a median 64% share its tissue group, against 13% under permutation. Observed exceeds permuted in 35 of 38 species. The exceptions are *M. nemestrina* (mostly brain), *Monodelphis*, and Chinese hamster (CHO lines labelled "ovary" or by line name; overrides for CHO labels are a to-do).
 - Outputs total 0.32 TB of junction parquet and 4.65 TB of coverage figwig, about 0.8 MB and 11 MB per run.
 
+## LLM curation of the tissue label tail (2026-12-07)
+
+- No Anthropic API key is available on the cluster, so the curation ran as 8 Claude subagents in a Claude Code session. A version with an API call would be needed for an automated pipeline.
+- Inputs went to `data/v1/llm_tissue/in_<k>.tsv`: all 8,098 labels without an exact match (unmapped or fuzzy), about 1,000 per agent, interleaved by run count. Each row gave the run count, main species, the BioSample fields of the most common run, and the fuzzy guess. Agents used `scripts/v1/onto_lookup.py`, a batch candidate search over UBERON + CL names and synonyms.
+- `scripts/v1/collect_llm_tissue.py` collects the outputs:
+  - checks each chunk against its input;
+  - rejects IDs not in the ontologies (none were invalid);
+  - harmonizes label families by majority vote. A family is the same main species with labels differing only by replicate or sample numbering, via `ontology.label_family`. Numbering is kept for macaque area codes such as F1/F2 and V1/V4. 286 labels in 130 families changed.
+  - The result is `results/tissue_llm_map.tsv` (committed), with confidence high 5,358 / medium 2,188 / low 552 labels.
+- Precedence in `map_tissues.py`: manual override > named cell-line regex (`ontology.CELL_LINES`, e.g. CHO → ovary, Vero/MDCK/BHK/PK-15 → kidney, RTgill-W1 → gill, DF-1 → fibroblast; sample type "cell line") > LLM (only for labels without an exact match) > exact.
+- Coverage of labelled runs: 85.4% → 97.5% mapped to a term (1,464 terms), and 84.0% → 95.7% with a group.
+- Quality signal: of 2,363 fuzzy-matched labels, the LLM kept the term for 72% and the group for 83%, so string similarity misgrouped about 1 in 6. Spot checks of random LLM rows were correct. The LLM used the context fields (e.g. "cortical" in rat with cell_type=microglia → microglial cell).
+- Unverified readings: about 770 *M. fascicularis* labels of the form `<animal>_<hemisphere>_<area>` were read as macaque cortical-atlas codes, mostly at medium confidence. All go to the brain group, but area-level terms are a guess. Other guesses (TOC → trachea, MGT → mammary tumour, TCC → urinary bladder) are marked low.
+- Group changes:
+  - Muscle organs (UBERON:0001630) now go to skeletal muscle.
+  - Hepatocyte, cardiomyocyte and beta cell go to liver, heart and pancreas.
+  - New group "head kidney" for the teleost hematopoietic organ: kidney marrow and WKM, which UBERON treats as head kidney.
+  - There are now 56 groups.
+- New totals: 537 species–group and 798 species–term pairs with ≥50 passing runs. Cross-project neighbour agreement is unchanged (median 64% vs 13%).
+- Caveat: Chinese hamster "ovary" labels (456 runs) are probably CHO cells, but they stay as tissue because the label alone doesn't say so.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
 - A poly(A) caller needs filtering for internal priming.
-- 15% of labelled runs (mostly long-tail labels) have no ontology term; developmental stage is not yet parsed.
+- 2.5% of labelled runs have no ontology term; developmental stage and treatment are not yet parsed.

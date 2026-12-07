@@ -42,3 +42,7 @@ bladder	UBERON:0001255	urinary bladder
 head anterior to swim bladder	UBERON:0000033	head	
 bursa	UBERON:0003903	bursa of Fabricius	
 tumor	none		
+marrow	UBERON:0007132	head kidney	
+wkm single cells	UBERON:0007132	head kidney	
+whole kidney marrow single cells	UBERON:0007132	head kidney	
+sorted single color kidney marrow cells	UBERON:0007132	head kidney	

@@ -1,7 +1,9 @@
 """Map free-text tissue labels of all v1 runs to UBERON / CL terms and broad tissue groups.
 
 Inputs: data/v1/agg/<prod>/runs.parquet, data/ontology/{uberon-basic,cl-basic}.obo,
-results/tissue_overrides.tsv (manual label -> term_id corrections, optional).
+results/tissue_llm_map.tsv (LLM-proposed terms for labels without an exact match, validated by
+scripts/v1/collect_llm_tissue.py), results/tissue_overrides.tsv (manual label -> term_id corrections).
+Precedence: manual override > named cell line rule > LLM term (for unmatched or fuzzy labels) > exact/fuzzy match.
 Outputs: data/v1/tissue_map.parquet (label -> term), data/v1/agg/<prod>/runs_tissue.parquet
 (acc, tissue_label, term_id, term_name, tissue_group), results/tissue_unmapped_top.tsv,
 results/species_tissue_group_counts.tsv.
@@ -21,6 +23,24 @@ runs = {p.parent.name: pl.read_parquet(p, columns=["acc", "tissue_label", "qc_pa
 counts = pl.concat([r.select("tissue_label") for r in runs.values()]).group_by("tissue_label").len().sort("len", descending=True)
 labels = [l for l in counts["tissue_label"].to_list() if l != "unknown"]
 tm = M.match(labels)
+tm = tm.with_columns(pl.col("label").map_elements(O.sample_type, return_dtype=pl.Utf8).alias("sample_type"))
+llm = Path("results/tissue_llm_map.tsv")
+if llm.exists():
+    l = pl.read_csv(llm, separator="\t", infer_schema=False).select(
+        "label", pl.col("term_id").alias("llm_term"), pl.col("sample_type").alias("llm_type"))
+    tm = tm.join(l, on="label", how="left")
+    use = pl.col("llm_term").is_not_null() & pl.col("method").is_in(["none", "fuzzy"])
+    tm = tm.with_columns(
+        pl.when(use).then(pl.when(pl.col("llm_term") == "none").then(pl.lit(None)).otherwise(pl.col("llm_term")))
+          .otherwise(pl.col("term_id")).alias("term_id"),
+        pl.when(use).then(pl.lit("llm")).otherwise(pl.col("method")).alias("method"),
+        pl.when(pl.col("llm_type").is_not_null() & (pl.col("llm_type") != "unknown")).then(pl.col("llm_type"))
+          .otherwise(pl.col("sample_type")).alias("sample_type")).drop("llm_term", "llm_type")
+cl = pl.col("label").map_elements(O.cell_line_term, return_dtype=pl.Utf8)
+tm = tm.with_columns(cl.alias("cl_term")).with_columns(
+    pl.coalesce("cl_term", "term_id").alias("term_id"),
+    pl.when(pl.col("cl_term").is_not_null()).then(pl.lit("cell line rule")).otherwise(pl.col("method")).alias("method"),
+    pl.when(pl.col("cl_term").is_not_null()).then(pl.lit("cell line")).otherwise(pl.col("sample_type")).alias("sample_type")).drop("cl_term")
 ov = Path("results/tissue_overrides.tsv")
 if ov.exists():  # term_id "none" marks a label as deliberately unmapped; an optional group column forces the group
     o = pl.read_csv(ov, separator="\t", comment_prefix="#", infer_schema=False)
@@ -30,11 +50,12 @@ if ov.exists():  # term_id "none" marks a label as deliberately unmapped; an opt
     tm = tm.join(o, on="label", how="left").with_columns(
         pl.when(pl.col("ov") == "none").then(pl.lit(None)).otherwise(pl.coalesce("ov", "term_id")).alias("term_id"),
         pl.when(pl.col("ov").is_not_null()).then(pl.lit("manual")).otherwise(pl.col("method")).alias("method"))
-    tm = tm.with_columns(pl.col("term_id").replace_strict({t: d["name"] for t, d in terms.items()}, default=None).alias("term_name"),
-                         pl.coalesce(pl.col("ov_group"), pl.col("term_id").replace_strict(M.group_of, default=None)).alias("group")) \
-           .drop("ov", "ov_group")
-tm = tm.join(counts.rename({"tissue_label": "label", "len": "runs"}), on="label", how="left") \
-       .with_columns(pl.col("label").map_elements(O.sample_type, return_dtype=pl.Utf8).alias("sample_type"))
+else:
+    tm = tm.with_columns(pl.lit(None, dtype=pl.Utf8).alias("ov_group"), pl.lit(None, dtype=pl.Utf8).alias("ov"))
+tm = tm.with_columns(pl.col("term_id").replace_strict({t: d["name"] for t, d in terms.items()}, default=None).alias("term_name"),
+                     pl.coalesce(pl.col("ov_group"), pl.col("term_id").replace_strict(M.group_of, default=None)).alias("group")) \
+       .drop("ov", "ov_group")
+tm = tm.join(counts.rename({"tissue_label": "label", "len": "runs"}), on="label", how="left")
 tm.write_parquet(D / "tissue_map.parquet")
 
 lab_runs = counts.filter(pl.col("tissue_label") != "unknown")["len"].sum()
