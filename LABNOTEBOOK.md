@@ -162,6 +162,55 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - New totals: 537 species–group and 798 species–term pairs with ≥50 passing runs. Cross-project neighbour agreement is unchanged (median 64% vs 13%).
 - Caveat: Chinese hamster "ovary" labels (456 runs) are probably CHO cells, but they stay as tissue because the label alone doesn't say so.
 
+## QC failure investigation: rat, zebrafish, rhesus (2026-12-07)
+
+Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentrate in projects: the top 10 BioProjects hold 64%, 59% and 92% of failing runs. I fetched titles and descriptions for all 12,336 v1 BioProjects from NCBI (`scripts/v1/fetch_bioproject_titles.py` → `results/bioproject_titles.tsv`). A regex classifier (`sra.assay_from_text`) gives an assay hint per project (`results/bioproject_assay_hint.tsv`).
+
+**Most failures are other assays submitted as bulk RNA-seq**
+- Single-cell is 46% of all failing runs:
+  - macaque dorsal root ganglion Wafergen and Smart-seq2 runs, about 22k runs at 2–4 Mbases;
+  - zebrafish Smart-seq2 and other single-cell projects;
+  - rat Patch-seq-like projects;
+  - 10x atlases, where antibody-tag and V(D)J libraries align at about 6% and pair with gene-expression libraries that pass.
+- 3' end is 8%: the Sanger zebrafish DeTCT projects (3' pull-down; "Transcriptome_profiling_of_…") and APA studies.
+- Targeted panels are 7%: TempO-Seq and the EPA "Transcriptomic Assessment Product" in rat. These have 50–51 bp single-end reads and about 200 junctions per run. Some EPA/ToxStrategies 50 bp projects are not caught by the text classifier.
+- Smaller groups: small RNA/exosome 2%, ribosome profiling 1.6% (e.g. zebrafish smORF footprinting), and metatranscriptomics.
+
+**STAR short-unitig artifacts made the junction-based QC flags unreliable**
+- Annotation-free STAR on unitigs under 100 bp produces spurious junctions:
+  - anchors are 8–16 bp;
+  - lengths spread evenly up to the maximum intron length (median about 120–140 kb);
+  - about 60–76% have a canonical motif, against 100% for annotated introns;
+  - most are supported by a single sequence.
+- Re-aligning one zebrafish run separately gave 96.5% annotated junction weight from minimap2 (≥100 bp) and 43% from STAR. Only 0–2% of STAR junctions over 10 kb were annotated.
+- In the pooled zebrafish table, 98% of 490 M distinct junctions have neither end at an annotated site. They carry only 3% of pooled weight; annotated introns (238k) carry 96%.
+- Per run, the artifacts swamp the annotated fraction in libraries dominated by short unitigs (shallow, short reads, total RNA, brain). So `flag_low_annotated` mostly measured artifact load, not library quality. Examples are the macaque seasonal 80-tissue atlas (brain regions failed at 25–35% annotated) and the Sanger zebrafish projects.
+
+**Artifact-robust QC (v2, evaluated in `scripts/v1/qc_investigate.py`; not yet adopted)**
+- Signal-based per-run stats come from `scripts/v1/annot_junction_stats.py` (`data/v1/agg/<sp>/runs_annot_junc.parquet`, all 38 species, about 10 s to minutes each). The quantities are annotated introns detected (with w ≥ 5), annotated junction weight, and the weight of long junctions with neither end known.
+- v2 flags:
+  - low alignment, as before;
+  - fewer than 1,000 annotated introns with w ≥ 5;
+  - annotated junction density under a tenth of the species median.
+- Overall pass goes from 80.9% to 81.9%; zebrafish from 72.7% to 77.9%; rhesus from 47.1% to 48.8%; rat is unchanged. The seasonal atlas goes from 32% to 89%, PRJEB6584 from 60% to 89%, PRJEB8827 from 13% to 60%.
+- v2 failures by cause (`results/qc_investigation/failure_causes.tsv`): single-cell 46%, low alignment without an assay hint 17%, shallow (<100 Mbases) without a hint 15%, 3' end 8%, targeted 7%.
+- Passing runs still include assay hints, which should be excluded for splicing work: single-cell 33.5k, 3' end 11.3k, small RNA 5k, metatranscriptomics 4.4k.
+
+**Low alignment without an assay hint is a real quality problem**
+- Example: macaque amygdala neuron libraries, 5% aligned. rRNA is not the cause (<0.1% of abundance against 45S).
+- 99% of abundance is in unitigs of 31–32 bp. Among those, 49% are multi-mapping and 47% are unmapped, and the unmapped ones are dominated by the TruSeq adapter (`AGATCGGAAGAGCACACGTCTGAACTCCAGTCAC`).
+- These are short-insert, low-input or degraded libraries; Logan assembles untrimmed reads.
+
+**SpliceAI2 targets**
+- Requiring an annotated end inside the gene still admits junctions from artifacts with one known site. Zebrafish targets have 3.2 M unannotated sites against 0.5 M annotated ones; the median pooled count is 6 against 490k.
+- Most unannotated sites have usage below 0.1, but 25k in zebrafish and 40k in rhesus have usage ≥ 0.2.
+- Filters to add: canonical motif, minimum pooled count or number of runs, and intron length.
+
+**Options**
+1. Adopt QC v2 plus assay hints in aggregation, recompute embeddings, and update the portal and paper.
+2. Filter junction tables post hoc (canonical motif + recurrence + length) for novel-junction uses and SpliceAI2 targets.
+3. For a data v2, re-run STAR on short unitigs with artifact limits, e.g. `--outSJfilterIntronMaxVsReadN`, `--alignSJoverhangMin 12`, and `--alignIntronMax` set per species. Also store the source aligner and minimum anchor per junction.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.

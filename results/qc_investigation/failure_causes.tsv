@@ -1,0 +1,186 @@
+prod	cause	runs	projects
+anas_platyrhynchos	low alignment, no assay hint	19	4
+anas_platyrhynchos	shallow (<100 Mbases), no assay hint	7	2
+anas_platyrhynchos	single-cell	4	1
+anas_platyrhynchos	few or sparse annotated junctions, other	2	1
+bos_taurus	shallow (<100 Mbases), no assay hint	1250	22
+bos_taurus	low alignment, no assay hint	1088	70
+bos_taurus	single-cell	526	6
+bos_taurus	small RNA	433	22
+bos_taurus	few or sparse annotated junctions, other	377	38
+bos_taurus	3' end	13	2
+bos_taurus	metatranscriptomics	1	1
+bubalus_bubalis	low alignment, no assay hint	29	7
+bubalus_bubalis	small RNA	14	1
+bubalus_bubalis	few or sparse annotated junctions, other	1	1
+bubalus_bubalis	shallow (<100 Mbases), no assay hint	1	1
+callithrix_jacchus	single-cell	167	8
+callithrix_jacchus	low alignment, no assay hint	75	8
+callithrix_jacchus	small RNA	11	3
+callithrix_jacchus	metatranscriptomics	7	2
+callithrix_jacchus	shallow (<100 Mbases), no assay hint	2	1
+canis_lupus_familiaris	low alignment, no assay hint	198	28
+canis_lupus_familiaris	small RNA	150	11
+canis_lupus_familiaris	few or sparse annotated junctions, other	132	12
+canis_lupus_familiaris	single-cell	83	3
+canis_lupus_familiaris	3' end	54	5
+canis_lupus_familiaris	shallow (<100 Mbases), no assay hint	52	8
+capra_hircus	low alignment, no assay hint	148	28
+capra_hircus	small RNA	71	7
+capra_hircus	single-cell	36	3
+capra_hircus	metatranscriptomics	21	2
+capra_hircus	shallow (<100 Mbases), no assay hint	11	4
+capra_hircus	few or sparse annotated junctions, other	3	3
+cavia_porcellus	low alignment, no assay hint	40	6
+cavia_porcellus	few or sparse annotated junctions, other	7	2
+cavia_porcellus	small RNA	2	1
+chlorocebus_sabaeus	low alignment, no assay hint	83	20
+chlorocebus_sabaeus	few or sparse annotated junctions, other	32	4
+chlorocebus_sabaeus	ribosome profiling	31	3
+chlorocebus_sabaeus	small RNA	25	2
+chlorocebus_sabaeus	single-cell	15	2
+cricetulus_griseus_picr	ribosome profiling	28	2
+cricetulus_griseus_picr	low alignment, no assay hint	22	4
+cricetulus_griseus_picr	small RNA	13	2
+cricetulus_griseus_picr	few or sparse annotated junctions, other	11	2
+cricetulus_griseus_picr	shallow (<100 Mbases), no assay hint	4	1
+cyprinus_carpio_carpio	low alignment, no assay hint	10	3
+cyprinus_carpio_carpio	metatranscriptomics	5	1
+cyprinus_carpio_carpio	small RNA	3	1
+cyprinus_carpio_carpio	shallow (<100 Mbases), no assay hint	1	1
+danio_rerio	single-cell	6654	64
+danio_rerio	3' end	5229	20
+danio_rerio	ribosome profiling	923	6
+danio_rerio	low alignment, no assay hint	445	93
+danio_rerio	shallow (<100 Mbases), no assay hint	302	36
+danio_rerio	targeted panel	299	4
+danio_rerio	few or sparse annotated junctions, other	269	37
+danio_rerio	small RNA	105	12
+danio_rerio	TRAP/RiboTag	37	3
+danio_rerio	spatial	19	2
+dicentrarchus_labrax	few or sparse annotated junctions, other	4	2
+equus_caballus	low alignment, no assay hint	133	12
+equus_caballus	small RNA	69	7
+equus_caballus	few or sparse annotated junctions, other	11	3
+equus_caballus	ribosome profiling	4	1
+equus_caballus	shallow (<100 Mbases), no assay hint	1	1
+equus_caballus	3' end	1	1
+felis_catus	low alignment, no assay hint	86	13
+felis_catus	shallow (<100 Mbases), no assay hint	20	1
+felis_catus	few or sparse annotated junctions, other	5	2
+felis_catus	single-cell	1	1
+gallus_gallus	single-cell	1716	8
+gallus_gallus	low alignment, no assay hint	275	53
+gallus_gallus	shallow (<100 Mbases), no assay hint	155	17
+gallus_gallus	small RNA	37	4
+gallus_gallus	few or sparse annotated junctions, other	32	15
+gallus_gallus	ribosome profiling	19	2
+gallus_gallus	metatranscriptomics	8	3
+gasterosteus_aculeatus	3' end	53	1
+gasterosteus_aculeatus	low alignment, no assay hint	13	5
+gasterosteus_aculeatus	shallow (<100 Mbases), no assay hint	6	3
+gasterosteus_aculeatus	few or sparse annotated junctions, other	2	2
+macaca_fascicularis	single-cell	2871	20
+macaca_fascicularis	low alignment, no assay hint	445	43
+macaca_fascicularis	spatial	89	2
+macaca_fascicularis	small RNA	8	2
+macaca_fascicularis	shallow (<100 Mbases), no assay hint	7	2
+macaca_fascicularis	few or sparse annotated junctions, other	5	1
+macaca_mulatta	single-cell	17685	36
+macaca_mulatta	shallow (<100 Mbases), no assay hint	6564	15
+macaca_mulatta	low alignment, no assay hint	2615	79
+macaca_mulatta	few or sparse annotated junctions, other	699	13
+macaca_mulatta	metatranscriptomics	178	2
+macaca_mulatta	small RNA	138	6
+macaca_mulatta	ribosome profiling	16	1
+macaca_mulatta	3' end	1	1
+macaca_nemestrina	single-cell	1123	2
+macaca_nemestrina	low alignment, no assay hint	14	3
+macaca_nemestrina	shallow (<100 Mbases), no assay hint	6	1
+meleagris_gallopavo	low alignment, no assay hint	7	3
+meleagris_gallopavo	shallow (<100 Mbases), no assay hint	4	2
+mesocricetus_auratus	low alignment, no assay hint	140	18
+mesocricetus_auratus	shallow (<100 Mbases), no assay hint	121	9
+mesocricetus_auratus	few or sparse annotated junctions, other	87	4
+mesocricetus_auratus	single-cell	32	3
+mesocricetus_auratus	small RNA	3	2
+micropterus_salmoides_gca022435785v1	few or sparse annotated junctions, other	41	1
+micropterus_salmoides_gca022435785v1	low alignment, no assay hint	32	4
+micropterus_salmoides_gca022435785v1	metatranscriptomics	10	1
+monodelphis_domestica	low alignment, no assay hint	33	8
+monodelphis_domestica	ribosome profiling	16	1
+monodelphis_domestica	single-cell	15	1
+mustela_putorius_furo	low alignment, no assay hint	9	2
+mustela_putorius_furo	few or sparse annotated junctions, other	8	1
+mustela_putorius_furo	shallow (<100 Mbases), no assay hint	5	2
+nothobranchius_furzeri	low alignment, no assay hint	37	4
+nothobranchius_furzeri	few or sparse annotated junctions, other	21	2
+oncorhynchus_mykiss	low alignment, no assay hint	942	26
+oncorhynchus_mykiss	metatranscriptomics	15	1
+oncorhynchus_mykiss	small RNA	15	1
+oncorhynchus_mykiss	shallow (<100 Mbases), no assay hint	15	2
+oncorhynchus_mykiss	single-cell	9	1
+oncorhynchus_mykiss	few or sparse annotated junctions, other	6	2
+oreochromis_niloticus	low alignment, no assay hint	173	10
+oreochromis_niloticus	few or sparse annotated junctions, other	28	1
+oryctolagus_cuniculus	single-cell	378	4
+oryctolagus_cuniculus	low alignment, no assay hint	48	15
+oryctolagus_cuniculus	ribosome profiling	26	2
+oryctolagus_cuniculus	small RNA	9	3
+oryctolagus_cuniculus	targeted panel	6	1
+oryzias_latipes	few or sparse annotated junctions, other	7	4
+oryzias_latipes	ribosome profiling	4	1
+oryzias_latipes	shallow (<100 Mbases), no assay hint	3	1
+oryzias_latipes	low alignment, no assay hint	2	2
+oryzias_latipes	single-cell	2	1
+ovis_aries	low alignment, no assay hint	965	61
+ovis_aries	shallow (<100 Mbases), no assay hint	153	10
+ovis_aries	small RNA	35	6
+ovis_aries	few or sparse annotated junctions, other	11	5
+ovis_aries	single-cell	6	2
+ovis_aries	metatranscriptomics	2	2
+pan_troglodytes	single-cell	152	4
+pan_troglodytes	low alignment, no assay hint	78	10
+pan_troglodytes	shallow (<100 Mbases), no assay hint	33	3
+pan_troglodytes	few or sparse annotated junctions, other	14	3
+papio_anubis	low alignment, no assay hint	521	9
+papio_anubis	few or sparse annotated junctions, other	24	3
+papio_anubis	single-cell	5	1
+papio_anubis	shallow (<100 Mbases), no assay hint	3	2
+rattus_norvegicus	targeted panel	4725	10
+rattus_norvegicus	shallow (<100 Mbases), no assay hint	1970	54
+rattus_norvegicus	low alignment, no assay hint	1498	184
+rattus_norvegicus	single-cell	1384	30
+rattus_norvegicus	few or sparse annotated junctions, other	823	46
+rattus_norvegicus	small RNA	293	29
+rattus_norvegicus	3' end	215	14
+rattus_norvegicus	metatranscriptomics	114	4
+rattus_norvegicus	ribosome profiling	88	9
+rattus_norvegicus	spatial	1	1
+salmo_salar	metatranscriptomics	183	1
+salmo_salar	low alignment, no assay hint	159	29
+salmo_salar	single-cell	32	1
+salmo_salar	3' end	10	1
+sus_scrofa	low alignment, no assay hint	1208	89
+sus_scrofa	single-cell	1088	10
+sus_scrofa	few or sparse annotated junctions, other	181	23
+sus_scrofa	shallow (<100 Mbases), no assay hint	180	15
+sus_scrofa	small RNA	137	20
+sus_scrofa	3' end	34	5
+sus_scrofa	metatranscriptomics	2	1
+taeniopygia_guttata	shallow (<100 Mbases), no assay hint	4	1
+taeniopygia_guttata	3' end	4	1
+taeniopygia_guttata	few or sparse annotated junctions, other	2	1
+xenopus_laevis_gca017654675v1	low alignment, no assay hint	599	38
+xenopus_laevis_gca017654675v1	small RNA	42	6
+xenopus_laevis_gca017654675v1	few or sparse annotated junctions, other	19	3
+xenopus_laevis_gca017654675v1	single-cell	14	2
+xenopus_laevis_gca017654675v1	shallow (<100 Mbases), no assay hint	13	6
+xenopus_laevis_gca017654675v1	spatial	10	1
+xenopus_laevis_gca017654675v1	ribosome profiling	9	1
+xenopus_tropicalis	single-cell	130	4
+xenopus_tropicalis	low alignment, no assay hint	34	8
+xenopus_tropicalis	small RNA	10	2
+xenopus_tropicalis	3' end	4	2
+xenopus_tropicalis	few or sparse annotated junctions, other	2	1
+xenopus_tropicalis	shallow (<100 Mbases), no assay hint	1	1

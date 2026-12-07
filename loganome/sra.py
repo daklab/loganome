@@ -48,3 +48,33 @@ def classify_sql(table: str = "runs") -> str:
         ELSE 'bulk_short_read'
       END
     """
+
+
+# Assay types that are submitted as bulk RNA-seq but are not whole-transcriptome bulk libraries,
+# recognized from BioProject title + description. First match wins; order puts specific assays first.
+ASSAY_PATTERNS = [
+    ("targeted panel", r"tempo-?seq|high[- ]throughput transcriptomics|transcriptomic assessment product|\bhttr\b|s1500|"
+                       r"ampliseq|biospyder|targeted rna[- ]seq|targeted (gene )?expression panel"),
+    ("ribosome profiling", r"ribosome (footprint|profil)|ribo-?seq|footprinting"),
+    ("3' end", r"3['’]\s?(end|tag|seq|mrna|rna-seq|-end)|quantseq|tag-?seq|detct|brb-?seq|polyadenylation site|"
+               r"\bpas-?seq|3['’] ends? of fragmented"),
+    ("single-cell", r"single[- ]?cell|single[- ]nucle|\bscrna|\bsnrna|smart-?seq|10x genomics|chromium|drop-?seq|"
+                    r"wafergen|cel-?seq|patch-?seq|individual (neurons|cells)|single (neuron|zebrafish cells)|"
+                    r"cite-?seq|sci-rna|split-?seq"),
+    ("spatial", r"\bspatial transcriptom|visium|slide-?seq|stereo-?seq|merfish"),
+    ("small RNA", r"small rna|\bmirna-?seq|microrna|exosom|extracellular vesicle|pirna|\bsrna-?seq"),
+    ("metatranscriptomics", r"metatranscriptom|microbiome|microbiota|16s rrna"),
+    ("TRAP/RiboTag", r"\btrap-?seq|ribotag|translating ribosome affinity"),
+]
+
+
+def assay_from_text(text: str | None) -> str | None:
+    """Assay hint from free text (BioProject title and description), or None for no match."""
+    import re
+    if not text:
+        return None
+    t = text.lower()
+    for name, pat in ASSAY_PATTERNS:
+        if re.search(pat, t):
+            return name
+    return None
