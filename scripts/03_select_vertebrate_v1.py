@@ -43,6 +43,6 @@ for r in sp.iter_rows(named=True):
 sp = sp.join(pl.DataFrame(rows), on="species_taxid")
 sp.write_csv("results/loganome_v1_species.tsv", separator="\t")
 runs = pl.read_parquet("results/loganome_runs.parquet").join(sp.select("species_taxid"), on="species_taxid") \
-    .filter(~pl.col("bioproject").is_in(EXCLUDE_BIOPROJECTS))
+    .filter(~pl.col("bioproject").is_in(EXCLUDE_BIOPROJECTS).fill_null(False))  # keep runs with no BioProject
 runs.write_parquet("results/loganome_v1_runs.parquet")
 print(sp.height, "species,", runs.height, "runs")

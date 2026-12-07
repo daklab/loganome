@@ -60,3 +60,16 @@ def lineage_has(nodes: pl.DataFrame, tax_ids, ancestor: int) -> dict[int, bool]:
             cur = parent[cur]
         out[t] = hit
     return out
+
+
+VERTEBRATE_CLASSES = [(40674, "Mammal"), (8782, "Bird"), (7898, "Ray-finned fish"), (8292, "Amphibian")]
+
+
+def vertebrate_class(nodes: pl.DataFrame, taxids: list) -> dict:
+    """taxid -> Mammal / Bird / Ray-finned fish / Amphibian (absent if none applies)."""
+    cls = {}
+    for anc, lab in VERTEBRATE_CLASSES:
+        for t, hit in lineage_has(nodes, taxids, anc).items():
+            if hit:
+                cls.setdefault(t, lab)
+    return cls

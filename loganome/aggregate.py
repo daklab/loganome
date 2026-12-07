@@ -101,3 +101,23 @@ def expression_embedding(con, gene_sums: Path, accs: list, n_hvg: int = 2000, n_
     pcs = PCA(n_components=min(n_pcs, len(genes), n - 1), random_state=seed).fit_transform(X)
     emb = umap.UMAP(n_neighbors=15, min_dist=0.3, random_state=seed).fit_transform(pcs)
     return pl.DataFrame({"acc": accs, "umap1": emb[:, 0], "umap2": emb[:, 1], "pc1": pcs[:, 0], "pc2": pcs[:, 1]})
+
+
+def cross_project_agreement(xy: np.ndarray, label: np.ndarray, project: np.ndarray, k: int = 30,
+                            seed: int = 0) -> tuple[float, float, int]:
+    """Among each run's k nearest neighbours (rows of xy, n x d) that come from a different project,
+    the fraction with the same label, averaged over runs that have such neighbours. Returns
+    (observed, expected under label permutation, number of runs scored)."""
+    from sklearn.neighbors import NearestNeighbors
+    k = min(k, len(xy) - 1)
+    if k < 1:
+        return float("nan"), float("nan"), 0
+    idx = NearestNeighbors(n_neighbors=k + 1).fit(xy).kneighbors(xy, return_distance=False)[:, 1:]
+    other = project[idx] != project[:, None]
+    keep = other.any(1)
+
+    def score(lab):
+        same = (lab[idx] == lab[:, None]) & other
+        return float((same.sum(1)[keep] / other.sum(1)[keep]).mean())
+    perm = np.random.default_rng(seed).permutation(label)
+    return score(label), score(perm), int(keep.sum())

@@ -130,6 +130,17 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - Outputs: `data/v1/tissue_map.parquet` (label → term, method, score, group, sample type), `data/v1/agg/<species>/runs_tissue.parquet`, `results/species_tissue_group_counts.tsv`. The portal colours UMAPs by tissue group and shows a species × group heatmap of runs passing QC.
 - Prior work, not used directly: MetaSRA (human/mouse SRA → UBERON/CL/EFO), Bgee (curated cross-species UBERON annotations of a subset of RNA-seq), and ZOOMA/text2term (generic ontology mappers). LLM-assisted mapping of the unmapped tail is an option.
 
+## Manuscript QC and EDA sections (2026-12-07)
+
+- Run count correction: v1 is 410,921 runs, not 410,606. `03_select_vertebrate_v1.py` dropped runs with a null BioProject at the exclusion filter (polars `~is_in` returns null for null, and filter drops nulls). The batches were built before that filter, so all 410,921 were processed. The filter is fixed and `results/loganome_v1_runs.parquet` now matches the batches. Twelve null-BioProject runs that sat in superseded batches were never re-split. They are listed in `results/v1_unprocessed_runs.tsv` and not processed. The 315 runs without SRA metadata have no tissue labels or depth.
+- `scripts/paper/make_atlas_figures.py` writes Fig 7 (QC) and Fig 8 (tissues) and `paper/stats_atlas.json`, in about 1 min.
+- QC findings:
+  - 81% of runs pass. 43% of failing runs come from 10 BioProjects, and 480 BioProjects (37,655 runs) fail entirely.
+  - Median depth is 96 Mbases for failing runs and 3,643 for passing runs. Junction count vs depth has Spearman 0.91.
+  - Passing runs have a median 70% of abundance aligned and 95% of junction weight annotated.
+- Cross-project neighbour agreement (`aggregate.cross_project_agreement`): among a run's 30 UMAP neighbours from other BioProjects, a median 64% share its tissue group, against 13% under permutation. Observed exceeds permuted in 35 of 38 species. The exceptions are *M. nemestrina* (mostly brain), *Monodelphis*, and Chinese hamster (CHO lines labelled "ovary" or by line name; overrides for CHO labels are a to-do).
+- Outputs total 0.32 TB of junction parquet and 4.65 TB of coverage figwig, about 0.8 MB and 11 MB per run.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.

@@ -22,11 +22,7 @@ FLAGS = {"flag_low_alignment": "under 30% of abundance aligned", "flag_few_junct
 sp = pl.read_csv("results/loganome_v1_species.tsv", separator="\t")
 v1 = pl.read_parquet("results/loganome_v1_runs.parquet")
 nodes = taxonomy.load_nodes("data/ncbi_taxonomy")
-cls = {}
-for anc, lab in [(40674, "Mammal"), (8782, "Bird"), (7898, "Ray-finned fish"), (8292, "Amphibian")]:
-    for t, hit in taxonomy.lineage_has(nodes, sp["species_taxid"].to_list(), anc).items():
-        if hit:
-            cls.setdefault(t, lab)
+cls = taxonomy.vertebrate_class(nodes, sp["species_taxid"].to_list())
 
 species, all_t, all_g = [], [], []
 for r in sp.iter_rows(named=True):

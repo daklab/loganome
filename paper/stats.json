@@ -11,7 +11,7 @@
  "n_species_loganome": 923,
  "v1": {
   "species": 38,
-  "runs": 410606,
+  "runs": 410921,
   "by_class": [
    {
     "class": "Amphibians",
@@ -21,17 +21,17 @@
    {
     "class": "Birds",
     "n_species": 4,
-    "n_runs": 33660
+    "n_runs": 33664
    },
    {
     "class": "Mammals",
     "n_species": 22,
-    "n_runs": 275608
+    "n_runs": 275850
    },
    {
     "class": "Ray-finned fish",
     "n_species": 10,
-    "n_runs": 94811
+    "n_runs": 94880
    }
   ]
  },
@@ -137,21 +137,21 @@
  "spliceai2_dmel": {
   "genes": 6110,
   "sites": 74140,
-  "site_r": 0.961555881981827,
-  "junction_r": 0.9711137286906486
+  "site_r": 0.9615558819818264,
+  "junction_r": 0.9711137286906487
  },
  "spliceai2_drer": {
   "genes": 6822,
   "sites": 163120,
-  "site_r": 0.8825305879538166,
-  "junction_r": 0.918315661953539
+  "site_r": 0.8825305879538171,
+  "junction_r": 0.9183156619535392
  },
  "storage_median_mb": {
-  "Alignment features": 37.5911795,
-  "Coverage track": 7.333429625,
-  "SRA reads": 1474.5,
+  "Contigs": 9.8460625,
   "Unitigs": 105.873566,
-  "Contigs": 9.8460625
+  "Coverage track": 7.333429625,
+  "Alignment features": 37.5911795,
+  "SRA reads": 1474.5
  },
  "align_seconds": [
   {

@@ -21,7 +21,7 @@
 \maketitle
 
 \begin{abstract}
-The Sequence Read Archive holds millions of RNA-seq runs from thousands of species, but reusing them requires downloading, storing and realigning petabytes of reads. Logan provides de Bruijn graph assemblies, unitigs and contigs, of every public run. We ask whether these assemblies can replace raw reads for transcriptome quantification. We aligned Logan unitigs and contigs from eight \textit{Drosophila melanogaster} and zebrafish runs to their reference genomes and compared splice junctions, alternative splicing, gene expression, base-level coverage and splice-site usage with the same quantities from read alignments. Unitigs recovered 99\% of junctions supported by at least ten reads and both splice forms of a median 95\% of cassette exons detected in reads, while contigs recovered both forms for 14\%, because contig construction merges alternative paths. Gene expression from unitigs correlated with read-based estimates at a median Spearman $\rho = 0.96$, gene-body coverage profiles at a median $r = 0.97$, and splice-site usage targets of the form used to train SpliceAI2 at $r = 0.88$--$0.96$. Results were unchanged without gene annotation. For 38 vertebrate species with at least 1,000 runs each (410,606 runs), unitigs occupy 79 TB against 765 TB of compressed reads, and aligning them takes about a third of the time of read alignment. We are using this approach to build the Loganome, a uniformly processed atlas of splicing and expression across vertebrates.
+The Sequence Read Archive holds millions of RNA-seq runs from thousands of species, but reusing them requires downloading, storing and realigning petabytes of reads. Logan provides de Bruijn graph assemblies, unitigs and contigs, of every public run. We ask whether these assemblies can replace raw reads for transcriptome quantification. We aligned Logan unitigs and contigs from eight \textit{Drosophila melanogaster} and zebrafish runs to their reference genomes and compared splice junctions, alternative splicing, gene expression, base-level coverage and splice-site usage with the same quantities from read alignments. Unitigs recovered 99\% of junctions supported by at least ten reads and both splice forms of a median 95\% of cassette exons detected in reads, while contigs recovered both forms for 14\%, because contig construction merges alternative paths. Gene expression from unitigs correlated with read-based estimates at a median Spearman $\rho = 0.96$, gene-body coverage profiles at a median $r = 0.97$, and splice-site usage targets of the form used to train SpliceAI2 at $r = 0.88$--$0.96$. Results were unchanged without gene annotation. We applied this approach to all 410,921 bulk RNA-seq runs of the 38 vertebrate species with at least 1,000 runs each, whose unitigs occupy 79 TB against 765 TB of compressed reads. Simple alignment and splicing metrics flagged 19\% of runs, concentrated in a few projects of very shallow libraries. We mapped free-text sample labels to UBERON and Cell Ontology terms for 85\% of labelled runs, giving 485 species--tissue combinations with at least 50 runs passing QC. In expression embeddings, runs cluster by tissue across projects: a median 64\% of a run's nearest neighbours from other projects share its tissue group, against 13\% expected by chance. The Loganome provides junctions, coverage tracks, splice-site usage targets and harmonized metadata for these runs.
 \end{abstract}
 
 \section{Introduction}
@@ -32,7 +32,7 @@ Using these data is labor, storage and compute intensive. Each study must be loc
 
 Logan \citep{chikhi2024logan} assembled every public SRA run, producing compacted de Bruijn graph unitigs and contigs ($k = 31$) annotated with the mean abundance of their $k$-mers. These assemblies are an order of magnitude smaller than the reads and are available without credentials. Whether they retain the information needed for transcriptome quantification is not known. Assemblies discard read-level counts and strand, keep only $k$-mers above an abundance threshold, and, for contigs, simplify the graph by removing tips and merging bubbles, which could remove minor isoforms.
 
-Here we compare Logan unitigs, Logan contigs and raw reads for the quantities needed in a cross-species splicing and expression atlas: splice junctions, alternative exon inclusion, gene expression, base-level coverage and splice-site usage. We find that unitigs reproduce read-based estimates closely and contigs lose most alternative splicing. We then describe the set of species and runs for which we are applying this approach.
+Here we compare Logan unitigs, Logan contigs and raw reads for the quantities needed in a cross-species splicing and expression atlas: splice junctions, alternative exon inclusion, gene expression, base-level coverage and splice-site usage. We find that unitigs reproduce read-based estimates closely and contigs lose most alternative splicing. We then process all bulk runs of 38 vertebrate species, describe quality control and metadata harmonization, and show that the resulting expression profiles are organized by tissue across studies.
 
 \section{Results}
 
@@ -40,7 +40,7 @@ Here we compare Logan unitigs, Logan contigs and raw reads for the quantities ne
 
 Of 38.1 million runs in Logan, 7.7 million are transcriptomic and 6.0 million are bulk short-read RNA-seq (Fig.~\ref{fig:overview}a). Excluding human and mouse, which account for 3.7 million bulk runs, and requiring a species-level taxonomic assignment and an assembly leaves 1.8 million runs. Of these, 1.6 million come from eukaryotic species with at least 30 runs, and 1.25 million from the 923 of those species with an annotated genome in Ensembl \citep{dyer2025ensembl}. Runs are concentrated in few species: among the 923, the ten largest hold 48\% of runs.
 
-For a first release we selected the 38 vertebrate species with at least 1,000 bulk runs each, totalling 410,606 runs (Fig.~\ref{fig:overview}b). These comprise 22 mammals (275,608 runs), 10 ray-finned fish (94,811), 4 birds (33,660) and 2 amphibians (6,527). We excluded four rhesus macaque projects with about 40 Gb per run, 10--20 times typical bulk depth, which together accounted for 48 TB of unitigs.
+For a first release we selected the 38 vertebrate species with at least 1,000 bulk runs each, totalling 410,921 runs (Fig.~\ref{fig:overview}b). These comprise 22 mammals (275,850 runs), 10 ray-finned fish (94,880), 4 birds (33,664) and 2 amphibians (6,527). We excluded four rhesus macaque projects with about 40 Gb per run, 10--20 times typical bulk depth, which together accounted for 48 TB of unitigs.
 
 \begin{figure}[t]
 \centering
@@ -126,7 +126,7 @@ Per pilot run, the compressed reads occupied a median 1.47 GB, the unitigs 106 M
 
 \begin{table}[t]
 \centering
-\caption{Raw reads and Logan assemblies for the 38 selected vertebrate species (410,606 runs).}
+\caption{Raw reads and Logan assemblies for the 38 selected vertebrate species, summed over the 410,606 runs with SRA size metadata.}
 \label{tab:resources}
 \begin{tabular}{lrr}
 \toprule
@@ -141,13 +141,52 @@ Reduction, reads to unitigs & 14.6$\times$ & 9.6$\times$ \\
 \end{tabular}
 \end{table}
 
+\subsection{Processing 410,921 runs from 38 species}
+
+We aligned the unitigs of all 410,921 selected runs to annotation-free genome indices (Methods). Three runs were absent from the Logan bucket and one unitig file was corrupt, leaving 410,918 runs with outputs. Per run we store the junction table and an integer coverage track: 0.32 TB of junctions and 4.65 TB of coverage in total, or 0.8 MB and 11 MB per run. For each species we pooled junction weights over runs, computed SpliceAI2-style site and junction usage targets, and summed junction weights per gene and run as an expression measure that requires only junctions.
+
+\subsection{Quality control}
+
+Runs in the SRA labelled as bulk RNA-seq include failed libraries, mislabelled assays and samples from other species. We flagged runs with less than 30\% of abundance-weighted unitig sequence aligned, fewer than 1,000 junctions of weight at least 5, less than 50\% of junction weight at annotated introns, or a junction density (junction weight per aligned abundance-weighted base) under a tenth of the species median. Of 410,918 runs, 332,442 (81\%) passed all four checks (Fig.~\ref{fig:qc}a). Low alignment (50,624 runs) and few junctions (47,243) were the most frequent flags, followed by a low annotated fraction (32,865); low junction density alone flagged 533 runs. Pass rates were 93\% for birds, 87\% for amphibians, and 80\% and 79\% for mammals and ray-finned fish, but within mammals they ranged from 38\% (\textit{Macaca nemestrina}) and 47\% (\textit{M. mulatta}) to over 95\%.
+
+Failures were concentrated in projects rather than spread across runs: 43\% of failing runs came from ten BioProjects, and 480 BioProjects (37,655 runs) failed entirely. Junction counts scaled with sequencing depth (Spearman $\rho = 0.91$; Fig.~\ref{fig:qc}b), and the median depth of failing runs was 96 Mbases against 3,643 Mbases for passing runs. In macaques, several large projects of runs with 2--15 Mbases each (for example 14,122 dorsal root ganglion runs in one project) account for most failures and are likely single-cell or Patch-seq libraries submitted as bulk. Among passing runs, a median 70\% of abundance-weighted sequence aligned and 95\% of junction weight fell at annotated introns (Fig.~\ref{fig:qc}c). The annotated fraction was similar across classes, so the annotation-free alignment did not penalize species with less complete annotation.
+
+\begin{figure}[t]
+\centering
+\panel{\textwidth}{fig7a_qc}\\[2pt]
+\panel{0.48\textwidth}{fig7c_depth}%
+\panel{0.5\textwidth}{fig7d_dist}
+\caption{Quality control of 410,918 runs. \textbf{a}, Fraction of runs per species passing all checks and failing each check; species are ordered by pass rate and coloured by class. \textbf{b}, Junctions of weight at least 5 against sequencing depth for all runs; the dashed line is the QC threshold. \textbf{c}, Distributions of the fraction of abundance-weighted sequence aligned and of junction weight at annotated introns, by class; dashed lines are QC thresholds.}
+\label{fig:qc}
+\end{figure}
+
+\subsection{Harmonizing tissue annotations}
+
+Sample descriptions in BioSample are free text. We took the tissue attribute, else the cell type, else the source name, which gave 9,826 distinct labels for the 346,222 runs (84\%) that had one. We mapped labels to UBERON \citep{mungall2012uberon}, a cross-species anatomy ontology, and the Cell Ontology \citep{diehl2016cl}, first by exact match to term names and synonyms after normalization, then by character $n$-gram similarity, with 41 manual corrections for frequent labels (Methods). Exact matches covered 1,687 labels and 245,559 runs, similarity matches 2,363 labels and 27,216 runs, and manual corrections 22,887 runs. In total 85\% of labelled runs mapped to one of 1,311 terms. The 5,735 unmapped labels (50,560 runs) are mostly genotypes, treatments or ambiguous names such as ``cortex''. We grouped terms into 55 broad tissue groups through the ontology's \textit{is\_a} and \textit{part\_of} relations, and recorded a sample type (tissue, primary cells, organoid, stem cell-derived, cell line, whole organism) from the label. Brain, liver, skin, blood, intestine and muscle have at least 50 passing runs in 19 or more species, and there are 485 species--group and 684 species--term combinations with at least 50 passing runs (Fig.~\ref{fig:eda}a).
+
+\subsection{Expression is organized by tissue across studies}
+
+For each species we embedded passing runs by their per-gene junction sums (log counts per million, 2,000 most variable genes, 30 principal components, UMAP \citep{mcinnes2018umap}). Runs formed clusters that corresponded to tissue groups (Fig.~\ref{fig:eda}b,c). Because runs from the same project share a laboratory, protocol and often tissue, clustering by tissue could reflect project. We therefore asked, for each run, what fraction of its 30 nearest neighbours from other BioProjects share its tissue group. Across 38 species the median was 64\%, against 13\% when tissue labels were permuted (Fig.~\ref{fig:eda}d), and the observed fraction exceeded the permuted one in 35 species. The exceptions were \textit{M. nemestrina}, where 105 runs had neighbours from other projects and most grouped runs are brain, \textit{Monodelphis domestica}, and \textit{Cricetulus griseus}, where most labelled runs are Chinese hamster ovary (CHO) cell lines, labelled either as ovary or by line name. Expression from Logan junctions therefore recovers tissue identity consistently across independent studies.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.66\textwidth}\vspace{0pt}\panel{\linewidth}{fig8a_heatmap}\end{minipage}%
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}\panel{\linewidth}{fig8d_agreement}\end{minipage}\\
+\panel{0.49\textwidth}{fig8b_umap_sheep}%
+\panel{0.49\textwidth}{fig8c_umap_zebrafish}
+\caption{Tissues across the Loganome. \textbf{a}, Runs passing QC per species and tissue group, for the 25 groups with the most runs; blank cells have none. \textbf{b, c}, UMAP of passing runs from sheep and zebrafish by per-gene junction sums, coloured by the ten most frequent tissue groups. \textbf{d}, For each species, the fraction of a run's 30 nearest neighbours in the embedding from other BioProjects that share its tissue group (coloured points, mean over runs) and the same fraction with permuted tissue labels (grey).}
+\label{fig:eda}
+\end{figure}
+
 \section{Discussion}
 
 Logan unitigs retain the splice junctions, alternative exon inclusion, gene expression, coverage profiles and splice-site usage that read alignments provide, at a tenth of the storage and about a third of the alignment time. Contigs do not: merging bubbles during contig construction removes one form of most alternatively spliced exons, and contigs should not be used for splicing analyses.
 
 Several properties of the assemblies limit what can be measured. Coverage is unstranded, so strand must be assigned from splice-site motifs or annotation, and antisense or overlapping transcription cannot be separated. The mean $k$-mer abundance is not a read count, and low-abundance $k$-mers are absent, so lowly expressed genes and junctions with one or two reads are under-recovered (Fig.~\ref{fig:junctions}a). In zebrafish, usage of non-dominant splice sites was lower in unitigs than in reads, which may reflect ambiguous $k$-mers from duplicated genes or the nonlinear relation between $k$-mer abundance and read depth; per-species calibration may be needed. The pilot comprises eight runs from two species, and the comparison will be extended to mammals as the full set is processed.
 
-The Loganome will provide, for each run, aligned junctions and coverage, and for each species, pooled junction tables and splice-site usage targets. Quality control of runs and exploratory analysis of the atlas will be described in a later version.
+Processing all bulk runs of 38 vertebrates shows that the archive needs filtering before use. A fifth of runs labelled as bulk RNA-seq fail simple checks, and failures cluster in projects, often of very shallow libraries that are probably single-cell data. QC flags are therefore recorded with the data rather than applied, so users can choose thresholds for their task. Tissue labels mapped to UBERON for most runs, and the agreement of expression neighbours across projects indicates that both the labels and the junction-based expression measure are informative. Remaining limitations include unmapped long-tail labels, developmental stage and treatment, which are not yet parsed, and the coarse resolution of tissue groups. Prior efforts such as MetaSRA \citep{bernstein2017metasra} for human and mouse, and Bgee \citep{bastian2021bgee} for curated healthy samples across species, could provide training data for improved mapping.
+
+The Loganome provides, for each run, aligned junctions, coverage, QC metrics and harmonized tissue annotations, and for each species, pooled junction tables and splice-site usage targets. Together these span the tissue diversity needed to train sequence-to-splicing models across vertebrates.
 
 \section{Methods}
 
@@ -184,6 +223,15 @@ where the maximum is over donor and acceptor sites of $G$, and junction usage is
 
 \subsection{Processing of the selected species}
 For the 38 selected species, unitigs are processed in batches of up to 100 runs of one species, with genome indices built without annotation. Per run we store junction weights, alignment summaries and an integer coverage track. Runs were classified, joined and summarized with DuckDB \citep{raasveldt2019duckdb} and Polars, and coverage tracks are written with figwig \citep{figwig}.
+
+\subsection{Quality control}
+For run $i$ let $a_i$ be the fraction of abundance-weighted unitig sequence ($\sum_s \kappa_s \ell_s$ over sequences $s$ of length $\ell_s$) that aligned, $n_i$ the number of junctions with $w_j \geq 5$, $f_i$ the fraction of junction weight at annotated introns of protein-coding genes, and $d_i$ the total junction weight divided by the aligned abundance-weighted sequence, normalized by its median over runs of the species. A run passes QC if $a_i \geq 0.3$, $n_i \geq 1{,}000$, $f_i \geq 0.5$ and $d_i \geq 0.1$.
+
+\subsection{Tissue annotation}
+For each run we took the BioSample tissue attribute, else cell type, else source name, lower-cased, treating values such as ``missing'' or ``not applicable'' as absent. Labels and ontology term names and synonyms (UBERON and Cell Ontology, basic editions) were normalized by removing punctuation, species names, and qualifiers such as ``tissue'', ``primary'' and ``sorted'', and by removing plural endings. A label was assigned the term with an identical normalized name, preferring term names over EXACT and RELATED synonyms. Otherwise we computed TF-IDF vectors of character 3--5-grams and assigned the most similar name or synonym if the cosine similarity was at least 0.8. We manually corrected or rejected 41 frequent labels. Tissue groups are a priority list of 55 UBERON and Cell Ontology terms; a term is assigned the first group in the list among its ancestors under \textit{is\_a} and \textit{part\_of}. Sample types were assigned by regular expressions on the label.
+
+\subsection{Expression embedding and neighbour agreement}
+For run $i$ and protein-coding gene $g$, the junction sum $y_{ig}$ is the total weight of junctions with an end at an annotated intron boundary of $g$ and both ends within the gene span. We used $x_{ig} = \log(1 + 10^6 y_{ig} / \sum_h y_{ih})$, selected the 2,000 genes with the highest variance of $x_{ig}$ among genes detected in at least 1\% of runs, and computed 30 principal components and a two-dimensional UMAP (15 neighbours, minimum distance 0.3) from runs passing QC. For neighbour agreement, we found each run's $k = 30$ nearest neighbours in the UMAP among passing runs with a tissue group, kept those from other BioProjects, and computed the fraction sharing the run's group, averaged over runs with at least one such neighbour. The permuted value repeats this after permuting group labels across runs.
 
 \subsection*{Code availability}
 Code is available at \url{https://github.com/davidaknowles/loganome}.
