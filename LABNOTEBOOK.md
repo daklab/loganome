@@ -164,7 +164,7 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 
 ## QC failure investigation: rat, zebrafish, rhesus (2026-12-07)
 
-Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentrate in projects: the top 10 BioProjects hold 64%, 59% and 92% of failing runs. I fetched titles and descriptions for all 12,336 v1 BioProjects from NCBI (`scripts/v1/fetch_bioproject_titles.py` → `results/bioproject_titles.tsv`). A regex classifier (`sra.assay_from_text`) gives an assay hint per project (`results/bioproject_assay_hint.tsv`).
+Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentrate in projects: the top 10 BioProjects hold 64%, 59% and 92% of failing runs. I fetched titles and descriptions for all 12,336 v1 BioProjects from NCBI (`scripts/v1/fetch_bioproject_titles.py` → `results/bioproject_titles.tsv.gz`). A regex classifier (`sra.assay_from_text`) gives an assay hint per project (`results/bioproject_assay_hint.tsv`).
 
 **Most failures are other assays submitted as bulk RNA-seq**
 - Single-cell is 46% of all failing runs:
