@@ -1,0 +1,44 @@
+# Manual label -> term corrections for frequent labels the automatic matcher misses or gets wrong.
+# term_name is for review only; term_id is used. Labels are the lower-cased tissue_label values.
+label	term_id	term_name	group
+cerbellar nulcei	UBERON:0002130	cerebellar nuclear complex
+whole larvae	UBERON:0002548	larva
+larvae	UBERON:0002548	larva
+embryo trunk	UBERON:0000922	embryo
+whole body zebrafish embryo	UBERON:0000922	embryo
+zebrafish embryos	UBERON:0000922	embryo
+whole fish	UBERON:0000468	multicellular organism
+ips-derived cerebral organoid	UBERON:0000955	brain
+ipsc-derived cortical spheroid	UBERON:0000955	brain
+dissociated whole cerebral organoid	UBERON:0000955	brain
+dmv	UBERON:0002870	dorsal motor nucleus of vagus nerve
+macaque lgn magnocellular	UBERON:0001926	lateral geniculate body
+macaque lgn parvocellular	UBERON:0001926	lateral geniculate body
+macaque pulvinar - inferior	UBERON:0002981	pulvinar nucleus
+lactating mammary gland	UBERON:0001911	mammary gland
+lactating mammary	UBERON:0001911	mammary gland
+bronchoalveolar lavage	CL:0000583	alveolar macrophage
+bal	CL:0000583	alveolar macrophage
+right atrial ganglionic plexus (ragp)	UBERON:0014463	cardiac ganglion
+primary hepatocytes	CL:0000182	hepatocyte
+rat primary hepatocytes	CL:0000182	hepatocyte
+rainbow trout gill	UBERON:0002535	gill
+abomasal mucosa	UBERON:0010154	inner lining mucosa of the abomasum
+left ventricle heart slices	UBERON:0002084	heart left ventricle
+rat cortical neurons	CL:0000540	neuron
+dlpfc	UBERON:0009834	dorsolateral prefrontal cortex
+whole blood paxgene	UBERON:0000178	blood
+fin clip	UBERON:0008897	fin
+adult brain (auditory lobule)	UBERON:0000955	brain
+induced pluripotent stem cells	CL:0002248	pluripotent stem cell
+peripheral blood	UBERON:0000178	blood	
+beta-cells	CL:0000169	type B pancreatic cell	pancreas
+beta cells	CL:0000169	type B pancreatic cell	pancreas
+sorted peripheral cells	none		
+cell line	none		
+ventricle	none		
+cervix	UBERON:0000002	uterine cervix	uterus
+bladder	UBERON:0001255	urinary bladder	
+head anterior to swim bladder	UBERON:0000033	head	
+bursa	UBERON:0003903	bursa of Fabricius	
+tumor	none		

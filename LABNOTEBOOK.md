@@ -111,8 +111,27 @@ Features from unitigs vs the same features from reads (annotated alignments; cod
 - All 4,857 active batches are done and validated (one QC row per downloaded run). One run is corrupt at source (SRR22458445), and 3 runs are missing from the Logan bucket.
 - Per-species aggregation (`scripts/v1/aggregate_species.py`): all 38 species, 410,918 runs, 332,442 (81%) passing QC. Lowest pass rates: *M. nemestrina* 38%, *M. mulatta* 47%, *M. fascicularis* 71%, zebrafish 73%. The macaque failures are dominated by a few projects of tiny libraries (median 2–15 Mbases per run, e.g. PRJNA694992 with 14,122 dorsal root ganglion runs), likely single-cell or Patch-seq data labelled as bulk. The portal (static, `portal/`) is rebuilt with `scripts/v1/build_portal.py`.
 
+## Tissue ontology mapping (2026-12-07)
+
+- Labels are free text: BioSample tissue, else cell type, else source name, lower-cased. There are 9,826 distinct labels; 346,222 of 410,918 runs have one.
+- `loganome/ontology.py` maps labels to UBERON (cross-species anatomy, basic edition) and the Cell Ontology. The matching runs in this order:
+  - a normalized exact match to term names, then to EXACT/RELATED synonyms (names win, so "lung" is not matched to the "lungs" synonym of "pair of lungs"). Normalization drops species words and processing qualifiers such as "primary", "sorted" and "biopsy";
+  - otherwise, a TF-IDF character 3–5-gram nearest neighbour, accepted at cosine ≥ 0.8;
+  - curated overrides in `results/tissue_overrides.tsv` (41 labels, e.g. dlpfc, BAL, paxgene blood, iPSC, and deliberately unmapped labels such as "tumor" and "ventricle").
+- Broad groups (about 50, e.g. brain, liver, blood, embryo, hematopoietic cells) are assigned from the is_a + part_of ancestor closure, using a priority list with the most specific group first. "Whole organism" applies only to terms that are an organism (multicellular organism, larva, adult), not to their parts. CL has no part_of links into UBERON in the basic edition, so overrides can set the group directly.
+- A sample type comes from regex rules on the raw label: tissue, cells, organoid, stem cell-derived, cell line, or whole organism.
+- Coverage (labelled runs):
+  - exact match: 1,687 labels, 245,559 runs;
+  - fuzzy match: 2,363 labels, 27,216 runs;
+  - manual override: 41 labels, 22,887 runs;
+  - unmapped: 5,735 labels, 50,560 runs.
+  - Overall, 84.9% of labelled runs map to a term and 83.5% to a group. The unmapped tail is mostly genotype/treatment strings in source_name and ambiguous labels such as "cortex" (`results/tissue_unmapped_top.tsv`).
+- In UMAPs, tissue groups form coherent clusters (e.g. sheep muscle, liver, rumen/abomasum → stomach, brain). This is a sanity check on both the mapping and the junction-sum expression measure.
+- Outputs: `data/v1/tissue_map.parquet` (label → term, method, score, group, sample type), `data/v1/agg/<species>/runs_tissue.parquet`, `results/species_tissue_group_counts.tsv`. The portal colours UMAPs by tissue group and shows a species × group heatmap of runs passing QC.
+- Prior work, not used directly: MetaSRA (human/mouse SRA → UBERON/CL/EFO), Bgee (curated cross-species UBERON annotations of a subset of RNA-seq), and ZOOMA/text2term (generic ontology mappers). LLM-assisted mapping of the unmapped tail is an option.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
 - A poly(A) caller needs filtering for internal priming.
-- Tissue labels are free text and need ontology mapping.
+- 15% of labelled runs (mostly long-tail labels) have no ontology term; developmental stage is not yet parsed.

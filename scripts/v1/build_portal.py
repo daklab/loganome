@@ -28,7 +28,7 @@ for anc, lab in [(40674, "Mammal"), (8782, "Bird"), (7898, "Ray-finned fish"), (
         if hit:
             cls.setdefault(t, lab)
 
-species, all_t = [], []
+species, all_t, all_g = [], [], []
 for r in sp.iter_rows(named=True):
     prod = r["ensembl_production_name"]
     vr = v1.filter(pl.col("species_taxid") == r["species_taxid"])
@@ -37,18 +37,32 @@ for r in sp.iter_rows(named=True):
     agg = D / "agg" / prod
     if (agg / "DONE").exists():
         runs = pl.read_parquet(agg / "runs.parquet")
+        if (agg / "runs_tissue.parquet").exists():
+            rt = pl.read_parquet(agg / "runs_tissue.parquet", columns=["acc", "term_name", "tissue_group", "sample_type"])
+            runs = runs.join(rt, on="acc", how="left")
+        else:
+            runs = runs.with_columns(pl.lit(None, dtype=pl.Utf8).alias("term_name"), pl.lit(None, dtype=pl.Utf8).alias("tissue_group"),
+                                     pl.lit("unknown").alias("sample_type"))
+        runs = runs.with_columns(pl.col("tissue_group").fill_null(
+            pl.when(pl.col("tissue_label") == "unknown").then(pl.lit("no label")).otherwise(pl.lit("unmapped"))))
+        grp = runs.group_by("tissue_group").agg(pl.len().alias("runs"), pl.col("qc_pass").sum().alias("pass")).sort("runs", descending=True)
+        st = runs.group_by("sample_type").agg(pl.len().alias("runs")).sort("runs", descending=True)
         tc = pl.read_parquet(agg / "tissue_counts.parquet")
         rec.update(aggregated=True, runs=runs.height, qc_pass=int(runs["qc_pass"].sum()),
                    tissues_labelled=int(tc.filter(pl.col("tissue_label") != "unknown").height),
                    tissue_top=[{"tissue": t, "runs": n, "pass": p, "bioprojects": b} for t, n, p, b in tc.head(60).iter_rows()],
-                   flags=[{"label": lab, "n": int(runs[c].sum())} for c, lab in FLAGS.items()])
+                   flags=[{"label": lab, "n": int(runs[c].sum())} for c, lab in FLAGS.items()],
+                   groups=[{"group": g, "runs": n, "pass": p} for g, n, p in grp.iter_rows()],
+                   sample_types=[{"type": t, "runs": n} for t, n in st.iter_rows()])
+        all_g.append(grp.with_columns(pl.lit(prod).alias("prod")))
         all_t.append(tc.select("tissue_label", "runs").with_columns(pl.lit(prod).alias("prod")))
         has = "umap1" in runs.columns
         cols = runs.select("acc", (pl.col("umap1").cast(pl.Float64).round(3) if has else pl.lit(None)).alias("x"),
                            (pl.col("umap2").cast(pl.Float64).round(3) if has else pl.lit(None)).alias("y"),
                            pl.col("tissue_label").alias("t"), pl.col("bioproject").fill_null("").alias("p"),
                            pl.col("frac_kabp_aligned").round(3).alias("a"), pl.col("n_junc_w5").cast(pl.Int64).alias("j"),
-                           pl.col("qc_pass").cast(pl.Int8).alias("q"))
+                           pl.col("qc_pass").cast(pl.Int8).alias("q"), pl.col("tissue_group").alias("g"),
+                           pl.col("term_name").alias("o"), pl.col("sample_type").alias("s"))
         with open(OUT / f"sp_{prod}.json", "w") as f:
             f.write("[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in cols.iter_rows(named=True)) + "\n]\n")
     species.append(rec)
@@ -58,6 +72,11 @@ if all_t:
     t = pl.concat(all_t).filter(pl.col("tissue_label") != "unknown").group_by("tissue_label").agg(
         pl.col("runs").sum(), pl.col("prod").n_unique().alias("species")).sort("runs", descending=True).head(200)
     tissues = [{"tissue": a, "runs": b, "species": c} for a, b, c in t.iter_rows()]
-json.dump({"species": species, "tissues": tissues, "bioprojects": v1["bioproject"].n_unique()},
+groups = []
+if all_g:
+    g = pl.concat(all_g).filter(~pl.col("tissue_group").is_in(["no label", "unmapped"])).group_by("tissue_group").agg(
+        pl.col("pass").sum(), pl.col("prod").n_unique().alias("species")).sort("pass", descending=True)
+    groups = [{"group": a, "pass": b, "species": c} for a, b, c in g.iter_rows()]
+json.dump({"species": species, "tissues": tissues, "groups": groups, "bioprojects": v1["bioproject"].n_unique()},
           open(OUT / "summary.json", "w"), separators=(",", ":"))
 print(f"{sum(s['aggregated'] for s in species)} of {len(species)} species summarised")

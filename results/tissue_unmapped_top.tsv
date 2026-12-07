@@ -1,0 +1,301 @@
+label	runs	score
+pax2+ cells	1720	0.286745662729659
+sorted peripheral cells	739	0.9223056158944445
+primary	485	0.48923095163586916
+tumor	480	0.9363348487845163
+eyfp cells facs sorted from dissociated whole animal	384	0.7783589325158567
+rtgill-w1	276	0.6812377205502517
+enu mutagenesis forward genetic screen	275	0.3899925434230601
+tissue	262	0.2826479214279571
+unspecified tissue	255	0.46356212542978154
+cell line	249	0.9429664779998406
+endometrial cells from uterine body	193	0.7558833464774544
+pooled heads collected anterior to swim bladder	192	0.5934960740397551
+physical dissociation with strainer	186	0.5247294155262785
+lung healthy	183	0.6214638603423024
+lung lessions	178	0.5595099888021889
+epidermis, animal cap explant	174	0.6346902912980206
+bone marrow,spleen,mesln,pln	174	0.6656601375296736
+zebrafish embyonic total rna	170	0.6822319335810391
+48 hour post fertilization embryo	168	0.40377641697213273
+longuissimus_dorsi	165	0.7340080936970982
+backfat	163	0.6804480334504854
+milk somatic cells	163	0.7246214439898369
+spinal	158	0.751403096561576
+mammary tumor tissue	158	0.7047540034231569
+perirenal adipose tissue	157	0.7413054185967323
+primary hepatocytes and non-parenchymal cells (lonza, rtp)	155	0.5034341290012699
+post-mortem heart	155	0.5450000347065257
+primary hepatocytes (lonza, rtp)	155	0.6359569101942594
+chinese hamster ovary (cho) cells	153	0.517299231954684
+ventral mesenchymal pad (vmp)	153	0.6580633736835845
+not collected	147	0.46166737318014645
+fetal brain	146	0.643186764023689
+hepatopac	143	0.6593476321014689
+right atrial ganglionic plexus(ragp)	142	0.6170333796937543
+ventricle	140	0.8877066959499555
+ventral part of telenchephalon, hypothalamus and pituitary	137	0.6144221947615129
+dissected embryo (whole body)	134	0.5602970241972269
+iam-1 cells	133	0.4097640644814755
+bone marrow,spleen,mesln,perln	132	0.5966452628121307
+ln	131	0.7234555854220559
+zebrafish melanoma	126	0.6377661047601128
+single embryo	118	0.6767224053392474
+dissociated dissected ventricle	116	0.49471869415406744
+cells	114	0.5732017280451722
+cho-k1 cell line	110	0.6604953135414087
+ventral rumen wall	110	0.7289720356508723
+caudal section of spinal cord	109	0.6616860241470457
+meningioma	108	0.5445904453894258
+whole embryos 6.5hpf	108	0.546376461683297
+whole embryos 7.5hpf	108	0.5443520277324897
+whole embryos 5.5hpf	108	0.5491722386335989
+tailfin	107	0.6831778450376434
+primary dermal fibroblasts	107	0.6812733264780447
+ectoderm_stage11	106	0.7766202582443485
+vaginal swab	106	0.7311139497070891
+embryonic gonad	104	0.7741802284348615
+plasma exosomes	104	0.5731363495178637
+medio-basal hypothalamus	103	0.719896819644851
+entire embryos	103	0.6860027059177303
+pre-optic area	103	0.7170613467774493
+ipsc nuclear transfer embryo	102	0.5321095064163865
+brain punches	102	0.48928204501354244
+monocyte-derived macrophages	101	0.6974770336587571
+somatic cells in the milk	101	0.7010402108737583
+fetal testis	99	0.7356501197005154
+cortisol-secreting adrenocortical tumor	97	0.6677748505655549
+rat insulinoma cell line	96	0.5327898886716709
+20 whole larvae	96	0.573510738568879
+whole fish embryos	96	0.5654611012084921
+striatal neuron culture	96	0.6387709383560385
+primary_hippocampal_cultures	96	0.5868535677055279
+citrine reporter expressing cells from 5-6ss embryos	96	0.5318986128821802
+primary cultured fetal rat metatarsal bones	96	0.7850673073115758
+in vitro fertilization embryo	94	0.4319843202646976
+bhk-21	94	0.6203385164274717
+lymphoma	93	0.5060590384904246
+peripheral white blood cells	92	0.7611222154944721
+medial prefrontal cortex (mpfc)	90	0.7998187951128138
+edscs	90	0.2657761012412455
+fetal liver	89	0.6933903580349434
+mesenteric adipose	89	0.7439825481662098
+head with eyes, 2-5 heads combined	89	0.48291487574575376
+pheochromocytoma	88	0.6394863690140273
+helper t (cd3+/cd4+/cd8-)	88	0.6479310186570747
+e14soma	87	0.35587903991410674
+monocyte (cd3-/cd20-/hladr+/cd14+)	87	0.6278452682777723
+melanoma	87	0.6377661047601128
+caruncle	87	0.7727694809670069
+b (cd3-/cd20+/hla-dr+)	86	0.438162882527315
+natural killer (cd3-/cd20-/hladr-/cd16+)	86	0.6105323082902163
+cytotoxic t (cd3+/cd4-/cd8+)	86	0.7664485454325771
+intercaruncular	85	0.5068599678069382
+whole 48 hpf embryo	85	0.6692066430569412
+full thickness urinary bladder	84	0.6970818278522432
+gfp+ cell from recurring_nodular triple melanoma	83	0.33459993539824356
+xenopus laevis embryos (neurula, tailbud, swimming tadpole stages)	82	0.5249028329914395
+caruncular	81	0.6853872743145463
+somatic cell nuclear transfer embryo	81	0.5455637721196099
+pgc	81	0.3708558128365306
+rw	81	0.0
+total right lung homogenate	81	0.5663292286447211
+gfp+ cell from primary_nodular triple melanoma	80	0.39075189475490596
+vat	80	0.32560039222683146
+bovine monocyte-derived macrophage	79	0.7303508089714921
+neonatal rat ventricular myocytes	76	0.6098854598061579
+mixed cell types	76	0.6018463291229926
+sat	75	0.27854381781525256
+intermuscular adipose tissue	74	0.7137936529516486
+embryo_mondoa_mis	73	0.7052958632011673
+embryo_mondoa_mo	73	0.6681528069374777
+retroperitoneal adipose	73	0.7703394223241041
+cdc1	72	0.43968716530113927
+cdc2	72	0.5651012728623855
+modc	72	0.32807040754625794
+nasal wash	72	0.6332437431138687
+am-like	72	0.7879440773764274
+embryo presumptive neural tissue	72	0.7720234067218686
+peripheral blood leukocytes	71	0.610967292102488
+coronal slice, 150 um thick, including hippocampus and cortical and subcortical structures	71	0.4365137054813587
+hindlimb blastema	69	0.7301385231546114
+rabbit ips cells	69	0.4447935863885896
+mammary tumor	69	0.7047540034231569
+rpe-choroid	68	0.7381432726878183
+smooth muscle, peri-urethral mesenchyme and urethral epithelium (su)	68	0.7693119488069351
+bronchoalveolar lavages	67	0.758974192814215
+72 hpf zebrafish embryos	67	0.4565419205310387
+fecal	66	0.7624537531297214
+lamina propria leukocyte	66	0.7659123184906538
+lavage	65	0.5170132613324409
+jejunum small intestine scraping	64	0.6303528599629006
+inslc	64	0.256382968274525
+preimplantation embryo	64	0.5572452715281173
+gfp+ cell from regressed_superficial triple melanoma	63	0.40990698163731915
+zebrafish embryo explants	63	0.6976861868659157
+bos taurus embryo	63	0.6508471044869926
+demi-blastocyst containing trophectoderm and inner cell mass cells	63	0.547517330130662
+gfp+ cells from primary triple melanoma	62	0.4420072611856269
+cea/bla amygdala	62	0.7583084112781018
+ipsc-derived cardiomyocytes	61	0.7858007638677563
+gfp+ cell from regressed_nodular triple melanoma	61	0.3428323924877528
+tg(itga2b:gfplo) cells	60	0.45480330157637144
+hippocampal neuron culture	60	0.7245559605926964
+whole fry	59	0.23719024272673975
+whole larvae (30)	59	0.5666758054867224
+primary epidermal keratinocytes from ear punch	59	0.7568988623262629
+uterine cytobrush	58	0.48639098342583886
+multiplexed sample	58	0.4627400819603415
+whole tissue	57	0.41417773385086665
+madin-darby canine kidney (mdck) i cells	56	0.5460735568281818
+mesln	56	0.3175305838931711
+dissected gi tract	56	0.5543080808715859
+neonatal rat ventricular myocytes (nrvms)	56	0.5925646408477935
+gfp+ cell from primary triple melanoma	56	0.44140416714664654
+follicular_granulosa_cells	55	0.7280317789000161
+animal pole explant	55	0.7876010523909138
+upper layer of backfat	55	0.7159933351935381
+femoral bone marrow	54	0.7880534542987557
+zebrafish	54	0.4464195933414096
+liver powder	54	0.7733409518376237
+zebrafish larvae	53	0.6370804585046805
+multi-tissue	53	0.6846496600055003
+whole zebrafish	53	0.3590273660957194
+cell culture infection model	53	0.7145787176043704
+bovine_ipsc	52	0.3842867448302664
+distal region	52	0.6372494438999832
+nhp	52	0.28366536707839773
+icm cell from later blastocyst	51	0.7706869535744232
+heart powder	51	0.7360494542379852
+vero e6	51	0.22895251069726252
+blood pbmcs	51	0.5870684355706258
+oral mucosal tumor	51	0.7112890376683708
+cerebrellum	50	0.4997408213697208
+endometrial explant	50	0.7252534645948708
+lung powder	50	0.704193927508734
+cd14 + blood derived monocytes	50	0.6597245146344706
+paxgene rna	50	0.264759599890271
+colon powder	50	0.7392287333771983
+caul adipose tissue	49	0.7285726673731961
+retina, rpe, choroid	49	0.7670866383685172
+cortex powder	49	0.7343715986082089
+dlbcl	49	0.26482029563690157
+effector memory t-cells (em)	48	0.7289803107912369
+cervical stroma	48	0.7189234855466125
+intestinal mesoderm	48	0.7436470051497845
+fetal thymus	48	0.7342552586268332
+vero e6 cells	48	0.22895251069726252
+sph epi	48	0.22516722105178905
+neutrophils (mpx:gfp+)	48	0.5387194252140797
+whole blood cell population	48	0.6210496005882654
+suspension cells	48	0.5965504931217949
+cd14 + milk derived monocytes	48	0.622098628937892
+induced pluripotent stem cell-derived mesenchymal stem cells	48	0.7453945886048432
+tb granuloma and adjacent uninvolved lung epithelial cells	48	0.45322346996088386
+central memory t-cells (cm)	48	0.6646583068494433
+bronchial epithelial cells differentiated under air-liquid condition	48	0.575537803109484
+larval tail	48	0.6533549658069105
+macaque embryonic yolk sac, dorsal aorta and liver	48	0.5919100918674695
+primary cells	48	0.41000017696237595
+pooled embryos	47	0.4999004040455243
+e11epi	47	0.3736867100812338
+cho-k1	47	0.29332732520423066
+primed esc	47	0.5827847415054328
+mnp	47	0.3008956505331998
+cvlm of brainsstem	46	0.5454825256742762
+ns	46	0.27762701186723177
+rvlm of brainsstem	46	0.7547746790618464
+induced pluripotent stem cell-derived osteogenic cells	46	0.6873450507658655
+brain-dca1	45	0.708942319940934
+alveolar lavage fluid	45	0.5374149412883729
+maternal blood leucocytes	45	0.6495084657492992
+omp positive cell	45	0.66080392293765
+hy	44	0.34614761790165893
+circulating lymphocytes	44	0.6304256563938129
+virally-infected tissue from ventral tegmental area brain reion	44	0.5772516929587782
+infarct zone	44	0.432377083235451
+brian tissue	44	0.31649411637494806
+mdbk	44	0.352470034684079
+ovarian granulosa cells	44	0.7913036132024648
+spinalcord	43	0.6891593823645533
+tn	43	0.27321604506668706
+gfp+ cell from primary_superficial triple melanoma	43	0.4961041785787832
+osteosarcoma tumor tisue	43	0.5458640603364765
+icm cell from early blastocyst	43	0.7043320513522027
+control	42	0.506330976975548
+induced pluripotent stem cell line	42	0.7895013692418149
+ask cell line	42	0.6547529813199688
+ovary;isthmus;magnum;uterus	42	0.5642769385925627
+animal cap (dissected ectoderm)	42	0.7285937481968009
+whole blood paxgene vacutainer	42	0.45268222456792695
+core	42	0.644984205117634
+neural crest origin pheochromocytoma	42	0.4853765003179383
+normal	42	0.5247955310639707
+chinese hamster ovary cells	42	0.585014668911675
+nrvm	42	0.3101637860086346
+granuloma	42	0.5205393094658983
+long evans	42	0.48071848588458566
+ventrolateral prefrontal cortex	41	0.7865046983522888
+df1 cells	41	0.31604566997661315
+dermal fibroblasts	41	0.6812733264780447
+pln	41	0.32818931725234646
+whole embryo/larva	41	0.729343091974763
+sacculus_rotundus	41	0.6160407323113126
+enriched brain microglia and macrophages	40	0.5208664372176675
+rna from single embryo at mrna	40	0.5777760791288653
+mammary gland_adenoma	40	0.7028228472704643
+lateral hypothalamus (lha)	40	0.7845358240409871
+ovarian follicule	40	0.7700559500684838
+solid tumor biopsy	40	0.694188682065283
+cho-s	40	0.3189928276857989
+induced pluripotent stem cell-derived cardiomyocytes	40	0.6469960182914288
+dorsolateral region of the frontal cortex	39	0.749514269342876
+5dpf zebrafish embryos	39	0.6771229589201777
+ctrl	39	0.25644650501312477
+colon explant	39	0.5909094024338031
+intercaruncular endometrium	39	0.6487183064766026
+zebrafish embryos/larvae	39	0.49897800128752423
+whole	39	0.559114452816477
+gh4c1 cell line	39	0.783496157600031
+icm cell from middle blastocyst	39	0.7355914257855992
+pheochromocytoma and paraganglioma	38	0.48369544286310423
+larval body	38	0.6892671124396064
+mdck cells	38	0.6564388163683845
+spermatozoa	38	0.7182846192241681
+brain (prefrontal cortical area 46)	38	0.6897745351959205
+madin-darby canine kidney (mdck) cells	38	0.5519767778052526
+mesln,pln	38	0.30803651912348573
+uterine extracellular vesicles	37	0.49000694984841103
+paiii tumor	37	0.7832704832824495
+peripheralbloodmononuclearcells	37	0.735014584574934
+longestissimus dorsi muscle	37	0.7493468946970415
+pfc	37	0.47361048100181163
+cells isolated from 5 dpf larvae that express a mitfa:gfp reporter	37	0.30019838261924825
+lung tuberculosis granuloma	36	0.3862940230093792
+head kidney derived macrophages	36	0.6909312601296198
+lung nonlesiononal	36	0.47663882545414826
+hepatocytes (bioreclamationivt, lot qdz)	36	0.5234583803920279
+pooled, whole zebrafish embryos	36	0.4999004040455243
+hypothalamic-ovary-pituitary	36	0.7530707013287012
+whole tissue lysate	36	0.23309740644945953
+laser captured ependymal region (tancyte enriched)	36	0.4726240142544588
+canine b-cell lymphoma	36	0.46524973123297175
+knee cartilage	36	0.7269773681490105
+pooled heads collected anterior to swim bladder of larval zebrafish	36	0.5522645869326835
+lymphoblastoid cell line	36	0.6863117607873176
+peyer's patches	36	0.7727759935762878
+xenopus animal cap explant	36	0.7685846946791122
+chinese hamster ovary (cho)	36	0.517299231954684
+ovine ruminal epithelial cells	36	0.6257528363272095
+head kidney leukocytes	36	0.6715877507858209
+lb hypo	36	0.3144149471528781
+uveal melanoma tumor	36	0.6129153288081236
+mammary carcinoma	36	0.5362042831485512
+milk somatic cell	36	0.6933304621527232
+hypothalams (pvh region)	36	0.625458681719577
+zebrafish embryo, not-infected	36	0.6150563610247711
+prostate cancer	36	0.6950307051997068
+5dpf embryos	36	0.6771229589201777
+resilient larva	36	0.6422496251648827
+zebrafish embryo, m. marinum infected	35	0.5247284175095895
+ofc	35	0.5451787007466679

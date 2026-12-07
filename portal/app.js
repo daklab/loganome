@@ -48,13 +48,26 @@ function overview() {
       <section><h2>Runs per species</h2>
         <div class="key"><span><i style="background:var(--pass)"></i>Pass QC</span><span><i style="background:var(--fail)"></i>Fail QC</span><span><i style="background:var(--quiet);opacity:.45"></i>Not yet summarised</span></div>
         <div class="bars">${bars}</div></section>
-      <section><h2>Most common tissue labels</h2><div class="scroll"><table><thead><tr><th>Tissue</th><th class="n">Runs</th><th class="n">Species</th></tr></thead>
-        <tbody>${S.tissues.slice(0, 30).map(t => `<tr><td>${esc(t.tissue)}</td><td class="n">${fmt(t.runs)}</td><td class="n">${t.species}</td></tr>`).join('')}</tbody></table></div>
-        <p class="note">Free-text labels from BioSample attributes (tissue, else cell type, else source name), lower-cased; not yet mapped to an ontology.</p></section>
+      <section><h2>Tissue groups</h2><div class="scroll"><table><thead><tr><th>Group</th><th class="n">Runs passing QC</th><th class="n">Species</th></tr></thead>
+        <tbody>${(S.groups || []).slice(0, 30).map(t => `<tr><td>${esc(t.group)}</td><td class="n">${fmt(t.pass)}</td><td class="n">${t.species}</td></tr>`).join('')}</tbody></table></div>
+        <p class="note">Free-text BioSample labels (tissue, else cell type, else source name) mapped to UBERON and Cell Ontology terms, then rolled up to broad groups through the ontology's is_a and part_of relations.</p></section>
     </div>
+    ${heat(agg)}
     <section id="species" style="margin-top:32px"><h2>Species</h2><div class="scroll"><table><thead><tr><th>Species</th><th>Group</th><th class="n">Runs</th><th class="n">Pass QC</th><th class="n">BioProjects</th><th class="n">Tissue labels</th><th>Assembly</th></tr></thead><tbody>${rows}</tbody></table></div></section>
     ${about()}`;
   view.querySelectorAll('tr.click').forEach(tr => tr.addEventListener('click', () => { location.hash = 'sp-' + tr.dataset.p; }));
+}
+
+function heat(agg) {
+  const G = (S.groups || []).slice(0, 24).map(g => g.group);
+  if (!G.length) return '';
+  const cell = (s, g) => { const r = (s.groups || []).find(x => x.group === g); return r ? r.pass : 0; };
+  const mx = Math.log10(1 + Math.max(...agg.flatMap(s => G.map(g => cell(s, g)))));
+  const td = (s, g) => { const v = cell(s, g), f = v ? Math.log10(1 + v) / mx : 0;
+    return `<td class="hm" title="${esc(s.name)} · ${esc(g)}: ${fmt(v)} runs passing QC" style="background:${v ? `rgba(11,31,75,${(0.08 + 0.92 * f).toFixed(2)})` : 'transparent'};color:${f > 0.55 ? '#fff' : 'var(--ink)'}">${v ? fmt(v) : ''}</td>`; };
+  return `<section style="margin-top:32px"><h2>Runs passing QC by species and tissue group</h2><div class="scroll"><table class="heat"><thead><tr><th>Species</th>${G.map(g => `<th class="rot"><span>${esc(g)}</span></th>`).join('')}</tr></thead>
+    <tbody>${agg.map(s => `<tr><td><a href="#sp-${slug(s.prod)}"><i>${esc(s.name)}</i></a></td>${G.map(g => td(s, g)).join('')}</tr>`).join('')}</tbody></table></div>
+    <p class="note">Shading is log scale. Runs without a label or with a label that did not map to a group are not shown.</p></section>`;
 }
 
 function about() {
@@ -74,20 +87,24 @@ async function species(prod) {
   view.innerHTML = `
     <div class="row two">
       <section><h2>Expression map</h2>
-        <div class="ctl"><label for="col">Colour by</label><select id="col"><option value="t">Tissue label</option><option value="p">BioProject</option><option value="a">Fraction aligned</option><option value="j">Junctions (weight ≥ 5)</option></select>
+        <div class="ctl"><label for="col">Colour by</label><select id="col"><option value="g">Tissue group</option><option value="t">Tissue label</option><option value="s">Sample type</option><option value="p">BioProject</option><option value="a">Fraction aligned</option><option value="j">Junctions (weight ≥ 5)</option></select>
           <input id="q" placeholder="Find run or tissue" aria-label="Find run or tissue"></div>
         <div class="umap"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
         <div class="legend" id="leg"></div>
         <p class="note">${fmt(R.filter(r => r.x !== null).length)} runs passing QC; each point is a run.</p></section>
-      <section><h2>Tissue labels</h2><div class="scroll" style="max-height:640px;overflow-y:auto"><table><thead><tr><th>Tissue</th><th class="n">Runs</th><th class="n">Pass</th><th class="n">Projects</th></tr></thead>
+      <section><h2>Tissue groups</h2><div class="scroll" style="max-height:300px;overflow-y:auto"><table><thead><tr><th>Group</th><th class="n">Runs</th><th class="n">Pass</th></tr></thead>
+        <tbody>${(s.groups || []).map(t => `<tr><td>${esc(t.group)}</td><td class="n">${fmt(t.runs)}</td><td class="n">${fmt(t.pass)}</td></tr>`).join('')}</tbody></table></div>
+        <h2 style="margin-top:20px">Tissue labels</h2><div class="scroll" style="max-height:400px;overflow-y:auto"><table><thead><tr><th>Tissue</th><th class="n">Runs</th><th class="n">Pass</th><th class="n">Projects</th></tr></thead>
         <tbody>${s.tissue_top.map(t => `<tr><td>${esc(t.tissue)}</td><td class="n">${fmt(t.runs)}</td><td class="n">${fmt(t.pass)}</td><td class="n">${fmt(t.bioprojects)}</td></tr>`).join('')}</tbody></table></div></section>
     </div>
     <section style="margin-top:28px"><h2>Quality control</h2><div class="hist">${s.flags.map(f => `<div class="panel flag"><b>${fmt(f.n)}</b>${esc(f.label)}</div>`).join('')}</div></section>
     <p style="margin-top:24px"><a href="#overview">Back to overview</a></p>`;
-  umap(R, tis);
+  const grp = (s.groups || []).map(t => t.group).filter(g => g !== 'no label' && g !== 'unmapped');
+  const st = (s.sample_types || []).map(t => t.type).filter(t => t !== 'unknown');
+  umap(R, { t: tis, g: grp, s: st });
 }
 
-function umap(R, tis) {
+function umap(R, cats) {
   const cv = document.getElementById('cv'), tip = document.getElementById('tip'), sel = document.getElementById('col'), q = document.getElementById('q');
   const pts = R.filter(r => r.x !== null);
   const xs = pts.map(r => r.x), ys = pts.map(r => r.y);
@@ -97,7 +114,7 @@ function umap(R, tis) {
   let px = [];
   const colour = r => {
     const m = sel.value;
-    if (m === 't') { const i = tis.indexOf(r.t); return i >= 0 && i < PAL.length ? PAL[i] : OTHER; }
+    if (cats[m]) { const i = cats[m].indexOf(r[m]); return i >= 0 && i < PAL.length ? PAL[i] : OTHER; }
     if (m === 'p') { const i = projTop.indexOf(r.p); return i >= 0 ? PAL[i] : OTHER; }
     const v = m === 'a' ? r.a : Math.min(1, Math.log10(1 + r.j) / 5.3);
     return `hsl(${225 - 225 * v},70%,${55 - 10 * v}%)`;
@@ -114,10 +131,10 @@ function umap(R, tis) {
     for (const [X, Y, r] of px) { g.fillStyle = colour(r); g.fillRect(X - rad / 2, Y - rad / 2, rad, rad); }
     if (term) {
       g.globalAlpha = 1;
-      for (const [X, Y, r] of px) if (r.acc.toLowerCase().includes(term) || r.t.toLowerCase().includes(term)) { g.fillStyle = colour(r); g.beginPath(); g.arc(X, Y, rad + 1.5, 0, 7); g.fill(); }
+      for (const [X, Y, r] of px) if (r.acc.toLowerCase().includes(term) || r.t.toLowerCase().includes(term) || (r.g || '').includes(term) || (r.o || '').toLowerCase().includes(term)) { g.fillStyle = colour(r); g.beginPath(); g.arc(X, Y, rad + 1.5, 0, 7); g.fill(); }
     }
     const leg = document.getElementById('leg');
-    if (sel.value === 't') leg.innerHTML = tis.slice(0, PAL.length).map((t, i) => `<span><i style="background:${PAL[i]}"></i>${esc(t)}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other</span>`;
+    if (cats[sel.value]) leg.innerHTML = cats[sel.value].slice(0, PAL.length).map((t, i) => `<span><i style="background:${PAL[i]}"></i>${esc(t)}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other / unlabelled</span>`;
     else if (sel.value === 'p') leg.innerHTML = projTop.map((p, i) => `<span><i style="background:${PAL[i]}"></i>${esc(p)}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other</span>`;
     else leg.innerHTML = `<span><i style="background:hsl(225,70%,55%)"></i>low</span><span><i style="background:hsl(0,70%,45%)"></i>high</span>`;
   };
@@ -126,7 +143,7 @@ function umap(R, tis) {
     let best = null, bd = 64;
     for (const p of px) { const dd = (p[0] - X) ** 2 + (p[1] - Y) ** 2; if (dd < bd) { bd = dd; best = p[2]; } }
     if (!best) { tip.style.display = 'none'; return; }
-    tip.textContent = `${best.acc} · ${best.t} · ${best.p} · ${Math.round(100 * best.a)}% aligned`;
+    tip.textContent = `${best.acc} · ${best.t}${best.o && best.o !== best.t ? ' → ' + best.o : ''} · ${best.p} · ${Math.round(100 * best.a)}% aligned`;
     tip.style.display = 'block'; tip.style.left = Math.min(X + 12, b.width - 270) + 'px'; tip.style.top = (Y + 12) + 'px';
   });
   cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
