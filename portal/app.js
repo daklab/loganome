@@ -53,7 +53,7 @@ function overview() {
   view.innerHTML = `
     <div class="row two">
       <section><h2>Runs per species</h2>
-        <div class="key"><span><i style="background:var(--pass)"></i>Pass QC</span><span><i style="background:var(--fail)"></i>Fail QC</span><span><i style="background:var(--quiet);opacity:.45"></i>Not yet summarised</span></div>
+        <div class="key"><span><i style="background:var(--pass)"></i>Pass QC</span><span><i style="background:var(--fail)"></i>Fail QC</span>${sp.some(x => !x.aggregated) ? '<span><i style="background:var(--quiet);opacity:.45"></i>Not yet summarised</span>' : ''}</div>
         <div class="bars">${bars}</div></section>
       <section><h2>Tissue groups</h2><div class="scroll"><table><thead><tr><th>Group</th><th class="n">Runs passing QC</th><th class="n">Species</th></tr></thead>
         <tbody>${(S.groups || []).slice(0, 30).map(t => `<tr><td>${esc(t.group)}</td><td class="n">${fmt(t.pass)}</td><td class="n">${t.species}</td></tr>`).join('')}</tbody></table></div>
