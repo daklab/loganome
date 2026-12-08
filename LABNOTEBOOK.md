@@ -241,6 +241,39 @@ Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentra
 - Portal rebuilt with bulk assays only, plus a note of the excluded runs by assay. It is a new artifact, because the session's claude.ai account changed (`data/v1/portal_artifact.txt`).
 - Paper: QC section rewritten (assay exclusion, short-unitig artifacts, pilot validation of the junction filter); Fig. 7 has new panels (c pilot read support by length and motif, d excluded assays).
 
+## Genome browser (2026-12-08)
+
+**Profiles** (`scripts/v1/browser_profiles.py`, `loganome/browser.py`)
+- Bulk runs passing QC, grouped by tissue group × sample class (tissue vs cultured cells / cell lines / organoids / stem cell-derived), with ≥10 runs per group.
+- Groups of ≥100 runs are split by k-means in the group's own PCA (10 PCs of the 2,000-HVG log CPM junction-sum matrix). k from 2–8 is chosen by silhouette; a split needs silhouette ≥ 0.15 and every cluster ≥ 30 runs.
+- Outliers: distance to the cluster median in PC space above Q3 + 3 × IQR. They are excluded from the averages and recorded in `members.parquet`.
+- Result: 1,8xx profiles over 38 species (e.g. rat 199, cow 126, pig 115, chicken 114); outliers are 1–3% of runs.
+- In sheep the splits are biological: rumen vs abomasum, small intestine vs colon, tricuspid valve vs myocardium, pars tuberalis vs pituitary.
+
+**Coverage** (`scripts/v1/browser_coverage.py`)
+- Each task covers genome windows of one species. Each batch figwig is read once, with label sums per profile.
+- Normalization: pooled coverage / profile aligned abundance-weighted sequence (per 10^9 bases).
+- 10 bp bins, threshold 0.05, log quantization at 5 steps per e-fold, RLE intervals per task.
+- 1,899 tasks; about 12 min for 30 Mb × 136 files.
+- Ran as a Slurm array (limited by the lab account CPU cap) plus dev-partition worker pools, using atomic claim directories in `data/v1/browser/claims/`.
+
+**Release** (`scripts/v1/browser_assemble.py`)
+- Coverage threshold raised to 0.2 per 10^9, which keeps ~99.5% of coverage mass and halves the size. Each per-profile bigWig is written with 6 zoom levels at compression level 9, about 23 MB on the 1.1 Gb zebra finch genome.
+- Junctions per profile: DuckDB over the batch junction tables (outliers excluded). Kept if annotated, or if seen in ≥2 runs, with length ≤ the species' 99th-percentile protein-coding intron, and a canonical motif. Written as igv.js splice-junction BED (depth in `uniquely_mapped`, runs in an attribute), bgzip + tabix.
+- Plus tabix GTF, gene-name index JSON, 2bit genome, chrom.sizes, and a manifest.
+- Units: depth per 10^10 aligned bases.
+- `scripts/v1/browser_release_driver.py` assembles and uploads each species when its tasks finish.
+
+**Hosting**
+- Data: Hugging Face dataset Knowles-Lab/loganome (public). It holds `portal/` JSON and `browser/<species>/`. HF resolve URLs redirect to a CDN that serves byte ranges with `access-control-allow-origin: *`.
+- Site: GitHub Pages via `.github/workflows/pages.yml`, which deploys `portal/`. On daklab.org or github.io hosts, app.js reads data from HF; locally it reads `portal/data/`.
+- daklab.org is the Pages site of the `daklab` org, so daklab.org/loganome needs the repo at daklab/loganome (public) with Pages source = GitHub Actions.
+
+**Viewer**
+- igv.js 3.8.10: `reference.twoBitURL`, an annotation track (indexed GTF, `nameField: gene_name`), and one merged track per profile (bigWig + spliceJunctions), which gives sashimi-style arcs labelled with depth.
+- Profile picker grouped by tissue; gene search via `genes.json`; optional shared coverage scale; minimum junction depth.
+- The browser cannot run inside the claude.ai artifact, whose CSP blocks external fetches. There it links to the public site.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
