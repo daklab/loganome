@@ -27,7 +27,8 @@ async function getJSON(url, onProgress) {
 
 function header(title, lede, figs) {
   document.getElementById('title').textContent = title;
-  document.getElementById('lede').textContent = lede;
+  // lede is plain text; the word Logan links to the Logan project
+  document.getElementById('lede').innerHTML = esc(lede).replace(/\bLogan\b/, '<a href="https://github.com/IndexThePlanet/Logan">Logan</a>');
   document.getElementById('figs').innerHTML = figs.map(([v, l]) => `<div class="fig1"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
 }
 
