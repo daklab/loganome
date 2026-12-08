@@ -242,7 +242,7 @@ For each run we took the BioSample tissue attribute, else cell type, else source
 For run $i$ and protein-coding gene $g$, the junction sum $y_{ig}$ is the total weight of junctions with an end at an annotated intron boundary of $g$ and both ends within the gene span. We used $x_{ig} = \log(1 + 10^6 y_{ig} / \sum_h y_{ih})$, selected the 2,000 genes with the highest variance of $x_{ig}$ among genes detected in at least 1\% of runs, and computed 30 principal components and a two-dimensional UMAP (15 neighbours, minimum distance 0.3) from runs passing QC. For neighbour agreement, we found each run's $k = 30$ nearest neighbours in the UMAP among passing runs with a tissue group, kept those from other BioProjects, and computed the fraction sharing the run's group, averaged over runs with at least one such neighbour. The permuted value repeats this after permuting group labels across runs.
 
 \subsection*{Code availability}
-Code is available at \url{https://github.com/davidaknowles/loganome}.
+Code is available at \url{https://github.com/daklab/loganome}.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
