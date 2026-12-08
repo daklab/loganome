@@ -2,7 +2,8 @@
 
 Each species file is one JSON array with a record per line:
 acc, x, y (UMAP; null for runs failing QC), t (tissue label), p (BioProject), a (fraction aligned),
-j (annotated introns with weight >= 5), q (1 if passing QC), g (tissue group), o (ontology term), s (sample type).
+j (annotated introns with weight >= 5), q (1 if passing QC), g (tissue group), o (ontology term), s (sample type),
+k (genome-browser profile, null if none), ol (1 if an outlier of its profile's cluster).
 Only runs of bulk assays are included: runs from BioProjects assigned to single-cell, 3' end, targeted panel,
 ribosome profiling, spatial, small RNA, metatranscriptomics or immune repertoire assays are counted separately.
 usage: build_portal.py
@@ -42,13 +43,23 @@ for r in sp.iter_rows(named=True):
         else:
             runs = runs.with_columns(pl.lit(None, dtype=pl.Utf8).alias("term_name"), pl.lit(None, dtype=pl.Utf8).alias("tissue_group"),
                                      pl.lit("unknown").alias("sample_type"))
+        bp = D / "browser" / prod
+        if (bp / "members.parquet").exists():
+            runs = runs.join(pl.read_parquet(bp / "members.parquet", columns=["acc", "profile", "outlier"]), on="acc", how="left")
+            profs = pl.read_parquet(bp / "profiles.parquet")
+            rec_profiles = [{"id": r["profile"], "name": r["name"], "group": r["tissue_group"], "sample_class": r["sample_class"],
+                             "n_runs": r["n_runs"], "n_projects": r["n_projects"], "n_outliers": r["n_outliers"]}
+                            for r in profs.sort("tissue_group", "sample_class", "rank").iter_rows(named=True)]
+        else:
+            runs = runs.with_columns(pl.lit(None, dtype=pl.UInt32).alias("profile"), pl.lit(None, dtype=pl.Boolean).alias("outlier"))
+            rec_profiles = []
         runs = runs.with_columns(pl.col("tissue_group").fill_null(
             pl.when(pl.col("tissue_label") == "unknown").then(pl.lit("no label")).otherwise(pl.lit("unmapped"))))
         grp = runs.group_by("tissue_group").agg(pl.len().alias("runs"), pl.col("qc_pass").sum().alias("pass")).sort("runs", descending=True)
         st = runs.group_by("sample_type").agg(pl.len().alias("runs")).sort("runs", descending=True)
         tc = pl.read_parquet(agg / "tissue_counts.parquet")
         rec.update(aggregated=True, runs=runs.height, qc_pass=int(runs["qc_pass"].sum()), runs_all=allruns.height,
-                   bioprojects=runs["bioproject"].n_unique(),
+                   bioprojects=runs["bioproject"].n_unique(), profiles=rec_profiles,
                    excluded=[{"assay": a, "runs": n} for a, n in excl.iter_rows()],
                    tissues_labelled=int(tc.filter(pl.col("tissue_label") != "unknown").height),
                    tissue_top=[{"tissue": t, "runs": n, "pass": p, "bioprojects": b} for t, n, p, b in tc.head(60).iter_rows()],
@@ -63,7 +74,8 @@ for r in sp.iter_rows(named=True):
                            pl.col("tissue_label").alias("t"), pl.col("bioproject").fill_null("").alias("p"),
                            pl.col("frac_kabp_aligned").round(3).alias("a"), pl.col("n_annot_w5").cast(pl.Int64).alias("j"),
                            pl.col("qc_pass").cast(pl.Int8).alias("q"), pl.col("tissue_group").alias("g"),
-                           pl.col("term_name").alias("o"), pl.col("sample_type").alias("s"))
+                           pl.col("term_name").alias("o"), pl.col("sample_type").alias("s"),
+                           pl.col("profile").alias("k"), pl.col("outlier").cast(pl.Int8).alias("ol"))
         with open(OUT / f"sp_{prod}.json", "w") as f:
             f.write("[\n" + ",\n".join(json.dumps(x, separators=(",", ":")) for x in cols.iter_rows(named=True)) + "\n]\n")
     species.append(rec)
