@@ -139,11 +139,9 @@ def tissue_label(df: pl.DataFrame) -> pl.Expr:
              .then(pl.lit("unknown")).otherwise(lab)
 
 
-def expression_embedding(con, gene_sums: Path, accs: list, n_hvg: int = 2000, n_pcs: int = 30,
-                         seed: int = 0) -> pl.DataFrame:
-    """UMAP of runs from log CPM of per-gene junction sums, on the n_hvg most variable genes."""
-    from sklearn.decomposition import PCA
-    import umap
+def expression_matrix(con, gene_sums: Path, accs: list, n_hvg: int = 2000) -> tuple[np.ndarray, list]:
+    """Runs x genes matrix of log(1 + CPM) of per-gene junction sums on the n_hvg most variable genes
+    (detected in at least 1% of runs). Returns (X, gene_ids); rows follow accs."""
     con.register("keep", pl.DataFrame({"acc": accs}).to_arrow())
     n = len(accs)
     con.execute(f"""CREATE OR REPLACE TEMP TABLE lc AS
@@ -159,8 +157,16 @@ def expression_embedding(con, gene_sums: Path, accs: list, n_hvg: int = 2000, n_
     m = con.sql("SELECT ai.ai, hv.gi, lc.x FROM lc JOIN hv USING (gene_id) JOIN ai USING (acc)").fetchnumpy()
     X = np.zeros((n, len(genes)), dtype=np.float32)
     X[m["ai"], m["gi"]] = m["x"]
-    del m
-    pcs = PCA(n_components=min(n_pcs, len(genes), n - 1), random_state=seed).fit_transform(X)
+    return X, genes
+
+
+def expression_embedding(con, gene_sums: Path, accs: list, n_hvg: int = 2000, n_pcs: int = 30,
+                         seed: int = 0) -> pl.DataFrame:
+    """UMAP of runs from log CPM of per-gene junction sums, on the n_hvg most variable genes."""
+    from sklearn.decomposition import PCA
+    import umap
+    X, genes = expression_matrix(con, gene_sums, accs, n_hvg)
+    pcs = PCA(n_components=min(n_pcs, len(genes), len(accs) - 1), random_state=seed).fit_transform(X)
     emb = umap.UMAP(n_neighbors=15, min_dist=0.3, random_state=seed).fit_transform(pcs)
     return pl.DataFrame({"acc": accs, "umap1": emb[:, 0], "umap2": emb[:, 1], "pc1": pcs[:, 0], "pc2": pcs[:, 1]})
 

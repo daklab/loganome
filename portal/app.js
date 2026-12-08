@@ -7,6 +7,12 @@ const fmt = n => Number(n).toLocaleString('en-US');
 const pct = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
 const slug = p => p.replace(/_/g, '-');
 const view = document.getElementById('view');
+// Data: relative files in local or artifact builds; the Hugging Face dataset on the public site.
+const HF = 'https://huggingface.co/datasets/Knowles-Lab/loganome/resolve/main/';
+const PUBLIC = /(^|\.)daklab\.org$|github\.io$/.test(location.hostname);
+const DATA = PUBLIC ? HF + 'portal/' : 'data/';
+const GB = HF + 'browser/';
+const IGV_JS = 'https://cdn.jsdelivr.net/npm/igv@3.8.10/dist/igv.min.js';
 let S = null;
 const cache = {};
 
@@ -87,7 +93,7 @@ async function species(prod) {
     [[fmt(s.runs), 'runs'], [s.aggregated ? pct(s.qc_pass, s.runs) : '–', 'pass QC'], [fmt(s.bioprojects), 'BioProjects'], [s.aggregated ? fmt(s.tissues_labelled) : '–', 'tissue labels']]);
   if (!s.aggregated) { view.innerHTML = `<p><a href="#overview">Back to overview</a></p>${about()}`; return; }
   view.innerHTML = `<p class="load" id="prog">Loading runs…</p>`;
-  if (!cache[prod]) cache[prod] = await getJSON(`data/sp_${prod}.json`, n => { const p = document.getElementById('prog'); if (p) p.textContent = `Loading runs… ${(n / 1e6).toFixed(1)} MB`; });
+  if (!cache[prod]) cache[prod] = await getJSON(`${DATA}sp_${prod}.json`, n => { const p = document.getElementById('prog'); if (p) p.textContent = `Loading runs… ${(n / 1e6).toFixed(1)} MB`; });
   const R = cache[prod];
   const tis = s.tissue_top.map(t => t.tissue).filter(t => t !== 'unknown');  // unknown is drawn grey with other
   view.innerHTML = `
@@ -104,7 +110,7 @@ async function species(prod) {
         <tbody>${s.tissue_top.map(t => `<tr><td>${esc(t.tissue)}</td><td class="n">${fmt(t.runs)}</td><td class="n">${fmt(t.pass)}</td><td class="n">${fmt(t.bioprojects)}</td></tr>`).join('')}</tbody></table></div></section>
     </div>
     <section style="margin-top:28px"><h2>Quality control</h2><div class="hist">${s.flags.map(f => `<div class="panel flag"><b>${fmt(f.n)}</b>${esc(f.label)}</div>`).join('')}</div></section>
-    <p style="margin-top:24px"><a href="#overview">Back to overview</a></p>`;
+    <p style="margin-top:24px"><a href="#gb-${slug(prod)}">Genome browser</a> · <a href="#overview">Back to overview</a></p>`;
   const grp = (s.groups || []).map(t => t.group).filter(g => g !== 'no label' && g !== 'unmapped');
   const st = (s.sample_types || []).map(t => t.type).filter(t => t !== 'unknown');
   umap(R, { t: tis, g: grp, s: st });
@@ -157,12 +163,92 @@ function umap(R, cats) {
   const ro = new ResizeObserver(draw); ro.observe(cv);
 }
 
+// ---------------------------------------------------------------- genome browser
+let igvLoad = null, gbBrowser = null;
+const loadIgv = () => igvLoad || (igvLoad = new Promise((ok, bad) => {
+  const sc = document.createElement('script'); sc.src = IGV_JS; sc.onload = ok; sc.onerror = () => bad(new Error('igv.js did not load')); document.head.appendChild(sc);
+}));
+
+function browserIndex() {
+  header('Genome browser', 'Average coverage and splice junctions of bulk runs, by species, tissue group and expression cluster. Choose a species.', []);
+  view.innerHTML = `<div class="gbsp">${S.species.filter(s => s.aggregated).map(s => `<a class="panel" href="#gb-${slug(s.prod)}"><i>${esc(s.name)}</i><span>${esc(s.common || '')} · ${fmt(s.qc_pass)} runs</span></a>`).join('')}</div>`;
+}
+
+function profileTrack(base, p, color) {
+  const t = {type: 'merged', name: `${p.name} (${p.n_runs} runs)`, height: 110, order: 10 + p.id, pid: p.id, tracks: []};
+  if (p.coverage) t.tracks.push({type: 'wig', format: 'bigwig', url: base + p.coverage, color, autoscaleGroup: document.getElementById('gbscale')?.checked ? 'cov' : undefined});
+  if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: base + p.junctions, indexURL: base + p.junctions + '.tbi',
+    colorBy: 'strand', thicknessBasedOn: 'numUniqueReads', bounceHeightBasedOn: 'thickness', labelUniqueReadCount: true,
+    labelMultiMappedReadCount: false, minUniquelyMappedReads: Number(document.getElementById('gbmin')?.value || 1)});
+  return t;
+}
+
+async function genomeBrowser(prod) {
+  const s = S.species.find(x => x.prod === prod);
+  if (!s) { browserIndex(); return; }
+  header(`${s.name}: genome browser`, 'Mean coverage (bigWig) and splice junctions (arcs, labelled with depth) per profile, in units of depth per 10 Gbases aligned. Profiles are tissue groups of bulk runs passing QC, split into expression clusters when large, with outlier runs removed.', []);
+  if (!PUBLIC && location.protocol !== 'http:') {
+    view.innerHTML = `<p>The genome browser loads its tracks from Hugging Face and runs on the public site, <a href="https://daklab.org/loganome/#gb-${slug(prod)}">daklab.org/loganome</a>.</p>`;
+    return;
+  }
+  view.innerHTML = `<p class="load" id="prog">Loading browser…</p>`;
+  const base = `${GB}${prod}/`;
+  let man, genes;
+  try { [man] = await Promise.all([getJSON(base + 'manifest.json'), loadIgv()]); }
+  catch (e) { view.innerHTML = `<p>Could not load the browser: ${esc(e.message)}</p>`; return; }
+  const byGroup = {};
+  man.profiles.filter(p => p.coverage).forEach(p => (byGroup[p.tissue_group] = byGroup[p.tissue_group] || []).push(p));
+  const groups = Object.keys(byGroup).sort();
+  const big = man.profiles.filter(p => p.coverage).sort((a, b) => b.n_runs - a.n_runs);
+  const def = []; const seen = new Set();
+  for (const p of big) { if (!seen.has(p.tissue_group)) { def.push(p.id); seen.add(p.tissue_group); } if (def.length >= 4) break; }
+  view.innerHTML = `
+    <div class="ctl gbctl"><label for="gbq">Gene or locus</label><input id="gbq" placeholder="e.g. ACTB or 1:1000000-1100000" aria-label="Gene or locus">
+      <button id="gbgo" type="button">Go</button>
+      <label><input type="checkbox" id="gbscale"> Same coverage scale</label>
+      <label for="gbmin">Min junction depth</label><input id="gbmin" type="number" min="1" value="1" style="width:5em">
+      <a href="#sp-${slug(prod)}">Species summary</a></div>
+    <div class="gbwrap"><aside class="gbpick" aria-label="Profiles">${groups.map(g => `<details ${byGroup[g].some(p => def.includes(p.id)) ? 'open' : ''}><summary>${esc(g)} <span>${byGroup[g].length}</span></summary>
+      ${byGroup[g].map(p => `<label title="${esc(p.name)}"><input type="checkbox" data-id="${p.id}" ${def.includes(p.id) ? 'checked' : ''}> ${esc(p.name.replace(/^[^:]*: /, ''))} <span>${p.n_runs}</span></label>`).join('')}</details>`).join('')}</aside>
+      <div id="igv" class="gbigv"></div></div>
+    <p class="note">${man.profiles.length} profiles from ${fmt(man.profiles.reduce((a, p) => a + p.n_runs, 0))} runs (${fmt(man.profiles.reduce((a, p) => a + p.n_outliers, 0))} outlier runs removed). Data: <a href="https://huggingface.co/datasets/Knowles-Lab/loganome/tree/main/browser/${prod}">Hugging Face</a>.</p>`;
+  const color = id => PAL[id % PAL.length];
+  if (gbBrowser) { igv.removeBrowser(gbBrowser); gbBrowser = null; }
+  gbBrowser = await igv.createBrowser(document.getElementById('igv'), {
+    reference: {id: prod, name: s.name, twoBitURL: base + 'genome.2bit', chromSizesURL: base + 'chrom.sizes'},
+    locus: man.default_locus, showSampleNames: false,
+    tracks: [{name: 'Genes', type: 'annotation', format: 'gtf', url: base + 'genes.gtf.gz', indexURL: base + 'genes.gtf.gz.tbi',
+              displayMode: 'EXPANDED', visibilityWindow: 3000000, height: 120, order: 1, nameField: 'gene_name'},
+             ...def.map(id => profileTrack(base, man.profiles.find(p => p.id === id), color(id)))]});
+  const go = async () => {
+    const q = document.getElementById('gbq').value.trim(); if (!q) return;
+    if (!genes) { try { genes = await getJSON(base + 'genes.json'); } catch (e) { genes = {}; } }
+    const loc = genes[q.toUpperCase()] || genes[q] || q;
+    try { await gbBrowser.search(loc); } catch (e) { document.getElementById('gbq').setCustomValidity('Not found'); document.getElementById('gbq').reportValidity(); }
+  };
+  document.getElementById('gbgo').addEventListener('click', go);
+  document.getElementById('gbq').addEventListener('keydown', e => { document.getElementById('gbq').setCustomValidity(''); if (e.key === 'Enter') go(); });
+  const reload = () => {
+    for (const t of gbBrowser.trackViews.map(v => v.track).filter(t => t.type === 'merged')) gbBrowser.removeTrack(t);
+    for (const cb of view.querySelectorAll('.gbpick input:checked')) { const p = man.profiles.find(x => x.id === Number(cb.dataset.id)); gbBrowser.loadTrack(profileTrack(base, p, color(p.id))); }
+  };
+  view.querySelectorAll('.gbpick input').forEach(cb => cb.addEventListener('change', () => {
+    const p = man.profiles.find(x => x.id === Number(cb.dataset.id));
+    if (cb.checked) gbBrowser.loadTrack(profileTrack(base, p, color(p.id)));
+    else { const t = gbBrowser.trackViews.map(v => v.track).find(t => t.type === 'merged' && t.config?.pid === p.id); if (t) gbBrowser.removeTrack(t); }
+  }));
+  document.getElementById('gbscale').addEventListener('change', reload);
+  document.getElementById('gbmin').addEventListener('change', reload);
+}
+
 function route() {
   const h = location.hash.slice(1);
   if (h.startsWith('sp-')) species(h.slice(3).replace(/-/g, '_'));
+  else if (h.startsWith('gb-')) genomeBrowser(h.slice(3).replace(/-/g, '_'));
+  else if (h === 'browser') browserIndex();
   else { overview(); if (h === 'species' || h === 'about') document.getElementById(h)?.scrollIntoView(); }
 }
 
-getJSON('data/summary.json').then(d => { S = d; route(); window.addEventListener('hashchange', route); })
+getJSON(DATA + 'summary.json').then(d => { S = d; route(); window.addEventListener('hashchange', route); })
   .catch(e => { view.innerHTML = `<p>Could not load data: ${esc(e.message)}</p>`; });
 }
