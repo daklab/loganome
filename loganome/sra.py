@@ -51,30 +51,36 @@ def classify_sql(table: str = "runs") -> str:
 
 
 # Assay types that are submitted as bulk RNA-seq but are not whole-transcriptome bulk libraries,
-# recognized from BioProject title + description. First match wins; order puts specific assays first.
-ASSAY_PATTERNS = [
-    ("targeted panel", r"tempo-?seq|high[- ]throughput transcriptomics|transcriptomic assessment product|\bhttr\b|s1500|"
-                       r"ampliseq|biospyder|targeted rna[- ]seq|targeted (gene )?expression panel"),
-    ("ribosome profiling", r"ribosome (footprint|profil)|ribo-?seq|footprinting"),
-    ("3' end", r"3['’]\s?(end|tag|seq|mrna|rna-seq|-end)|quantseq|tag-?seq|detct|brb-?seq|polyadenylation site|"
-               r"\bpas-?seq|3['’] ends? of fragmented"),
-    ("single-cell", r"single[- ]?cell|single[- ]nucle|\bscrna|\bsnrna|smart-?seq|10x genomics|chromium|drop-?seq|"
-                    r"wafergen|cel-?seq|patch-?seq|individual (neurons|cells)|single (neuron|zebrafish cells)|"
-                    r"cite-?seq|sci-rna|split-?seq"),
-    ("spatial", r"\bspatial transcriptom|visium|slide-?seq|stereo-?seq|merfish"),
-    ("small RNA", r"small rna|\bmirna-?seq|microrna|exosom|extracellular vesicle|pirna|\bsrna-?seq"),
-    ("metatranscriptomics", r"metatranscriptom|microbiome|microbiota|16s rrna"),
-    ("TRAP/RiboTag", r"\btrap-?seq|ribotag|translating ribosome affinity"),
+# recognized from BioProject text. Specific protocol names are matched in the title or description;
+# generic terms only in the title, because descriptions of bulk projects often mention them (for example
+# "NEBNext Single Cell/Low Input" kits, or a companion scRNA-seq experiment). First match wins.
+ASSAY_PATTERNS = [  # (assay, where, regex)
+    ("targeted panel", "any", r"tempo-?seq|high[- ]throughput transcriptomics|transcriptomic assessment product|\bhttr\b|"
+                              r"s1500\+|ampliseq|biospyder"),
+    ("ribosome profiling", "any", r"ribosome (footprint|profil)|ribo-?seq|footprinting"),
+    ("3' end", "any", r"3['’]\s?ends? of (the )?fragmented|quantseq|\btag-?seq|detct|brb-?seq|\bpas-?seq|3['’][- ]?seq\b|"
+                      r"polyadenylation site sequencing"),
+    ("single-cell", "any", r"10x genomics|chromium (single|controller|next gem)|drop-?seq|wafergen|cel-?seq2?\b|sci-rna-seq|"
+                           r"split-?seq|smart-?seq2? of (single|individual)"),
+    ("single-cell", "title", r"single[- ]?cell|single[- ]nucle|\bscrna|\bsnrna|patch-?seq|single (neuron|zebrafish cell)s?\b|"
+                             r"individual (neurons|cells)"),
+    ("3' end", "title", r"3['’]\s?(end|tag|seq|mrna|rna-seq|-end)|alternative polyadenylation"),
+    ("spatial", "title", r"spatial transcriptom|visium|slide-?seq|stereo-?seq|merfish"),
+    ("small RNA", "title", r"small[ _-]rna|\bmirna-?seq|\bmicrorna(s)? (seq|profil)|pirna|\bsrna-?seq|"
+                           r"(exosom(e|al)|extracellular vesicle|\bev)s? (small )?rna|rna (of|from|in) (exosomes|extracellular vesicles)"),
+    ("metatranscriptomics", "title", r"metatranscriptom"),
 ]
+# assays shown as excluded from bulk summaries (TRAP/RiboTag and others capture full-length mRNA and are kept)
+EXCLUDED_ASSAYS = {"targeted panel", "ribosome profiling", "3' end", "single-cell", "spatial", "small RNA",
+                   "metatranscriptomics", "immune repertoire"}
 
 
-def assay_from_text(text: str | None) -> str | None:
-    """Assay hint from free text (BioProject title and description), or None for no match."""
+def assay_from_text(title: str | None, description: str | None = None) -> str | None:
+    """Assay hint from a BioProject title and description, or None if the text suggests nothing else than bulk."""
     import re
-    if not text:
-        return None
-    t = text.lower()
-    for name, pat in ASSAY_PATTERNS:
-        if re.search(pat, t):
+    t = (title or "").lower()
+    a = t + " " + (description or "").lower()
+    for name, where, pat in ASSAY_PATTERNS:
+        if re.search(pat, a if where == "any" else t):
             return name
     return None

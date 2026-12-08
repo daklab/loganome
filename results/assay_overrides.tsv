@@ -1,0 +1,12 @@
+# Manual assay assignments for BioProjects the text rules miss or misclassify; evidence noted.
+bioproject	assay	evidence
+PRJNA623587	single-cell	macaque DRG sensory neuron types; companion of PRJNA694992/PRJNA694961 (single-cell); 5,535 runs at ~4 Mbases
+PRJNA607961	immune repertoire	cattle antibody repertoires; 600 bp spots; ~2 annotated introns per run
+PRJNA1014130	immune repertoire	B cell responses to SIVcpz Env; 560 bp spots, 69 Mbases, ~16 annotated introns per run
+PRJNA304255	targeted panel	bovine eQTL milk composition; 2-3 Mbases per run, ~40 annotated introns
+PRJNA323737	targeted panel	same submitter and design as PRJNA304255; 2 Mbases per run
+PRJNA616429	targeted panel	RNA sequencing of the DGAT1 gene region
+PRJNA552323	targeted panel	rat liver co-culture toxicology; 50 bp single-end, ~250 annotated introns per run at 340 Mbases (TempO-Seq signature)
+PRJNA1043110	targeted panel	HFPO-DA comparison (EPA); 50 bp single-end, ~260 annotated introns per run (TempO-Seq signature)
+PRJNA761715	targeted panel	PFAS toxicology in rat; 50 bp single-end, ~155 annotated introns per run (TempO-Seq signature)
+PRJEB12173	small RNA	zebrafish small RNA from drosha/dgcr8/dicer knockouts

@@ -211,6 +211,36 @@ Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentra
 2. Filter junction tables post hoc (canonical motif + recurrence + length) for novel-junction uses and SpliceAI2 targets.
 3. For a data v2, re-run STAR on short unitigs with artifact limits, e.g. `--outSJfilterIntronMaxVsReadN`, `--alignSJoverhangMin 12`, and `--alignIntronMax` set per species. Also store the source aligner and minimum anchor per junction.
 
+## QC v2 and assay exclusion adopted (2026-12-08)
+
+- **Assay assignment**: `sra.assay_from_text` matches protocol names (TempO-Seq/ETAP, ribosome profiling, DeTCT/QuantSeq/3' pull-down, 10x/Drop-seq/Wafergen) in the BioProject title or description, and generic terms only in the title. Descriptions of bulk projects often mention "NEBNext Single Cell/Low Input", SMART-seq of sorted cells, or a companion scRNA-seq experiment. "exosome"/"microbiome" in titles also caught EV-treated bulk studies, so those patterns were narrowed.
+- `results/assay_overrides.tsv` holds 10 manual assignments with evidence: macaque DRG single-cell, cattle/macaque antibody repertoires, bovine DGAT1 targeted, rat 50 bp TempO-Seq-like projects, zebrafish small RNA. `scripts/v1/assay_hints.py` writes `results/bioproject_assay.tsv`.
+- **Excluded**: 645 projects, 71,573 runs (17%):
+  - single-cell 47,451 (34% would pass);
+  - 3' end 13,330;
+  - targeted 6,958;
+  - ribosome profiling 1,617;
+  - small RNA 1,042;
+  - immune repertoire 866;
+  - metatranscriptomics 195;
+  - spatial 114.
+  - These runs stay in `runs.parquet` with `assay` and `excluded` columns, but are left out of the embedding, tissue counts and portal.
+- **QC v2** in `aggregate.qc_flags`:
+  - abundance aligned ≥ 0.3;
+  - ≥ 1,000 annotated introns with w ≥ 5;
+  - annotated junction density ≥ 0.1 × the species median over bulk runs.
+  - The per-run stats come from `aggregate.annotated_junction_stats` (`runs_annot_junc.parquet`).
+- Applied to existing aggregates with `scripts/v1/update_runs_qc.py` (Slurm array, about 5 min per species). The originals of runs.parquet, tissue_counts and the SpliceAI2 tables are in /scratch/trash/loganome_v1_qc1/.
+- **Result**: bulk runs 339,345, of which 307,862 (90.7%) pass. Lowest: rainbow trout, *M. fascicularis* and baboon at 77%, *M. mulatta* 81%, zebrafish 83%. Flags: low alignment 21,833, few annotated introns 16,887, low annotated density 11,457. Tissue: 519 species–group pairs with ≥50 passing bulk runs. Neighbour agreement median 66% vs 13% (37/38 species; exception CHO).
+- **Junction filter, evaluated on the pilot** (`scripts/pilot/eval_junction_filters.py`, truth = ≥1 unique read in the same library):
+  - unannotated Logan junctions are read-supported 47% (zebrafish) and 32% (fly);
+  - canonical motif & ≤ 50 kb gives 79%/69% precision at 97% recall;
+  - with one annotated end, 91%/90%;
+  - recurrence across v1 runs adds little.
+  - SpliceAI2 targets now keep annotated introns plus unannotated junctions with a strand-consistent canonical motif and length ≤ the species' 99th-percentile annotated protein-coding intron (`spliceai2_targets.filter_novel`, `aggregate.spliceai2_targets`). `n_runs` is stored.
+- Portal rebuilt with bulk assays only, plus a note of the excluded runs by assay. It is a new artifact, because the session's claude.ai account changed (`data/v1/portal_artifact.txt`).
+- Paper: QC section rewritten (assay exclusion, short-unitig artifacts, pilot validation of the junction filter); Fig. 7 has new panels (c pilot read support by length and motif, d excluded assays).
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.

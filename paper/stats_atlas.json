@@ -1,211 +1,250 @@
 {
- "runs": 410918,
- "qc_pass": 332442,
+ "runs_all": 410918,
+ "excluded_by_assay": [
+  {
+   "assay": "single-cell",
+   "runs": 47451,
+   "projects": 423,
+   "would_pass": 0.3364312659374934
+  },
+  {
+   "assay": "3' end",
+   "runs": 13330,
+   "projects": 76,
+   "would_pass": 0.7790697674418605
+  },
+  {
+   "assay": "targeted panel",
+   "runs": 6958,
+   "projects": 20,
+   "would_pass": 0.006754814601897097
+  },
+  {
+   "assay": "ribosome profiling",
+   "runs": 1617,
+   "projects": 52,
+   "would_pass": 0.28014842300556586
+  },
+  {
+   "assay": "small RNA",
+   "runs": 1042,
+   "projects": 62,
+   "would_pass": 0.5316698656429942
+  },
+  {
+   "assay": "immune repertoire",
+   "runs": 866,
+   "projects": 2,
+   "would_pass": 0.0
+  },
+  {
+   "assay": "metatranscriptomics",
+   "runs": 195,
+   "projects": 3,
+   "would_pass": 0.23076923076923078
+  },
+  {
+   "assay": "spatial",
+   "runs": 114,
+   "projects": 7,
+   "would_pass": 0.2982456140350877
+  }
+ ],
+ "excluded_runs": 71573,
+ "excluded_projects": 645,
+ "pass_all_runs": 0.8160849609897839,
+ "runs": 339345,
+ "qc_pass": 307862,
  "flags": {
-  "flag_low_alignment": 50624,
-  "flag_few_junctions": 47243,
-  "flag_low_annotated": 32865,
-  "flag_low_splicing": 4719
+  "flag_low_alignment": 21833,
+  "flag_few_annot_junctions": 16887,
+  "flag_low_annot_density": 11457
  },
  "only_flag": {
-  "flag_low_alignment": 11528,
-  "flag_few_junctions": 14833,
-  "flag_low_annotated": 10255,
-  "flag_low_splicing": 533
+  "flag_low_alignment": 11562,
+  "flag_few_annot_junctions": 5908,
+  "flag_low_annot_density": 2066
  },
- "median_mbases_pass": 3643.0,
- "median_mbases_fail": 96.0,
- "median_frac_aligned_pass": 0.6960046871293171,
- "median_frac_annot_pass": 0.9458977862763599,
- "median_n_junc_w5_pass": 87599.5,
+ "median_mbases_pass": 3971.0,
+ "median_mbases_fail": 341.0,
+ "median_frac_aligned_pass": 0.7000248964281288,
+ "median_frac_annot_pass": 0.9477791474392812,
+ "median_n_annot_w5_pass": 82694.0,
+ "median_frac_long_novel": 0.005044740329715417,
+ "frac_annot_lt_0.5": 0.0458139493747015,
  "frac_pass_by_class": [
   {
    "class": "Amphibian",
-   "qc_pass": 0.8665543128542975
+   "qc_pass": 0.8674582798459564
   },
   {
    "class": "Bird",
-   "qc_pass": 0.9341730038022814
+   "qc_pass": 0.9572831423895254
   },
   {
    "class": "Mammal",
-   "qc_pass": 0.7972361590441113
+   "qc_pass": 0.9114473086163236
   },
   {
    "class": "Ray-finned fish",
-   "qc_pass": 0.7949282770686875
+   "qc_pass": 0.8756778666070331
   }
  ],
  "projects_all_fail": {
-  "projects": 480,
-  "runs": 37655
+  "projects": 379,
+  "runs": 6734
  },
- "failing_runs_in_top10_projects": 0.4299658494316734,
+ "failing_runs_in_top10_projects": 0.3650541562112886,
  "pass_by_species": [
   {
-   "species": "Macaca nemestrina",
-   "n": 1654,
-   "pass": 0.37726723095526
-  },
-  {
-   "species": "Macaca mulatta",
-   "n": 54494,
-   "pass": 0.4709692810217639
+   "species": "Oncorhynchus mykiss",
+   "n": 4385,
+   "pass": 0.7714937286202964
   },
   {
    "species": "Macaca fascicularis",
-   "n": 11480,
-   "pass": 0.7084494773519163
-  },
-  {
-   "species": "Danio rerio",
-   "n": 64595,
-   "pass": 0.7273782800526356
-  },
-  {
-   "species": "Callithrix jacchus",
-   "n": 1154,
-   "pass": 0.7357019064124783
+   "n": 9417,
+   "pass": 0.774875225655729
   },
   {
    "species": "Papio anubis",
-   "n": 2452,
-   "pass": 0.7707993474714518
+   "n": 2447,
+   "pass": 0.7760523089497343
   },
   {
-   "species": "Oncorhynchus mykiss",
-   "n": 4394,
-   "pass": 0.7719617660446063
+   "species": "Callithrix jacchus",
+   "n": 725,
+   "pass": 0.7875862068965517
+  },
+  {
+   "species": "Macaca mulatta",
+   "n": 29090,
+   "pass": 0.8091096596768649
+  },
+  {
+   "species": "Danio rerio",
+   "n": 41941,
+   "pass": 0.8294985813404544
   },
   {
    "species": "Xenopus laevis",
-   "n": 4415,
-   "pass": 0.8432616081540204
-  },
-  {
-   "species": "Rattus norvegicus",
-   "n": 77132,
-   "pass": 0.8552740756106415
+   "n": 4258,
+   "pass": 0.8414748708313763
   },
   {
    "species": "Oryctolagus cuniculus",
-   "n": 3521,
-   "pass": 0.8673672252201079
-  },
-  {
-   "species": "Mesocricetus auratus",
-   "n": 4129,
-   "pass": 0.8713974327924436
+   "n": 3414,
+   "pass": 0.872290568248389
   },
   {
    "species": "Oreochromis niloticus",
-   "n": 1686,
-   "pass": 0.8807829181494662
+   "n": 1680,
+   "pass": 0.8803571428571428
+  },
+  {
+   "species": "Mesocricetus auratus",
+   "n": 4009,
+   "pass": 0.9052132701421801
   },
   {
    "species": "Chlorocebus sabaeus",
-   "n": 1729,
-   "pass": 0.8901098901098901
+   "n": 1676,
+   "pass": 0.9075178997613366
   },
   {
-   "species": "Bos taurus",
-   "n": 34650,
-   "pass": 0.897979797979798
+   "species": "Felis catus",
+   "n": 1293,
+   "pass": 0.91415313225058
+  },
+  {
+   "species": "Xenopus tropicalis",
+   "n": 1974,
+   "pass": 0.9235055724417427
+  },
+  {
+   "species": "Macaca nemestrina",
+   "n": 387,
+   "pass": 0.9250645994832042
+  },
+  {
+   "species": "Rattus norvegicus",
+   "n": 69052,
+   "pass": 0.9263888084342234
+  },
+  {
+   "species": "Ovis aries",
+   "n": 15885,
+   "pass": 0.9282341831916903
+  },
+  {
+   "species": "Canis lupus",
+   "n": 7730,
+   "pass": 0.9311772315653298
   },
   {
    "species": "Micropterus salmoides",
    "n": 1215,
-   "pass": 0.9061728395061729
-  },
-  {
-   "species": "Capra hircus",
-   "n": 5094,
-   "pass": 0.9138201806046329
-  },
-  {
-   "species": "Xenopus tropicalis",
-   "n": 2112,
-   "pass": 0.9152462121212122
-  },
-  {
-   "species": "Felis catus",
-   "n": 1300,
-   "pass": 0.9153846153846154
-  },
-  {
-   "species": "Canis lupus",
-   "n": 8011,
-   "pass": 0.9202346773186868
-  },
-  {
-   "species": "Sus scrofa",
-   "n": 36067,
-   "pass": 0.9214517425901794
-  },
-  {
-   "species": "Gallus gallus",
-   "n": 28119,
-   "pass": 0.9230413599345638
-  },
-  {
-   "species": "Ovis aries",
-   "n": 16020,
-   "pass": 0.9261548064918852
-  },
-  {
-   "species": "Monodelphis domestica",
-   "n": 1305,
-   "pass": 0.946360153256705
+   "pass": 0.9316872427983539
   },
   {
    "species": "Pan troglodytes",
-   "n": 4470,
-   "pass": 0.9474272930648769
+   "n": 4199,
+   "pass": 0.9345082162419623
   },
   {
-   "species": "Equus caballus",
-   "n": 4563,
-   "pass": 0.9511286434363357
+   "species": "Sus scrofa",
+   "n": 33812,
+   "pass": 0.9479474742694901
+  },
+  {
+   "species": "Bos taurus",
+   "n": 31503,
+   "pass": 0.9494968733136526
+  },
+  {
+   "species": "Gallus gallus",
+   "n": 25093,
+   "pass": 0.949786793129558
   },
   {
    "species": "Cavia porcellus",
-   "n": 1035,
-   "pass": 0.9526570048309179
+   "n": 1030,
+   "pass": 0.954368932038835
+  },
+  {
+   "species": "Equus caballus",
+   "n": 4409,
+   "pass": 0.954865048763892
+  },
+  {
+   "species": "Capra hircus",
+   "n": 4932,
+   "pass": 0.9574209245742092
+  },
+  {
+   "species": "Monodelphis domestica",
+   "n": 804,
+   "pass": 0.9589552238805971
   },
   {
    "species": "Cricetulus griseus",
-   "n": 1699,
-   "pass": 0.9552678045909359
-  },
-  {
-   "species": "Mustela putorius",
-   "n": 1232,
-   "pass": 0.9594155844155844
-  },
-  {
-   "species": "Salmo salar",
-   "n": 13571,
-   "pass": 0.9710411907744455
-  },
-  {
-   "species": "Bubalus bubalis",
-   "n": 2657,
-   "pass": 0.9751599548362815
+   "n": 1538,
+   "pass": 0.9687906371911573
   },
   {
    "species": "Nothobranchius furzeri",
-   "n": 1962,
-   "pass": 0.9755351681957186
+   "n": 1922,
+   "pass": 0.9698231009365245
   },
   {
-   "species": "Gasterosteus aculeatus",
-   "n": 2757,
-   "pass": 0.9825897714907508
+   "species": "Salmo salar",
+   "n": 13453,
+   "pass": 0.9745781610049803
   },
   {
-   "species": "Anas platyrhynchos",
-   "n": 2470,
-   "pass": 0.9866396761133603
+   "species": "Mustela putorius",
+   "n": 1034,
+   "pass": 0.9787234042553191
   },
   {
    "species": "Cyprinus carpio",
@@ -213,32 +252,299 @@
    "pass": 0.9867780097425192
   },
   {
-   "species": "Oryzias latipes",
-   "n": 2038,
-   "pass": 0.9916584887144259
+   "species": "Bubalus bubalis",
+   "n": 2629,
+   "pass": 0.9882084442753899
+  },
+  {
+   "species": "Anas platyrhynchos",
+   "n": 2452,
+   "pass": 0.9885807504078303
+  },
+  {
+   "species": "Gasterosteus aculeatus",
+   "n": 2295,
+   "pass": 0.9908496732026144
   },
   {
    "species": "Meleagris gallopavo",
    "n": 1446,
-   "pass": 0.991701244813278
+   "pass": 0.9923928077455049
+  },
+  {
+   "species": "Oryzias latipes",
+   "n": 1996,
+   "pass": 0.9929859719438878
   },
   {
    "species": "Taeniopygia guttata",
-   "n": 1629,
-   "pass": 0.9957028852056476
+   "n": 1559,
+   "pass": 0.9961513790891597
   },
   {
    "species": "Dicentrarchus labrax",
    "n": 1224,
-   "pass": 0.9959150326797386
+   "pass": 0.9967320261437909
   }
  ],
- "spearman_mbases_njunc": 0.9059275269531136,
+ "spearman_mbases_njunc": 0.8177589195733719,
+ "pilot_unannotated_support": [
+  {
+   "species": "D. rerio",
+   "read": 0.4704712402874645
+  },
+  {
+   "species": "D. melanogaster",
+   "read": 0.3158583479293753
+  }
+ ],
+ "pilot_filter": [
+  {
+   "species": "drer",
+   "filter": "none",
+   "novel_kept": 113127,
+   "precision": 0.47,
+   "recall": 1.0,
+   "weight_kept": 1.0
+  },
+  {
+   "species": "drer",
+   "filter": "canonical",
+   "novel_kept": 85234,
+   "precision": 0.611,
+   "recall": 0.978,
+   "weight_kept": 0.849
+  },
+  {
+   "species": "drer",
+   "filter": "length <= 50 kb",
+   "novel_kept": 85344,
+   "precision": 0.615,
+   "recall": 0.987,
+   "weight_kept": 0.713
+  },
+  {
+   "species": "drer",
+   "filter": "canonical & length <= 50 kb",
+   "novel_kept": 64936,
+   "precision": 0.791,
+   "recall": 0.966,
+   "weight_kept": 0.642
+  },
+  {
+   "species": "drer",
+   "filter": "n_seq >= 2",
+   "novel_kept": 6327,
+   "precision": 0.72,
+   "recall": 0.086,
+   "weight_kept": 0.612
+  },
+  {
+   "species": "drer",
+   "filter": "w >= 5",
+   "novel_kept": 36993,
+   "precision": 0.581,
+   "recall": 0.404,
+   "weight_kept": 0.939
+  },
+  {
+   "species": "drer",
+   "filter": "canonical & length <= 50 kb & w >= 5",
+   "novel_kept": 24254,
+   "precision": 0.846,
+   "recall": 0.385,
+   "weight_kept": 0.608
+  },
+  {
+   "species": "drer",
+   "filter": "one known site",
+   "novel_kept": 29199,
+   "precision": 0.838,
+   "recall": 0.46,
+   "weight_kept": 0.173
+  },
+  {
+   "species": "drer",
+   "filter": "one known site & canonical",
+   "novel_kept": 28022,
+   "precision": 0.873,
+   "recall": 0.46,
+   "weight_kept": 0.168
+  },
+  {
+   "species": "drer",
+   "filter": "one known site & canonical & length <= 50 kb",
+   "novel_kept": 26436,
+   "precision": 0.912,
+   "recall": 0.453,
+   "weight_kept": 0.148
+  },
+  {
+   "species": "drer",
+   "filter": "[oracle] minimap2 source",
+   "novel_kept": 31847,
+   "precision": 0.637,
+   "recall": 0.381,
+   "weight_kept": 0.085
+  },
+  {
+   "species": "drer",
+   "filter": "[oracle] anchor >= 20",
+   "novel_kept": 68274,
+   "precision": 0.65,
+   "recall": 0.833,
+   "weight_kept": 0.445
+  },
+  {
+   "species": "drer",
+   "filter": "v1 runs >= 3 (zebrafish)",
+   "novel_kept": 102838,
+   "precision": 0.512,
+   "recall": 0.99,
+   "weight_kept": 0.988
+  },
+  {
+   "species": "drer",
+   "filter": "canonical & length <= 50 kb & v1 runs >= 3 (zebrafish)",
+   "novel_kept": 63243,
+   "precision": 0.806,
+   "recall": 0.958,
+   "weight_kept": 0.64
+  },
+  {
+   "species": "drer",
+   "filter": "v1 runs >= 10 (zebrafish)",
+   "novel_kept": 96729,
+   "precision": 0.539,
+   "recall": 0.979,
+   "weight_kept": 0.977
+  },
+  {
+   "species": "drer",
+   "filter": "canonical & length <= 50 kb & v1 runs >= 10 (zebrafish)",
+   "novel_kept": 61798,
+   "precision": 0.816,
+   "recall": 0.947,
+   "weight_kept": 0.638
+  },
+  {
+   "species": "drer",
+   "filter": "v1 runs >= 30 (zebrafish)",
+   "novel_kept": 89982,
+   "precision": 0.569,
+   "recall": 0.962,
+   "weight_kept": 0.955
+  },
+  {
+   "species": "drer",
+   "filter": "canonical & length <= 50 kb & v1 runs >= 30 (zebrafish)",
+   "novel_kept": 59863,
+   "precision": 0.828,
+   "recall": 0.931,
+   "weight_kept": 0.634
+  },
+  {
+   "species": "dmel",
+   "filter": "none",
+   "novel_kept": 49671,
+   "precision": 0.316,
+   "recall": 1.0,
+   "weight_kept": 1.0
+  },
+  {
+   "species": "dmel",
+   "filter": "canonical",
+   "novel_kept": 43241,
+   "precision": 0.355,
+   "recall": 0.979,
+   "weight_kept": 0.931
+  },
+  {
+   "species": "dmel",
+   "filter": "length <= 50 kb",
+   "novel_kept": 26097,
+   "precision": 0.595,
+   "recall": 0.99,
+   "weight_kept": 0.3
+  },
+  {
+   "species": "dmel",
+   "filter": "canonical & length <= 50 kb",
+   "novel_kept": 22213,
+   "precision": 0.685,
+   "recall": 0.969,
+   "weight_kept": 0.27
+  },
+  {
+   "species": "dmel",
+   "filter": "n_seq >= 2",
+   "novel_kept": 2268,
+   "precision": 0.256,
+   "recall": 0.037,
+   "weight_kept": 0.551
+  },
+  {
+   "species": "dmel",
+   "filter": "w >= 5",
+   "novel_kept": 11763,
+   "precision": 0.253,
+   "recall": 0.189,
+   "weight_kept": 0.938
+  },
+  {
+   "species": "dmel",
+   "filter": "canonical & length <= 50 kb & w >= 5",
+   "novel_kept": 4565,
+   "precision": 0.596,
+   "recall": 0.174,
+   "weight_kept": 0.24
+  },
+  {
+   "species": "dmel",
+   "filter": "one known site",
+   "novel_kept": 14594,
+   "precision": 0.77,
+   "recall": 0.716,
+   "weight_kept": 0.102
+  },
+  {
+   "species": "dmel",
+   "filter": "one known site & canonical",
+   "novel_kept": 14050,
+   "precision": 0.799,
+   "recall": 0.716,
+   "weight_kept": 0.1
+  },
+  {
+   "species": "dmel",
+   "filter": "one known site & canonical & length <= 50 kb",
+   "novel_kept": 12354,
+   "precision": 0.901,
+   "recall": 0.709,
+   "weight_kept": 0.061
+  },
+  {
+   "species": "dmel",
+   "filter": "[oracle] minimap2 source",
+   "novel_kept": 1772,
+   "precision": 0.639,
+   "recall": 0.072,
+   "weight_kept": 0.008
+  },
+  {
+   "species": "dmel",
+   "filter": "[oracle] anchor >= 20",
+   "novel_kept": 15399,
+   "precision": 0.756,
+   "recall": 0.742,
+   "weight_kept": 0.068
+  }
+ ],
  "tissue": {
   "labels": 9826,
-  "runs_labelled": 346222,
-  "runs_mapped": 337408,
-  "runs_grouped": 331214,
+  "runs_labelled": 286650,
+  "runs_mapped": 278206,
+  "runs_grouped": 272902,
   "labels_by_method": [
    {
     "method": "cell line rule",
@@ -265,39 +571,39 @@
   "sample_type_runs": [
    {
     "sample_type": "tissue",
-    "len": 275904
+    "len": 229730
    },
    {
     "sample_type": "unknown",
-    "len": 64696
+    "len": 52695
    },
    {
     "sample_type": "cells",
-    "len": 36131
+    "len": 27343
    },
    {
     "sample_type": "whole organism",
-    "len": 24257
+    "len": 20483
    },
    {
     "sample_type": "cell line",
-    "len": 5249
-   },
-   {
-    "sample_type": "stem cell-derived",
-    "len": 2370
+    "len": 4949
    },
    {
     "sample_type": "organoid",
-    "len": 2311
+    "len": 2292
+   },
+   {
+    "sample_type": "stem cell-derived",
+    "len": 1853
    }
   ],
   "groups": 56,
-  "species_group_pairs_ge50": 537,
+  "species_group_pairs_ge50": 519,
   "groups_ge10_species_ge50": [
    {
     "tissue_group": "brain",
-    "len": 34
+    "len": 33
    },
    {
     "tissue_group": "liver",
@@ -305,26 +611,22 @@
    },
    {
     "tissue_group": "skin",
-    "len": 22
-   },
-   {
-    "tissue_group": "intestine",
-    "len": 20
+    "len": 21
    },
    {
     "tissue_group": "blood",
     "len": 20
    },
    {
+    "tissue_group": "intestine",
+    "len": 19
+   },
+   {
     "tissue_group": "embryo",
-    "len": 18
+    "len": 17
    },
    {
     "tissue_group": "spleen",
-    "len": 18
-   },
-   {
-    "tissue_group": "hematopoietic cells",
     "len": 17
    },
    {
@@ -336,12 +638,8 @@
     "len": 16
    },
    {
-    "tissue_group": "muscle",
-    "len": 15
-   },
-   {
-    "tissue_group": "skeletal muscle",
-    "len": 15
+    "tissue_group": "hematopoietic cells",
+    "len": 16
    },
    {
     "tissue_group": "adipose tissue",
@@ -352,31 +650,35 @@
     "len": 15
    },
    {
+    "tissue_group": "skeletal muscle",
+    "len": 15
+   },
+   {
+    "tissue_group": "muscle",
+    "len": 15
+   },
+   {
     "tissue_group": "lung",
     "len": 14
-   },
-   {
-    "tissue_group": "other cells",
-    "len": 13
-   },
-   {
-    "tissue_group": "testis",
-    "len": 13
-   },
-   {
-    "tissue_group": "stem cells",
-    "len": 12
    },
    {
     "tissue_group": "digestive tract",
     "len": 12
    },
    {
-    "tissue_group": "ovary",
+    "tissue_group": "other cells",
     "len": 12
    },
    {
-    "tissue_group": "germ cells",
+    "tissue_group": "stem cells",
+    "len": 12
+   },
+   {
+    "tissue_group": "testis",
+    "len": 12
+   },
+   {
+    "tissue_group": "ovary",
     "len": 11
    },
    {
@@ -384,315 +686,315 @@
     "len": 10
    }
   ],
-  "term_pairs_ge50": 798
+  "term_pairs_ge50": 759
  },
  "agreement": {
   "species": 38,
-  "median_observed": 0.6392292758142546,
-  "median_permuted": 0.12816563585676652,
+  "median_observed": 0.6551562995686908,
+  "median_permuted": 0.12690028321152858,
   "per_species": [
    {
     "species": "Monodelphis domestica",
     "class": "Mammal",
-    "observed": 0.23433650061659894,
-    "permuted": 0.24825685352680696,
-    "runs": 433,
+    "observed": 0.25062934682027543,
+    "permuted": 0.07207201592420587,
+    "runs": 429,
     "order": 0
    },
    {
     "species": "Macaca nemestrina",
     "class": "Mammal",
-    "observed": 0.24943552752666054,
-    "permuted": 0.5195861615344929,
-    "runs": 182,
+    "observed": 0.2912528798896496,
+    "permuted": 0.2688280163177041,
+    "runs": 193,
     "order": 1
    },
    {
     "species": "Bubalus bubalis",
     "class": "Mammal",
-    "observed": 0.34899692918848757,
-    "permuted": 0.0661652473026706,
-    "runs": 420,
+    "observed": 0.34572306475535797,
+    "permuted": 0.06842169879113623,
+    "runs": 416,
     "order": 2
-   },
-   {
-    "species": "Callithrix jacchus",
-    "class": "Mammal",
-    "observed": 0.47708590711221266,
-    "permuted": 0.12846141993568894,
-    "runs": 561,
-    "order": 3
-   },
-   {
-    "species": "Felis catus",
-    "class": "Mammal",
-    "observed": 0.48642616076283274,
-    "permuted": 0.07074787170404655,
-    "runs": 970,
-    "order": 4
    },
    {
     "species": "Canis lupus",
     "class": "Mammal",
-    "observed": 0.4914633091707285,
-    "permuted": 0.040345780315744366,
-    "runs": 5063,
+    "observed": 0.488012637452339,
+    "permuted": 0.04426022904434991,
+    "runs": 5027,
+    "order": 3
+   },
+   {
+    "species": "Oryzias latipes",
+    "class": "Ray-finned fish",
+    "observed": 0.49010301054611394,
+    "permuted": 0.14982948441243604,
+    "runs": 1076,
+    "order": 4
+   },
+   {
+    "species": "Felis catus",
+    "class": "Mammal",
+    "observed": 0.4982576714103078,
+    "permuted": 0.07515646322700167,
+    "runs": 986,
     "order": 5
    },
    {
     "species": "Papio anubis",
     "class": "Mammal",
-    "observed": 0.5101276500113783,
-    "permuted": 0.08097407053513377,
-    "runs": 884,
+    "observed": 0.5025914730098247,
+    "permuted": 0.0758787421729879,
+    "runs": 875,
     "order": 6
    },
    {
-    "species": "Oryzias latipes",
-    "class": "Ray-finned fish",
-    "observed": 0.5155285551294453,
-    "permuted": 0.1314069365771902,
-    "runs": 1094,
+    "species": "Callithrix jacchus",
+    "class": "Mammal",
+    "observed": 0.5256529164985878,
+    "permuted": 0.1445289539704315,
+    "runs": 407,
     "order": 7
    },
    {
     "species": "Chlorocebus sabaeus",
     "class": "Mammal",
-    "observed": 0.5425049393092686,
-    "permuted": 0.18698612537766945,
-    "runs": 854,
+    "observed": 0.5295965404046512,
+    "permuted": 0.21799503451585983,
+    "runs": 836,
     "order": 8
    },
    {
     "species": "Oryctolagus cuniculus",
     "class": "Mammal",
-    "observed": 0.5582299538978772,
-    "permuted": 0.04901316787322846,
-    "runs": 2205,
+    "observed": 0.5450468194216366,
+    "permuted": 0.05392344559601902,
+    "runs": 2153,
     "order": 9
    },
    {
-    "species": "Danio rerio",
+    "species": "Dicentrarchus labrax",
     "class": "Ray-finned fish",
-    "observed": 0.57382730063326,
-    "permuted": 0.13575678521301002,
-    "runs": 29494,
+    "observed": 0.5599338452218363,
+    "permuted": 0.30084058527556484,
+    "runs": 311,
     "order": 10
    },
    {
     "species": "Meleagris gallopavo",
     "class": "Bird",
-    "observed": 0.5915544407654664,
-    "permuted": 0.1278698517778441,
-    "runs": 527,
+    "observed": 0.567091397378638,
+    "permuted": 0.14293526173705326,
+    "runs": 601,
     "order": 11
    },
    {
     "species": "Macaca mulatta",
     "class": "Mammal",
-    "observed": 0.6076863565978342,
-    "permuted": 0.23210460190291288,
-    "runs": 14544,
+    "observed": 0.5934417966159204,
+    "permuted": 0.2564207925964865,
+    "runs": 13507,
     "order": 12
-   },
-   {
-    "species": "Equus caballus",
-    "class": "Mammal",
-    "observed": 0.6078898671814547,
-    "permuted": 0.11472931867378448,
-    "runs": 2648,
-    "order": 13
-   },
-   {
-    "species": "Cavia porcellus",
-    "class": "Mammal",
-    "observed": 0.6091362063446085,
-    "permuted": 0.06704202800489946,
-    "runs": 913,
-    "order": 14
    },
    {
     "species": "Bos taurus",
     "class": "Mammal",
-    "observed": 0.6115788672421254,
-    "permuted": 0.06503709564547294,
-    "runs": 20829,
-    "order": 15
+    "observed": 0.6039134961595181,
+    "permuted": 0.06603477334716153,
+    "runs": 20270,
+    "order": 13
    },
    {
-    "species": "Dicentrarchus labrax",
+    "species": "Danio rerio",
     "class": "Ray-finned fish",
-    "observed": 0.6201251377023689,
-    "permuted": 0.3046453525760405,
-    "runs": 288,
-    "order": 16
+    "observed": 0.6079852587908123,
+    "permuted": 0.16212719195021327,
+    "runs": 23681,
+    "order": 14
    },
    {
     "species": "Pan troglodytes",
     "class": "Mammal",
-    "observed": 0.6326234477600379,
-    "permuted": 0.41203303023142207,
-    "runs": 2500,
-    "order": 17
+    "observed": 0.6231152702578275,
+    "permuted": 0.4362806037159667,
+    "runs": 2259,
+    "order": 15
    },
    {
-    "species": "Sus scrofa",
+    "species": "Equus caballus",
     "class": "Mammal",
-    "observed": 0.6369206366793654,
-    "permuted": 0.05736962896770942,
-    "runs": 20577,
-    "order": 18
-   },
-   {
-    "species": "Mustela putorius",
-    "class": "Mammal",
-    "observed": 0.6415379149491439,
-    "permuted": 0.2157608311678692,
-    "runs": 693,
-    "order": 19
+    "observed": 0.6252438678779162,
+    "permuted": 0.11080824407800274,
+    "runs": 2630,
+    "order": 16
    },
    {
     "species": "Ovis aries",
     "class": "Mammal",
-    "observed": 0.6472858861792742,
-    "permuted": 0.06155788808866523,
-    "runs": 8895,
-    "order": 20
+    "observed": 0.6475489883209179,
+    "permuted": 0.06359910091928911,
+    "runs": 8777,
+    "order": 17
    },
    {
-    "species": "Oreochromis niloticus",
-    "class": "Ray-finned fish",
-    "observed": 0.6592434211346169,
-    "permuted": 0.09706819529733493,
-    "runs": 1288,
-    "order": 21
-   },
-   {
-    "species": "Macaca fascicularis",
+    "species": "Cavia porcellus",
     "class": "Mammal",
-    "observed": 0.6634131611975371,
-    "permuted": 0.12511045903532736,
-    "runs": 5586,
-    "order": 22
-   },
-   {
-    "species": "Gallus gallus",
-    "class": "Bird",
-    "observed": 0.6648956355425457,
-    "permuted": 0.06265227670879252,
-    "runs": 14871,
-    "order": 23
+    "observed": 0.6491421985240116,
+    "permuted": 0.07062703015234868,
+    "runs": 901,
+    "order": 18
    },
    {
     "species": "Capra hircus",
     "class": "Mammal",
-    "observed": 0.6707287446812389,
-    "permuted": 0.06836618047738248,
-    "runs": 3829,
-    "order": 24
+    "observed": 0.6611704006133701,
+    "permuted": 0.06702561226018044,
+    "runs": 3929,
+    "order": 19
    },
    {
     "species": "Cyprinus carpio",
     "class": "Ray-finned fish",
-    "observed": 0.6715658567172738,
-    "permuted": 0.07747342817779951,
+    "observed": 0.6616193906306084,
+    "permuted": 0.07797050361267559,
     "runs": 1156,
-    "order": 25
+    "order": 20
+   },
+   {
+    "species": "Sus scrofa",
+    "class": "Mammal",
+    "observed": 0.6641472933358085,
+    "permuted": 0.05712767559338644,
+    "runs": 19502,
+    "order": 21
+   },
+   {
+    "species": "Gallus gallus",
+    "class": "Bird",
+    "observed": 0.6686378261217018,
+    "permuted": 0.0640522763307716,
+    "runs": 14585,
+    "order": 22
+   },
+   {
+    "species": "Oreochromis niloticus",
+    "class": "Ray-finned fish",
+    "observed": 0.6692844421643616,
+    "permuted": 0.10060132769108796,
+    "runs": 1283,
+    "order": 23
+   },
+   {
+    "species": "Macaca fascicularis",
+    "class": "Mammal",
+    "observed": 0.6789620243713175,
+    "permuted": 0.10807395331265478,
+    "runs": 5314,
+    "order": 24
    },
    {
     "species": "Xenopus laevis",
     "class": "Amphibian",
-    "observed": 0.6792538502224432,
-    "permuted": 0.4660609169180958,
-    "runs": 2611,
+    "observed": 0.693237661460273,
+    "permuted": 0.5076033204255199,
+    "runs": 2529,
+    "order": 25
+   },
+   {
+    "species": "Rattus norvegicus",
+    "class": "Mammal",
+    "observed": 0.7010688857789037,
+    "permuted": 0.11647039056930693,
+    "runs": 46098,
     "order": 26
    },
    {
     "species": "Taeniopygia guttata",
     "class": "Bird",
-    "observed": 0.6801867362614328,
-    "permuted": 0.5427106249949949,
-    "runs": 727,
+    "observed": 0.7057873219527999,
+    "permuted": 0.5286232055543583,
+    "runs": 634,
     "order": 27
-   },
-   {
-    "species": "Rattus norvegicus",
-    "class": "Mammal",
-    "observed": 0.6855107284609914,
-    "permuted": 0.11463353339994611,
-    "runs": 47511,
-    "order": 28
    },
    {
     "species": "Anas platyrhynchos",
     "class": "Bird",
-    "observed": 0.7049704824201337,
-    "permuted": 0.0887181376804702,
-    "runs": 1604,
-    "order": 29
-   },
-   {
-    "species": "Salmo salar",
-    "class": "Ray-finned fish",
-    "observed": 0.7243875874319166,
-    "permuted": 0.23130909745027542,
-    "runs": 3786,
-    "order": 30
+    "observed": 0.7063685790303791,
+    "permuted": 0.0825171387224617,
+    "runs": 1591,
+    "order": 28
    },
    {
     "species": "Oncorhynchus mykiss",
     "class": "Ray-finned fish",
-    "observed": 0.7497344719876704,
-    "permuted": 0.1248745079047559,
-    "runs": 2191,
-    "order": 31
+    "observed": 0.735094230731828,
+    "permuted": 0.12146366007642587,
+    "runs": 2161,
+    "order": 29
    },
    {
     "species": "Gasterosteus aculeatus",
     "class": "Ray-finned fish",
-    "observed": 0.7520283498596532,
-    "permuted": 0.2166939936759558,
-    "runs": 1493,
+    "observed": 0.7499321112020337,
+    "permuted": 0.2507257024653965,
+    "runs": 1369,
+    "order": 30
+   },
+   {
+    "species": "Salmo salar",
+    "class": "Ray-finned fish",
+    "observed": 0.7535361764366871,
+    "permuted": 0.22682474123452115,
+    "runs": 3731,
+    "order": 31
+   },
+   {
+    "species": "Mustela putorius",
+    "class": "Mammal",
+    "observed": 0.7882965883323027,
+    "permuted": 0.3061244937770247,
+    "runs": 560,
     "order": 32
    },
    {
     "species": "Cricetulus griseus",
     "class": "Mammal",
-    "observed": 0.7920499967633261,
-    "permuted": 0.8093847369525912,
-    "runs": 861,
+    "observed": 0.8009589631593615,
+    "permuted": 0.8106106092758836,
+    "runs": 674,
     "order": 33
-   },
-   {
-    "species": "Xenopus tropicalis",
-    "class": "Amphibian",
-    "observed": 0.794137876680159,
-    "permuted": 0.42416919534749675,
-    "runs": 1537,
-    "order": 34
    },
    {
     "species": "Mesocricetus auratus",
     "class": "Mammal",
-    "observed": 0.8018107179901438,
-    "permuted": 0.1647480399010367,
-    "runs": 2483,
+    "observed": 0.8059524335336811,
+    "permuted": 0.17080908664511454,
+    "runs": 2474,
+    "order": 34
+   },
+   {
+    "species": "Xenopus tropicalis",
+    "class": "Amphibian",
+    "observed": 0.8094648453560723,
+    "permuted": 0.39709382337468185,
+    "runs": 1459,
     "order": 35
    },
    {
     "species": "Micropterus salmoides",
     "class": "Ray-finned fish",
-    "observed": 0.8198437353007644,
-    "permuted": 0.35286869852195746,
-    "runs": 968,
+    "observed": 0.8238223097849142,
+    "permuted": 0.3464891110263335,
+    "runs": 941,
     "order": 36
    },
    {
     "species": "Nothobranchius furzeri",
     "class": "Ray-finned fish",
-    "observed": 0.8660868307572256,
-    "permuted": 0.13388648175292653,
-    "runs": 1653,
+    "observed": 0.8562319973900889,
+    "permuted": 0.13233690634663128,
+    "runs": 1617,
     "order": 37
    }
   ]

@@ -30,7 +30,7 @@ function overview() {
   const runs = sp.reduce((a, s) => a + s.runs, 0), pass = sp.reduce((a, s) => a + (s.qc_pass || 0), 0);
   const agg = sp.filter(s => s.aggregated);
   header('Loganome: public RNA-seq across vertebrates',
-    `Bulk RNA-seq runs of ${sp.length} vertebrate species, aligned from Logan unitigs. Species with summaries so far: ${agg.length} of ${sp.length}.`,
+    `Bulk RNA-seq runs of ${sp.length} vertebrate species, aligned from Logan unitigs. ${exclNote(S.excluded)}`,
     [[fmt(runs), 'runs'], [sp.length, 'species'], [fmt(S.bioprojects), 'BioProjects'], [agg.length ? pct(pass, agg.reduce((a, s) => a + s.runs, 0)) : '–', 'pass QC (summarised species)']]);
   const max = Math.max(...sp.map(s => s.runs));
   const bars = sp.map(s => {
@@ -70,14 +70,20 @@ function heat(agg) {
     <p class="note">Shading is log scale. Runs without a label or with a label that did not map to a group are not shown.</p></section>`;
 }
 
+function exclNote(ex) {
+  const n = (ex || []).reduce((a, e) => a + e.runs, 0);
+  if (!n) return '';
+  return `Not shown: ${fmt(n)} runs from projects of other assays submitted as RNA-seq (${ex.map(e => `${e.assay} ${fmt(e.runs)}`).join(', ')}).`;
+}
+
 function about() {
-  return `<section id="about" style="margin-top:32px"><h2>About</h2><p style="max-width:75ch">Each run's Logan unitigs were aligned to its species' Ensembl genome without annotation (minimap2 for unitigs of at least 100 bp, STAR for shorter ones). Junction weights are summed k-mer abundance. Expression for the embedding is the per-gene sum of junction weights (log CPM, 2,000 most variable genes, PCA then UMAP), computed on runs passing QC. QC flags: under 30% of abundance aligned, under 1,000 junctions of weight at least 5, under 50% of junction weight at annotated introns, or junction density under a tenth of the species median.</p></section>`;
+  return `<section id="about" style="margin-top:32px"><h2>About</h2><p style="max-width:75ch">Each run's Logan unitigs were aligned to its species' Ensembl genome without annotation (minimap2 for unitigs of at least 100 bp, STAR for shorter ones). Junction weights are summed k-mer abundance. Expression for the embedding is the per-gene sum of junction weights (log CPM, 2,000 most variable genes, PCA then UMAP), computed on runs passing QC. QC flags: under 30% of abundance-weighted sequence aligned, under 1,000 annotated introns detected with weight at least 5, or annotated junction weight per aligned base under a tenth of the species median. Junction counts and the annotated fraction are not used, because annotation-free alignment of short unitigs produces spurious junctions. Runs from BioProjects whose title or description identifies another assay (single-cell, 3′-end, targeted panels, ribosome profiling, spatial, small RNA, metatranscriptomics, immune repertoires), or that were assigned manually, are excluded from all summaries.</p></section>`;
 }
 
 async function species(prod) {
   const s = S.species.find(x => x.prod === prod);
   if (!s) { overview(); return; }
-  header(s.name, `${s.common || ''}${s.common ? ' · ' : ''}${s.assembly}. ${s.aggregated ? '' : 'Summaries for this species are still being computed.'}`,
+  header(s.name, `${s.common || ''}${s.common ? ' · ' : ''}${s.assembly}. ${s.aggregated ? exclNote(s.excluded) : 'Summaries for this species are still being computed.'}`,
     [[fmt(s.runs), 'runs'], [s.aggregated ? pct(s.qc_pass, s.runs) : '–', 'pass QC'], [fmt(s.bioprojects), 'BioProjects'], [s.aggregated ? fmt(s.tissues_labelled) : '–', 'tissue labels']]);
   if (!s.aggregated) { view.innerHTML = `<p><a href="#overview">Back to overview</a></p>${about()}`; return; }
   view.innerHTML = `<p class="load" id="prog">Loading runs…</p>`;
@@ -87,7 +93,7 @@ async function species(prod) {
   view.innerHTML = `
     <div class="row two">
       <section><h2>Expression map</h2>
-        <div class="ctl"><label for="col">Colour by</label><select id="col"><option value="g">Tissue group</option><option value="t">Tissue label</option><option value="s">Sample type</option><option value="p">BioProject</option><option value="a">Fraction aligned</option><option value="j">Junctions (weight ≥ 5)</option></select>
+        <div class="ctl"><label for="col">Colour by</label><select id="col"><option value="g">Tissue group</option><option value="t">Tissue label</option><option value="s">Sample type</option><option value="p">BioProject</option><option value="a">Fraction aligned</option><option value="j">Annotated introns (weight ≥ 5)</option></select>
           <input id="q" placeholder="Find run or tissue" aria-label="Find run or tissue"></div>
         <div class="umap"><canvas id="cv"></canvas><div class="tip" id="tip"></div></div>
         <div class="legend" id="leg"></div>

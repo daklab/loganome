@@ -1,7 +1,9 @@
 """Aggregate one species' v1 batch outputs into data/v1/agg/<prod>/.
 
-Outputs: junctions_pooled.parquet, gene_sums.parquet, runs.parquet (metadata + QC + flags + UMAP),
-spliceai2_sites.parquet, spliceai2_junctions.parquet, figwig_index.parquet, tissue_counts.parquet.
+Outputs: junctions_pooled.parquet, gene_sums.parquet, runs_annot_junc.parquet, runs.parquet (metadata + QC +
+assay + flags + UMAP), spliceai2_sites.parquet, spliceai2_junctions.parquet, figwig_index.parquet, tissue_counts.parquet.
+Assay assignments per BioProject come from results/bioproject_assay.tsv (scripts/v1/assay_hints.py); runs of
+excluded assays (single-cell, 3' end, targeted panels, ...) are kept but flagged and left out of the embedding.
 usage: aggregate_species.py <prod> [<tmp_dir>]
 """
 import os
@@ -12,7 +14,7 @@ from pathlib import Path
 import polars as pl
 
 from loganome import aggregate as A
-from loganome import spliceai2_targets as T
+from loganome import junction_qc as J
 
 prod = sys.argv[1]
 D = Path("data/v1")
@@ -36,12 +38,9 @@ exons = pl.read_parquet(D / "ref" / prod / "exons.parquet")
 annot = A.gene_junction_sums(con, jfiles, exons, out / "gene_sums.parquet")
 print(f"gene sums {time.time() - t0:.0f}s", flush=True)
 
-# SpliceAI2-style targets from pooled junction weights (gene-max threshold left to the user; gmax stored)
-pooled = pl.read_parquet(out / "junctions_pooled.parquet").select("chrom", "start", "end", pl.col("w").alias("count"))
-spans, ends = T.gene_tables(exons)
-sites, junc = T.usage_targets(T.assign_genes(pooled, spans, ends), min_gene_max=0)
-sites.write_parquet(out / "spliceai2_sites.parquet")
-junc.write_parquet(out / "spliceai2_junctions.parquet")
+introns = J.annotated_introns(exons)
+annot_j = A.annotated_junction_stats(con, jfiles, introns, out / "runs_annot_junc.parquet")
+A.spliceai2_targets(con, out / "junctions_pooled.parquet", exons, introns, str(D / "ref" / prod / "genome.fa"), out)
 
 # per-run table: QC from batches, annotation stats, metadata, flags
 qc = pl.concat([pl.read_parquet(b / "qc.parquet").with_columns(pl.lit(b.name).alias("batch")) for b in bdirs],
@@ -51,19 +50,20 @@ pl.DataFrame({"acc": qc["acc"], "figwig": [str(D / "out" / prod / b / "coverage.
 meta = pl.read_parquet("results/loganome_v1_runs.parquet").select(
     "acc", "organism", "bioproject", "sra_study", "biosample", "tissue", "cell_type", "dev_stage", "source_name",
     "librarylayout", "libraryselection", "instrument", "mbases", "avgspotlen", "releasedate")
-runs = qc.join(annot, on="acc", how="left").join(meta, on="acc", how="left")
+runs = qc.join(annot, on="acc", how="left").join(annot_j, on="acc", how="left").join(meta, on="acc", how="left")
 runs = runs.with_columns(A.tissue_label(runs).alias("tissue_label"))
+runs = A.add_assay(runs, pl.read_csv("results/bioproject_assay.tsv", separator="\t", infer_schema=False))
 runs = A.qc_flags(runs)
 
-# expression embedding on QC-pass runs (needs enough runs)
-passing = runs.filter(pl.col("qc_pass"))["acc"].to_list()
+# expression embedding on QC-pass runs of bulk assays (needs enough runs)
+passing = runs.filter(pl.col("qc_pass") & ~pl.col("excluded"))["acc"].to_list()
 if len(passing) >= 50:
     emb = A.expression_embedding(con, out / "gene_sums.parquet", passing)
     runs = runs.join(emb, on="acc", how="left")
 print(f"embedding {time.time() - t0:.0f}s", flush=True)
 runs.write_parquet(out / "runs.parquet")
 
-(runs.group_by("tissue_label").agg(pl.len().alias("runs"), pl.col("qc_pass").sum().alias("runs_qc_pass"),
+(runs.filter(~pl.col("excluded")).group_by("tissue_label").agg(pl.len().alias("runs"), pl.col("qc_pass").sum().alias("runs_qc_pass"),
                                    pl.col("bioproject").n_unique().alias("bioprojects"))
      .sort("runs", descending=True).write_parquet(out / "tissue_counts.parquet"))
 (out / "DONE").touch()

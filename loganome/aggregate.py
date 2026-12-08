@@ -10,6 +10,7 @@ import duckdb
 import numpy as np
 import polars as pl
 
+from loganome import junction_qc as J
 from loganome import spliceai2_targets as T
 
 
@@ -56,18 +57,79 @@ def gene_junction_sums(con, junction_files: list, exons: pl.DataFrame, out: Path
         GROUP BY 1""").pl()
 
 
+def annotated_junction_stats(con, junction_files: list, introns: pl.DataFrame, out: Path) -> pl.DataFrame:
+    """Per-run junction statistics that alignment artifacts do not inflate. Annotation-free STAR alignment of
+    short unitigs produces many spurious long junctions with short anchors; they dominate junction counts and
+    the annotated fraction in short-unitig libraries. Returns acc, n_annot (annotated introns detected),
+    n_annot_w5 (with weight >= 5), junc_w_annot (their weight) and junc_w_long_novel (weight of junctions
+    over 50 kb with neither end at an annotated splice site, a measure of artifact load).
+    introns: chrom, start, end of annotated introns (junction_qc.annotated_introns)."""
+    sites = pl.concat([introns.select("chrom", pl.col("start").alias("pos")),
+                       introns.select("chrom", pl.col("end").alias("pos"))]).unique()
+    con.register("intr", introns.to_arrow())
+    con.register("asites", sites.to_arrow())
+    files = [str(f) for f in junction_files]
+    con.execute(f"""COPY (
+        WITH j AS (SELECT acc, chrom, start, "end", w FROM read_parquet({files})),
+        a AS (SELECT j.acc, count(*) AS n_annot, count(*) FILTER (WHERE j.w >= 5) AS n_annot_w5, sum(j.w) AS junc_w_annot
+              FROM j SEMI JOIN intr USING (chrom, start, "end") GROUP BY 1),
+        l AS (SELECT j.acc, sum(j.w) AS junc_w_long_novel FROM j
+              ANTI JOIN asites s1 ON s1.chrom = j.chrom AND s1.pos = j.start
+              ANTI JOIN asites s2 ON s2.chrom = j.chrom AND s2.pos = j."end"
+              WHERE j."end" - j.start > 50000 GROUP BY 1)
+        SELECT coalesce(a.acc, l.acc) AS acc, coalesce(n_annot, 0) AS n_annot, coalesce(n_annot_w5, 0) AS n_annot_w5,
+               coalesce(junc_w_annot, 0) AS junc_w_annot, coalesce(junc_w_long_novel, 0) AS junc_w_long_novel
+        FROM a FULL JOIN l USING (acc)) TO '{out}' (FORMAT parquet)""")
+    return pl.read_parquet(out)
+
+
+QC_FLAGS = {"flag_low_alignment": "under 30% of abundance aligned",
+            "flag_few_annot_junctions": "under 1,000 annotated introns with weight ≥ 5",
+            "flag_low_annot_density": "annotated junction density under a tenth of the species median"}
+
+
 def qc_flags(runs: pl.DataFrame) -> pl.DataFrame:
-    """Add QC flags; thresholds are deliberately simple and recorded with the data."""
-    rel = (pl.col("junc_w") / pl.col("kabp_aligned"))
-    runs = runs.with_columns((rel / rel.median()).alias("rel_junction_density"))
-    flags = {
-        "flag_low_alignment": pl.col("frac_kabp_aligned") < 0.3,
-        "flag_few_junctions": pl.col("n_junc_w5") < 1000,
-        "flag_low_annotated": pl.col("frac_junc_w_annotated") < 0.5,
-        "flag_low_splicing": pl.col("rel_junction_density") < 0.1,
-    }
+    """Add QC flags and qc_pass. Needs frac_kabp_aligned, kabp_aligned and the annotated_junction_stats
+    columns. The density reference is the median over runs not from excluded assays (column `excluded`,
+    if present). Thresholds are deliberately simple and recorded with the data."""
+    runs = runs.with_columns([pl.col(c).fill_null(0) for c in ["n_annot", "n_annot_w5", "junc_w_annot"]])
+    dens = pl.col("junc_w_annot") / pl.col("kabp_aligned")
+    ref = runs.filter(~pl.col("excluded")) if "excluded" in runs.columns else runs
+    med = ref.select(dens.median()).item()
+    runs = runs.with_columns((dens / med).alias("rel_annot_density"))
+    flags = {"flag_low_alignment": pl.col("frac_kabp_aligned") < 0.3,
+             "flag_few_annot_junctions": pl.col("n_annot_w5") < 1000,
+             "flag_low_annot_density": pl.col("rel_annot_density") < 0.1}
     runs = runs.with_columns([e.fill_null(True).alias(k) for k, e in flags.items()])
     return runs.with_columns((~pl.any_horizontal(list(flags))).alias("qc_pass"))
+
+
+def add_assay(runs: pl.DataFrame, assay: pl.DataFrame) -> pl.DataFrame:
+    """Join the per-BioProject assay assignment (bioproject, assay, excluded) onto runs."""
+    a = assay.select("bioproject", "assay", (pl.col("excluded").cast(pl.Utf8) == "true").alias("excluded"))
+    return runs.drop([c for c in ("assay", "excluded") if c in runs.columns]).join(a, on="bioproject", how="left") \
+               .with_columns(pl.col("excluded").fill_null(False))
+
+
+def spliceai2_targets(con, pooled: Path, exons: pl.DataFrame, introns: pl.DataFrame, fasta: str, out: Path) -> None:
+    """SpliceAI2-style site and junction usage from pooled junction weights, after filtering unannotated
+    junctions (canonical motif on the gene strand, length <= the 99th percentile of annotated protein-coding
+    intron length). Writes spliceai2_sites.parquet and spliceai2_junctions.parquet; gmax is stored so that a
+    gene-level count threshold can be applied later."""
+    spans, ends = T.gene_tables(exons)
+    con.register("gends", ends.select("chrom", "pos").unique().to_arrow())
+    cand = pl.from_arrow(con.execute(f"""
+        SELECT chrom, start, "end", w AS count, n_runs FROM read_parquet('{pooled}') j
+          SEMI JOIN gends g ON g.chrom = j.chrom AND g.pos = j.start
+        UNION
+        SELECT chrom, start, "end", w AS count, n_runs FROM read_parquet('{pooled}') j
+          SEMI JOIN gends g ON g.chrom = j.chrom AND g.pos = j."end" """).to_arrow_table())
+    pc = exons.filter(pl.col("gene_biotype") == "protein_coding")
+    max_len = int(J.annotated_introns(pc).select((pl.col("end") - pl.col("start")).quantile(0.99)).item())
+    jg = T.filter_novel(T.assign_genes(cand, spans, ends), introns, fasta, max_len)
+    sites, junc = T.usage_targets(jg.drop("annotated"), min_gene_max=0)
+    sites.write_parquet(out / "spliceai2_sites.parquet")
+    junc.write_parquet(out / "spliceai2_junctions.parquet")
 
 
 def tissue_label(df: pl.DataFrame) -> pl.Expr:
