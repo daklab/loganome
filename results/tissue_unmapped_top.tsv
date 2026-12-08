@@ -23,33 +23,33 @@ cell culture infection model	53	0.7145787176043704
 multi-tissue	53	0.6846496600055003
 distal region	52	0.6372494438999832
 nhp	52	0.28366536707839773
-macaque embryonic yolk sac, dorsal aorta and liver	48	0.5919100918674695
 primary cells	48	0.41000017696237595
+macaque embryonic yolk sac, dorsal aorta and liver	48	0.5919100918674695
 ns	46	0.27762701186723177
 tn	43	0.27321604506668706
-granuloma	42	0.5205393094658983
 long evans	42	0.48071848588458566
+granuloma	42	0.5205393094658983
 control	42	0.506330976975548
 core	42	0.644984205117634
 solid tumor biopsy	40	0.694188682065283
-differentiated cells	34	0.8273023294681796
 none	34	0.3313446658315199
+differentiated cells	34	0.8273023294681796
 soft tissue sarcoma	33	0.532931406260573
 spleen,mesln,liver,pbmc	32	0.6472563918297578
 liquid sample	31	0.3827741179263725
-rear	30	0.4830772233727899
 lesion	30	0.3372096460785301
+rear	30	0.4830772233727899
 front	30	0.796085664439262
 proximal region	30	0.6449766289166281
 mixed	29	0.7289966543480423
 blood, liver and adrenal gland	28	0.710349628662193
 cjh01	27	0.24704844611175789
-1	26	0.6228433175177824
-spleen,liver	26	0.7739610883479133
 mucosal	26	0.7369225968734447
-cjr02	25	0.3140003330004383
+spleen,liver	26	0.7739610883479133
+1	26	0.6228433175177824
 archival ffpe tumour tissue	25	0.7462438232971039
 spleen,mesln,colon,bone marrow	25	0.647870847908559
+cjr02	25	0.3140003330004383
 not provided	25	0.26035949966899286
 restricted access	24	0.5738647327556688
 gfp negative	24	0.7873685040750307
@@ -58,244 +58,244 @@ gfp positive	24	0.7377205631206586
 hamster tissue	23	0.5014537209023676
 mixture, heart, liver, spleen, lung, kidney, gizzard, pancreas, duodenum, rectum, cecum	22	0.4702621070214547
 fluorescent descendant	21	0.4523946844276945
-mcas	21	0.2857282546046038
 pln,ilio-sacral ln,colon,bone marrow	21	0.5828626794016883
-infected white leghorn chicken	20	0.46506728178911155
+mcas	21	0.2857282546046038
 brain and gut	20	0.6564162916577208
-pln,ilio-sacral ln,liver,pbmc	19	0.5847886406560381
+infected white leghorn chicken	20	0.46506728178911155
 cellline	19	0.5171219590152119
 control white leghorn chicken	19	0.4303145056697396
-vgll2-ncoa2 tumor	18	0.7060629840342468
-spleen, liver, head kidney	18	0.6633959219387628
+pln,ilio-sacral ln,liver,pbmc	19	0.5847886406560381
 intestine, liver, spleen	18	0.6287721816804844
-'not applicable	18	0.28104443937152285
 cell culture	18	0.9685428447668109
+spleen, liver, head kidney	18	0.6633959219387628
+vgll2-ncoa2 tumor	18	0.7060629840342468
+'not applicable	18	0.28104443937152285
 blood and rumen fluid	17	0.5971028312581663
 ffpe	17	0.34242659659178715
 sprague-dawley	16	0.20327420551880238
 liver and ileum	16	0.705426184388813
-fish	15	0.7710991324296521
-mt colony-derived culture that bypassed senescence and sustained proliferation	15	0.4416976299611622
 bone marrow and ileum	15	0.7576290907039491
+mt colony-derived culture that bypassed senescence and sustained proliferation	15	0.4416976299611622
 0	15	0.5128911727532152
-ccas	14	0.2651056022303022
-somatic cells	14	0.8608747058596397
-soil	14	0.385038613596859
+fish	15	0.7710991324296521
 blood/liver	14	0.8126890991779155
 somatic	14	0.8608747058596397
+somatic cells	14	0.8608747058596397
+ccas	14	0.2651056022303022
 monkey + virus	14	0.271441288716911
-gfp+_facs purified all from total body	13	0.4511041763220607
+soil	14	0.385038613596859
 colon,bone marrow,liver,pbmc	13	0.6012724512946128
+gfp+_facs purified all from total body	13	0.4511041763220607
 tumors driven by overexpression of human irf4	13	0.4181447744674755
 follicular	13	0.8997257828842176
+animal sample	12	0.848649587909044
+non-endothelial tissue	12	0.8195562291923653
+cicdux4 tumor	12	0.8611744785462838
+sprague dawley	12	0.20327420551880238
+mesenchyme and epithelium	12	0.7312793666089088
 hpcs	12	0.6040341213534572
 mecs	12	0.26226300356778176
-non-endothelial tissue	12	0.8195562291923653
-zebrafish tumor cells	12	0.9363348487845163
 cellular culture	12	0.821403656557096
-liverbrain	12	0.6625889017925681
-mesenchyme and epithelium	12	0.7312793666089088
-animal sample	12	0.848649587909044
-sprague dawley	12	0.20327420551880238
-tumour tissue	12	0.9531308418446786
+zebrafish tumor cells	12	0.9363348487845163
 rna from exosomes	12	0.3258181377139303
-cicdux4 tumor	12	0.8611744785462838
-multiple	11	0.63885441258123
-mixture, heart, liver, spleen, lung, kidney, gizzard, pancreas, small intestine, rectum, cecum	11	0.47022864088823496
+tumour tissue	12	0.9531308418446786
+liverbrain	12	0.6625889017925681
 pax8:dsred-positive cells	11	0.673388313309079
 gfp+ sorted neuroblastoma	11	0.6982525094817735
-extracellular vesicles	11	0.5464601789464351
-spontaneously immortalized cell line	11	0.329902883668583
-total	11	0.3404735707701962
+multiple	11	0.63885441258123
 tan sheep	11	0.26871204373770674
 brain and intestine	11	0.7365909528720666
-mixture of multiple tissues	10	0.5172816647680387
-brain, liver, heart, muscle and gill	10	0.5453803666953052
-cnormal	10	0.564814905031788
-mixture, heart, liver, spleen, lung, kidney, gizzard, pancreas, rectum, cecum	10	0.5034659300942234
-heart, liver, spleen, lung, kidney, skeletal muscle, esophagus, uterus, trachea, large intestine and skin	10	0.5023800123991935
-icp cell	10	0.6420164119856491
+extracellular vesicles	11	0.5464601789464351
+mixture, heart, liver, spleen, lung, kidney, gizzard, pancreas, small intestine, rectum, cecum	11	0.47022864088823496
+total	11	0.3404735707701962
+spontaneously immortalized cell line	11	0.329902883668583
 herniary ring	10	0.5555448413889459
-fracture hematoma from femoral defect	9	0.44583445492020823
-fibre	9	0.8229920352848527
+heart, liver, spleen, lung, kidney, skeletal muscle, esophagus, uterus, trachea, large intestine and skin	10	0.5023800123991935
+brain, liver, heart, muscle and gill	10	0.5453803666953052
+icp cell	10	0.6420164119856491
+mixture, heart, liver, spleen, lung, kidney, gizzard, pancreas, rectum, cecum	10	0.5034659300942234
+mixture of multiple tissues	10	0.5172816647680387
+cnormal	10	0.564814905031788
 testis and tail	9	0.7106686047916047
-inferior pole	9	0.6291501480035763
-breeding farm	9	0.7732608442996307
-kmm	9	0.6402959001235591
-mandibular	9	0.872994447977829
-tumour	9	0.9531308418446786
 evs	9	0.3209104561497641
 inguinal	9	0.8751699939269107
 stump	9	0.4278800327742358
-liver and brain	9	0.6928585012953221
-skip	9	0.4953123008696475
+fibre	9	0.8229920352848527
+fracture hematoma from femoral defect	9	0.44583445492020823
 freshwater fisheries research center of chineseacademy of fishery sciences	9	0.2896078006080885
-snt	8	0.48519673953193565
-organoids	8	0.45306059065042203
-macaque embryonic yolk sac and dorsal aorta	8	0.6397213975847412
+skip	9	0.4953123008696475
+kmm	9	0.6402959001235591
+mandibular	9	0.872994447977829
+liver and brain	9	0.6928585012953221
+tumour	9	0.9531308418446786
+breeding farm	9	0.7732608442996307
+inferior pole	9	0.6291501480035763
 rna from cells	8	0.42019953798647186
-ms	8	0.29337688416425123
 transversal slice	8	0.9024206910222797
-tumor cells	7	0.9363348487845163
-p190a and b shrnas	7	0.19128270266031733
+ms	8	0.29337688416425123
+snt	8	0.48519673953193565
+macaque embryonic yolk sac and dorsal aorta	8	0.6397213975847412
+organoids	8	0.45306059065042203
 tyr crispant	7	0.27019823112513736
+p190a and b shrnas	7	0.19128270266031733
 wild type cell	7	0.6045485832243097
+tumor cells	7	0.9363348487845163
 sarcoma	7	0.23181175150446132
-anterior structures	6	0.7025636574419092
-head and torso	6	0.7604525531129903
-tetraploid	6	0.48068373891346294
-no	6	0.4813011539478206
+macaca nemestrina infected with kyasanur forest disease virus at day 2	6	0.17813924333803807
+pln,ilial-sacral ln,liver,pbmc	6	0.5901071581808927
+wistar	6	0.2848300430638001
+bt(+) cells of aggregate	6	0.7835652665185749
+genotype	6	0.42804082126116616
+abdominal mass	6	0.7000077245431799
+l5-snl + c286	6	0.39761428990547987
+muscle and ib	6	0.6504041139554391
+hand2:gfp positive cells	6	0.7377205631206586
+rna	6	0.39866423425184205
+l5-snl + vehicle	6	0.4260433304573513
+bip	6	0.35390565719311956
+primary cell culture	6	0.9685428447668109
 non-injured + c286	6	0.2609599708822157
 ysl and dorsal musculature	6	0.6975542468951008
-macaca nemestrina infected with kyasanur forest disease virus at day 6	6	0.17787158669430073
-abdominal mass	6	0.7000077245431799
-muscle and ib	6	0.6504041139554391
-wistar	6	0.2848300430638001
-genotype	6	0.42804082126116616
-exosome	6	0.4664008896125997
-bip	6	0.35390565719311956
-pln,ilial-sacral ln,liver,pbmc	6	0.5901071581808927
+head and torso	6	0.7604525531129903
 fischer	6	0.29474003907803376
-autograft sinus	6	0.4441870710988661
-rna	6	0.39866423425184205
-macaca nemestrina infected with kyasanur forest disease virus at day 2	6	0.17813924333803807
 macaca nemestrina infected with kyasanur forest disease virus at day 0	6	0.17694664512537023
-hand2:gfp positive cells	6	0.7377205631206586
-l5-snl + c286	6	0.39761428990547987
 thalamus-pituitary	6	0.8229100905287544
-primary cell culture	6	0.9685428447668109
-bt(+) cells of aggregate	6	0.7835652665185749
+macaca nemestrina infected with kyasanur forest disease virus at day 6	6	0.17787158669430073
 muscle and liver	6	0.7440492993215335
-l5-snl + vehicle	6	0.4260433304573513
-erc000011	5	0.2775340090153698
+exosome	6	0.4664008896125997
+autograft sinus	6	0.4441870710988661
+no	6	0.4813011539478206
+anterior structures	6	0.7025636574419092
+tetraploid	6	0.48068373891346294
 blood, lung, jejunum	5	0.7612549944661573
-negative control (nc2-, e2- cells)	5	0.46138357731802615
-adcarc0846 rep2	5	0.22612348130324839
-dna	5	0.2373468637948103
-tumor tissue	5	0.9363348487845163
-dissected granuloma	5	0.3691677014806606
-neuroblastoma	5	0.7212070756546358
 pln,ilial-sacral ln,colon,bone marrow	5	0.5883657703639652
-p190b shrna	4	0.21977392856522313
-pooled tissues	4	0.25422757523551875
+neuroblastoma	5	0.7212070756546358
+adcarc0846 rep2	5	0.22612348130324839
+negative control (nc2-, e2- cells)	5	0.46138357731802615
+dna	5	0.2373468637948103
+dissected granuloma	5	0.3691677014806606
+erc000011	5	0.2775340090153698
+tumor tissue	5	0.9363348487845163
 p190a shrna	4	0.21903202110477954
-exfoliome	4	0.26277197738109287
-mek1ca gfp expressing cells	4	0.7755399324470351
-metadcarc1511.2 rep3	4	0.1837568536335614
-cancer microenvironment	4	0.5332333178458121
-metadcarc1511.3 rep3	4	0.18363556398182285
-macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 2	4	0.44262153398013704
-metadcarc1511.3 rep2	4	0.18457075662640968
-papilla ectoderm	4	0.7551104792919132
-testis and skin	4	0.7561642621933202
-mixed tissues (muscle, ovary, kidney, gill, liver, intestines, heart, brain)	4	0.35249331970595316
-adcarc1508 rep2	4	0.2236192947618278
-macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 0	4	0.44015914576476617
-control gfp expressing cells	4	0.60586046478046
-metadcarc1511.2 rep1	4	0.18473896001740128
-adcarc1511.1 rep2	4	0.22395313400525993
-uterus/placenta	4	0.7655561609111555
-endothelial cells, hspcs	4	0.7151455126595879
-endometrium and fetal tissue	4	0.8079545820204236
-induced membrane im	4	0.6737985203917565
-metadcarc1511.2 rep2	4	0.18469391003653202
-various	4	0.5515371291693149
-metadcarc1511.3 rep1	4	0.1846157165278002
-cancer cells	4	0.9208079582415172
-adcarc1511.1 rep3	4	0.22275280081734355
-neoplastic tissue	4	0.9609739430156888
 adcarc1508 rep1	4	0.22367677031917255
-ffpe, pooled sample	4	0.24747998801143775
-cxcr4-epcam-	4	0.3495991435744746
-cxcr4+epcam+	4	0.3495991435744746
-non-injured + vehicle	4	0.2640175034076075
-lhx1a crispant	4	0.24917510914372612
-adcarc1511.1 rep1	4	0.22401086742783635
-neuroblastoma cells	4	0.7212070756546358
+cancer microenvironment	4	0.5332333178458121
+adcarc1508 rep2	4	0.2236192947618278
 collar epithelium	4	0.705656025817455
+metadcarc1511.3 rep2	4	0.18457075662640968
+adcarc1511.1 rep2	4	0.22395313400525993
+lhx1a crispant	4	0.24917510914372612
+testis and skin	4	0.7561642621933202
+metadcarc1511.3 rep3	4	0.18363556398182285
+mek1ca gfp expressing cells	4	0.7755399324470351
 metastasis	4	0.5514593979861756
-mock_scf	3	0.3846023268805782
-cov2_pg1f	3	0.2972225103105144
-002_f8	3	0.6533310377127768
-sebox crispant	3	0.3533430354872356
-noggin+wnt8+sf3b4mo with rrna depletion, biological rep 1	3	0.5323633097093294
-cancer cell line	3	0.8640251703040946
-control microenvironment	3	0.34090933838314535
-non-endothelial cells	3	0.8195562291923653
-cov2_scf	3	0.2850520445308605
-tlr2-/-_pbs	3	0.44459334871272693
-tlr2+/-_pbs	3	0.44459334871272693
-transfection of pcdna3.1-hgfac cells	3	0.32461784840005126
-unstimulated_24h_dog cell line 030-d	3	0.37055304080335216
-canicola_8h_dog cell line 030-d	3	0.4489335859023759
-unstimulated_8h_dog cell line 030-d	3	0.3765086441763367
-noggin+wnt8 with rrna depletion, biological rep 1	3	0.5429166418474458
-cell strain	3	0.41854255076813174
-(yap5sa+s94a) yap expression and p190a and b shrnas	3	0.5549256698622583
-sept	3	0.5497668673012823
-mock_pg1f_ii	3	0.36304855323714064
-transfection of pcdna3.1-nc cells	3	0.4067541990399933
-noggin+wnt8 with rrna depletion, biological rep 2	3	0.5428035822207002
-metastatic tumor	3	0.6182090362153962
-excipient_8h_dog cell line 030-d	3	0.40260702143056426
-zebarfish	3	0.46435437587577927
-ictero_8h_dog cell line 030-d	3	0.48837439287967327
-precancerous cells	3	0.4337020480931798
-macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 6	3	0.44206962847109454
-vaccineb_8h_dog cell line 030-d	3	0.4438899500638328
-canicola_24h_dog cell line 030-d	3	0.43893702737078677
-dl segments	3	0.5941057365291931
-tlr2+/-_mm20	3	0.2499638137074129
-repro	3	0.490427321575477
-(yap5sa) yap expression	3	0.7962738426366619
-ictero_24h_dog cell line 030-d	3	0.4755825952009875
-a mixture containing brain, eye, heart, kidney, liver, spleen,gill	3	0.43179650789067386
+metadcarc1511.2 rep2	4	0.18469391003653202
+papilla ectoderm	4	0.7551104792919132
+p190b shrna	4	0.21977392856522313
+metadcarc1511.2 rep1	4	0.18473896001740128
+uterus/placenta	4	0.7655561609111555
+metadcarc1511.3 rep1	4	0.1846157165278002
+ffpe, pooled sample	4	0.24747998801143775
+control gfp expressing cells	4	0.60586046478046
+mixed tissues (muscle, ovary, kidney, gill, liver, intestines, heart, brain)	4	0.35249331970595316
+endothelial cells, hspcs	4	0.7151455126595879
+macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 0	4	0.44015914576476617
+cxcr4-epcam-	4	0.3495991435744746
+cancer cells	4	0.9208079582415172
+macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 2	4	0.44262153398013704
+non-injured + vehicle	4	0.2640175034076075
+exfoliome	4	0.26277197738109287
+neuroblastoma cells	4	0.7212070756546358
+pooled tissues	4	0.25422757523551875
+adcarc1511.1 rep1	4	0.22401086742783635
+cxcr4+epcam+	4	0.3495991435744746
+neoplastic tissue	4	0.9609739430156888
+induced membrane im	4	0.6737985203917565
+various	4	0.5515371291693149
+adcarc1511.1 rep3	4	0.22275280081734355
+endometrium and fetal tissue	4	0.8079545820204236
+metadcarc1511.2 rep3	4	0.1837568536335614
 transfection of si cells	3	0.3668812720816307
-tlr2-/-_mm20	3	0.2499638137074129
-non-venous endothelial, blood, and arch mesenchyme	3	0.6034789859371628
-wild type_hsf	3	0.5732788522301238
-noggin+wnt8+sf3b4mo no rrna depletion, biological rep 1	3	0.5598157882114063
-vaccined_8h_dog cell line 030-d	3	0.43126826800341106
+cov2_scf	3	0.2850520445308605
+excipient_8h_dog cell line 030-d	3	0.40260702143056426
+canicola_8h_dog cell line 030-d	3	0.4489335859023759
+mock_pg1f_ii	3	0.36304855323714064
 vaccined_24h_dog cell line 030-d	3	0.42302999692693266
-organoid	3	0.6091129494249568
-adcarc1508 rep3	3	0.22242429289216337
-excipient_24h_dog cell line 030-d	3	0.39534967748041266
 noggin+wnt8+sf3b4mo with rrna depletion, biological rep 2	3	0.5322567145074297
-mock_pg1f	3	0.39814301977209143
-mia40a -/-_hsf	3	0.20804841687367664
-unk 100vertrbns	3	0.5380452783041973
-noggin+wnt8+sf3b4mo no rrna depletion, biological rep 2	3	0.5596918415205444
-precancerous microenvironment	3	0.29551016691533605
-irx3a crispant	3	0.26037628167347215
-001_f7	3	0.4830494481480123
-mia40a -/-_mbf	3	0.16612924728731765
-pdgfrb:citrine-negative cells	3	0.6534826106309829
+noggin+wnt8 with rrna depletion, biological rep 2	3	0.5428035822207002
+sebox crispant	3	0.3533430354872356
 vaccineb_24h_dog cell line 030-d	3	0.43492215005745605
-unstimulated_0h_dog cell line 030-d	3	0.3765086441763367
-noto crispant	3	0.29389607083994596
 noggin+wnt8+sf3b4mo with rrna depletion, biological rep 3	3	0.532142397211232
-control transfection, gfp positive cells	2	0.3661776712917531
-19	2	0.5938129473715932
-sars-cov-2	2	0.2831423149480045
-nucleus pulposus (np), articular cartilage (ac)	2	0.6939940311366057
-tg(mitfa:gfp)	2	0.5387194252140797
-22	2	0.7070176484041317
-5	2	0.3648539126115899
-vc-	2	0.45507477327344537
-d0	2	0.0
-lck-irf4;p53+/-	2	0.2664110092942849
-39	2	0.6494606992780864
-40	2	0.6458465769820878
-organization	2	0.4244863124260543
+tlr2-/-_pbs	3	0.44459334871272693
+cell strain	3	0.41854255076813174
+canicola_24h_dog cell line 030-d	3	0.43893702737078677
+irx3a crispant	3	0.26037628167347215
+mia40a -/-_hsf	3	0.20804841687367664
+pdgfrb:citrine-negative cells	3	0.6534826106309829
+a mixture containing brain, eye, heart, kidney, liver, spleen,gill	3	0.43179650789067386
+noggin+wnt8+sf3b4mo no rrna depletion, biological rep 1	3	0.5598157882114063
+cancer cell line	3	0.8640251703040946
+transfection of pcdna3.1-nc cells	3	0.4067541990399933
+noggin+wnt8+sf3b4mo with rrna depletion, biological rep 1	3	0.5323633097093294
+vaccineb_8h_dog cell line 030-d	3	0.4438899500638328
+macaca nemestrina infected with alkhumra hemorrhagic fever virus at day 6	3	0.44206962847109454
+adcarc1508 rep3	3	0.22242429289216337
+vaccined_8h_dog cell line 030-d	3	0.43126826800341106
+precancerous microenvironment	3	0.29551016691533605
+dl segments	3	0.5941057365291931
+control microenvironment	3	0.34090933838314535
+excipient_24h_dog cell line 030-d	3	0.39534967748041266
+mock_scf	3	0.3846023268805782
+noto crispant	3	0.29389607083994596
+unk 100vertrbns	3	0.5380452783041973
+organoid	3	0.6091129494249568
+transfection of pcdna3.1-hgfac cells	3	0.32461784840005126
+tlr2+/-_mm20	3	0.2499638137074129
+mia40a -/-_mbf	3	0.16612924728731765
+002_f8	3	0.6533310377127768
+unstimulated_24h_dog cell line 030-d	3	0.37055304080335216
+repro	3	0.490427321575477
+tlr2+/-_pbs	3	0.44459334871272693
+non-endothelial cells	3	0.8195562291923653
+unstimulated_0h_dog cell line 030-d	3	0.3765086441763367
+noggin+wnt8 with rrna depletion, biological rep 1	3	0.5429166418474458
+ictero_8h_dog cell line 030-d	3	0.48837439287967327
+sept	3	0.5497668673012823
+unstimulated_8h_dog cell line 030-d	3	0.3765086441763367
+precancerous cells	3	0.4337020480931798
+(yap5sa+s94a) yap expression and p190a and b shrnas	3	0.5549256698622583
+metastatic tumor	3	0.6182090362153962
+wild type_hsf	3	0.5732788522301238
+tlr2-/-_mm20	3	0.2499638137074129
+ictero_24h_dog cell line 030-d	3	0.4755825952009875
+001_f7	3	0.4830494481480123
+non-venous endothelial, blood, and arch mesenchyme	3	0.6034789859371628
+cov2_pg1f	3	0.2972225103105144
+(yap5sa) yap expression	3	0.7962738426366619
+mock_pg1f	3	0.39814301977209143
+zebarfish	3	0.46435437587577927
+noggin+wnt8+sf3b4mo no rrna depletion, biological rep 2	3	0.5596918415205444
 24	2	0.6228565172611433
-control of flh mutant	2	0.41775582980798087
-7	2	0.43623170079053486
-cyp17a2 overexpression	2	0.5833855657298561
-empty well	2	0.18533309161203138
-liver, brain, gill, muscle, fins, eye, heart	2	0.47712180930119835
+noggin+wnt8 no rrna depletion, biological rep 2	2	0.5719940677050755
 noggin+wnt8 no rrna depletion, biological rep 1	2	0.5721263704922805
+003_f9	2	0.3351206710910637
+15	2	0.6136971851905577
+sorted cells	2	0.38690601536463304
+4	2	0.35157844062136634
+5	2	0.3648539126115899
+26	2	0.6141068801489667
+35	2	0.6454728971072754
+3	2	0.3414963531744285
+34	2	0.6276818939897982
+cells not expressing citrine reporter and cells not expressing cherry reporter from 14-16ss embryos	2	0.5565669134989453
+cyp17a2 overexpression	2	0.5833855657298561
+36	2	0.6421780144243359
+kidney, intestine, gills and spleen	2	0.5722751848316586
+2	2	0.634039296175554
 g266 cells	2	0.39661069508172664
-de	2	0.41124375213709974
-38	2	0.6222620366957505
+14	2	0.6192082245247074
+primary tumor	2	0.9363348487845163
+hoxb8 transfection, gfp positive cells	2	0.40404318983621257
 33	2	0.6383193366436175
-6	2	0.40871260560203343
+flh mutant	2	0.30109512164233265
+granulomas	2	0.5134239862214878
+38	2	0.6222620366957505
