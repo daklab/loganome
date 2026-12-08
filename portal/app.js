@@ -229,11 +229,31 @@ function umap(R, cats, sel, byId, onPick) {
   return { draw };
 }
 
+// lighter shade of a hex colour (mix with white), for junction arcs drawn over coverage of the same colour
+const tint = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f) + 255 * f).toString(16).padStart(2, '0')).join('');
+
+// igv.js colours a junction arc from the feature's `color` attribute only; give each junction track's
+// features its profile colour (config.arcColor) by wrapping the track class's getFeatures once.
+let arcPatched = false;
+function patchArcs(track) {
+  if (arcPatched) return false;
+  const jt = (track.tracks || []).find(t => typeof t.getFeatures === 'function' && t.config?.arcColor);
+  if (!jt) return false;
+  const proto = Object.getPrototypeOf(jt), orig = proto.getFeatures;
+  proto.getFeatures = async function (...a) {
+    const fs = await orig.apply(this, a);
+    if (this.config?.arcColor) for (const f of fs || []) (f.attributes ||= {}).color = this.config.arcColor;
+    return fs;
+  };
+  arcPatched = true;
+  return true;
+}
+
 function profileTrack(base, p, name, color) {
   const t = {type: 'merged', name: `${name} (${p.n_runs} runs)`, height: 110, order: 10 + p.id, pid: p.id, tracks: []};
   if (p.coverage) t.tracks.push({type: 'wig', format: 'bigwig', url: base + p.coverage, color, autoscaleGroup: document.getElementById('gbscale')?.checked ? 'cov' : undefined});
   if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: base + p.junctions, indexURL: base + p.junctions + '.tbi',
-    colorBy: 'strand', thicknessBasedOn: 'numUniqueReads', bounceHeightBasedOn: 'thickness', labelUniqueReadCount: true,
+    arcColor: tint(color, 0.3), thicknessBasedOn: 'numUniqueReads', bounceHeightBasedOn: 'thickness', labelUniqueReadCount: true,
     labelMultiMappedReadCount: false, minUniquelyMappedReads: Number(document.getElementById('gbmin')?.value || 1)});
   return t;
 }
@@ -257,11 +277,23 @@ async function browser(prod, s, P, sel) {
     tracks: [{name: 'Genes', type: 'annotation', format: 'gtf', url: base + 'genes.gtf.gz', indexURL: base + 'genes.gtf.gz.tbi',
               displayMode: 'EXPANDED', visibilityWindow: 3000000, height: 120, order: 1, nameField: 'gene_name'}]});
   const shown = () => gbBrowser.trackViews.map(v => v.track).filter(t => t.type === 'merged');
+  const loading = new Set();
+  const add = async (id, c) => {
+    loading.add(id);
+    try {
+      let t = await gbBrowser.loadTrack(profileTrack(base, files[id], nameOf(id), c));
+      if (t && patchArcs(t)) { gbBrowser.removeTrack(t); t = await gbBrowser.loadTrack(profileTrack(base, files[id], nameOf(id), c)); }
+      if (!sel.has(id) || sel.get(id) !== c) gbBrowser.removeTrack(t);   // deselected or recoloured while loading
+    } finally { loading.delete(id); }
+  };
   const sync = (rebuild = false) => {
     for (const t of shown()) if (rebuild || !sel.has(t.config?.pid)) gbBrowser.removeTrack(t);
     const have = new Set(shown().map(t => t.config?.pid));
-    for (const [id, c] of sel) if (!have.has(id) && files[id]?.coverage) gbBrowser.loadTrack(profileTrack(base, files[id], nameOf(id), c));
+    for (const [id, c] of sel) if (!have.has(id) && !loading.has(id) && files[id]?.coverage) add(id, c);
   };
+  // patch junction colouring with the first track before loading the rest
+  const first = [...sel].find(([id]) => files[id]?.coverage);
+  if (first) await add(...first);
   sync();
   note.innerHTML = `Mean coverage and splice junctions (arcs, labelled with depth) in units of depth per 10 Gbases aligned; ${fmt(man.profiles.reduce((a, p) => a + p.n_outliers, 0))} outlier runs excluded. Data: <a href="https://huggingface.co/datasets/Knowles-Lab/loganome/tree/main/browser/${prod}">Hugging Face</a>.`;
   const go = async () => {
