@@ -108,7 +108,9 @@ async function species(prod) {
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   // default selection: the largest profile of each of the four largest tissue groups
   const sel = new Map(), free = [...PAL];
-  const pick = id => { if (!sel.has(id)) sel.set(id, free.shift() || PAL[sel.size % PAL.length]); };
+  let extra = 0;  // colours beyond the palette: golden-angle hues
+  const nextColour = () => free.shift() || hslHex((extra++ * 137.508 + 20) % 360, 0.62, 0.5);
+  const pick = id => { if (!sel.has(id)) sel.set(id, nextColour()); };
   const unpick = id => { if (sel.has(id)) { free.unshift(sel.get(id)); sel.delete(id); } };
   const seen = new Set();
   for (const p of [...P].sort((a, b) => b.n_runs - a.n_runs)) { if (!seen.has(p.group) && seen.size < 4) { seen.add(p.group); pick(p.id); } }
@@ -117,7 +119,7 @@ async function species(prod) {
       <p class="note" style="margin:0 0 12px">A profile is a tissue group of bulk runs passing QC, split into expression clusters when large, with outlier runs removed. Selecting profiles colours their runs in the map and adds their mean coverage and splice junctions to the browser; clicking a run in the map selects its profile.</p>
       <div class="explore">
         <div class="plist">
-          <div class="ctl"><input id="pf" placeholder="Filter profiles" aria-label="Filter profiles"><button type="button" id="pclear" class="ghost">Clear</button></div>
+          <div class="ctl"><input id="pf" placeholder="Filter profiles" aria-label="Filter profiles"><button type="button" id="pall" class="ghost">All</button><button type="button" id="pclear" class="ghost">Clear</button></div>
           <div id="profiles" role="list"></div>
         </div>
         <div>
@@ -164,7 +166,12 @@ async function species(prod) {
   }
   list.addEventListener('change', e => { const id = Number(e.target.dataset.id); if (!Number.isNaN(id)) toggle(id, e.target.checked); });
   pf.addEventListener('input', drawList);
-  document.getElementById('pclear').addEventListener('click', () => { [...sel.keys()].forEach(unpick); drawList(); map.draw(); gb.sync(); });
+  document.getElementById('pclear').addEventListener('click', () => { [...sel.keys()].forEach(unpick); free.splice(0, free.length, ...PAL); extra = 0; drawList(); map.draw(); gb.sync(); });
+  document.getElementById('pall').addEventListener('click', () => {
+    const term = pf.value.trim().toLowerCase();
+    P.filter(p => !term || p.name.toLowerCase().includes(term)).forEach(p => pick(p.id));
+    drawList(); map.draw(); gb.sync();
+  });
 }
 
 function umap(R, cats, sel, byId, onPick) {
@@ -203,7 +210,7 @@ function umap(R, cats, sel, byId, onPick) {
       for (const [X, Y, r] of px) if (r.acc.toLowerCase().includes(term) || r.t.toLowerCase().includes(term) || (r.g || '').includes(term) || (r.o || '').toLowerCase().includes(term)) { g.fillStyle = colour(r) || OTHER; g.beginPath(); g.arc(X, Y, rad + 1.5, 0, 7); g.fill(); }
     }
     const leg = document.getElementById('leg');
-    if (colSel.value === 'k') leg.innerHTML = [...sel].map(([id, c]) => `<span><i style="background:${c}"></i>${esc(headName(byId[id]?.name || ''))}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other runs</span>`;
+    if (colSel.value === 'k') leg.innerHTML = [...sel].slice(0, 12).map(([id, c]) => `<span><i style="background:${c}"></i>${esc(headName(byId[id]?.name || ''))}</span>`).join('') + (sel.size > 12 ? `<span>and ${sel.size - 12} more selected</span>` : '') + `<span><i style="background:${OTHER}"></i>other runs</span>`;
     else if (cats[colSel.value]) leg.innerHTML = cats[colSel.value].slice(0, PAL.length).map((t, i) => `<span><i style="background:${PAL[i]}"></i>${esc(t)}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other / unlabelled</span>`;
     else if (colSel.value === 'p') leg.innerHTML = projTop.map((p, i) => `<span><i style="background:${PAL[i]}"></i>${esc(p)}</span>`).join('') + `<span><i style="background:${OTHER}"></i>other</span>`;
     else leg.innerHTML = `<span><i style="background:hsl(225,70%,55%)"></i>low</span><span><i style="background:hsl(0,70%,45%)"></i>high</span>`;
@@ -229,6 +236,11 @@ function umap(R, cats, sel, byId, onPick) {
   return { draw };
 }
 
+// HSL (degrees, 0-1, 0-1) to hex
+const hslHex = (h, sat, l) => {
+  const a = sat * Math.min(l, 1 - l), f = n => { const k = (n + h / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); };
+  return '#' + f(0) + f(8) + f(4);
+};
 // lighter shade of a hex colour (mix with white), for junction arcs drawn over coverage of the same colour
 const tint = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f) + 255 * f).toString(16).padStart(2, '0')).join('');
 
@@ -249,10 +261,23 @@ function patchArcs(track) {
   return true;
 }
 
-function profileTrack(base, p, name, color) {
-  const t = {type: 'merged', name: `${name} (${p.n_runs} runs)`, height: 110, order: 10 + p.id, pid: p.id, tracks: []};
-  if (p.coverage) t.tracks.push({type: 'wig', format: 'bigwig', url: base + p.coverage, color, autoscaleGroup: document.getElementById('gbscale')?.checked ? 'cov' : undefined});
-  if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: base + p.junctions, indexURL: base + p.junctions + '.tbi',
+// Hugging Face counts every request to a /resolve/ URL against a per-IP limit (3,000 per 5 minutes), and
+// igv makes one per byte-range read. Resolve each file once to its signed CDN URL (valid about an hour,
+// CORS open) and reuse it; links are refreshed after 45 minutes.
+const CDN_TTL = 45 * 60e3, cdnCache = new Map();
+async function cdn(u) {
+  const c = cdnCache.get(u);
+  if (c && Date.now() - c.t < CDN_TTL) return c.url;
+  let url = u;
+  try { const r = await fetch(u, {method: 'HEAD'}); if (r.ok && r.url) url = r.url; } catch (e) { /* fall back to the resolve URL */ }
+  cdnCache.set(u, {url, t: Date.now()});
+  return url;
+}
+
+async function profileTrack(base, p, name, color, compact = false) {
+  const t = {type: 'merged', name: `${name} (${p.n_runs} runs)`, height: compact ? 60 : 110, order: 10 + p.id, pid: p.id, tracks: []};
+  if (p.coverage) t.tracks.push({type: 'wig', format: 'bigwig', url: await cdn(base + p.coverage), color, autoscaleGroup: document.getElementById('gbscale')?.checked ? 'cov' : undefined});
+  if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: await cdn(base + p.junctions), indexURL: await cdn(base + p.junctions + '.tbi'),
     arcColor: tint(color, 0.3), thicknessBasedOn: 'numUniqueReads', bounceHeightBasedOn: 'thickness', labelUniqueReadCount: true,
     labelMultiMappedReadCount: false, minUniquelyMappedReads: Number(document.getElementById('gbmin')?.value || 1)});
   return t;
@@ -271,25 +296,39 @@ async function browser(prod, s, P, sel) {
   const nameOf = id => (P.find(p => p.id === id) || files[id]).name;
   if (gbBrowser) { igv.removeBrowser(gbBrowser); gbBrowser = null; }
   box.innerHTML = '';
+  const [twoBit, sizes, gtf, gtfi] = await Promise.all(['genome.2bit', 'chrom.sizes', 'genes.gtf.gz', 'genes.gtf.gz.tbi'].map(f => cdn(base + f)));
   gbBrowser = await igv.createBrowser(box, {
-    reference: {id: prod, name: s.name, twoBitURL: base + 'genome.2bit', chromSizesURL: base + 'chrom.sizes'},
+    reference: {id: prod, name: s.name, twoBitURL: twoBit, chromSizesURL: sizes},
     locus: man.default_locus, showSampleNames: false,
-    tracks: [{name: 'Genes', type: 'annotation', format: 'gtf', url: base + 'genes.gtf.gz', indexURL: base + 'genes.gtf.gz.tbi',
+    tracks: [{name: 'Genes', type: 'annotation', format: 'gtf', url: gtf, indexURL: gtfi,
               displayMode: 'EXPANDED', visibilityWindow: 3000000, height: 120, order: 1, nameField: 'gene_name'}]});
   const shown = () => gbBrowser.trackViews.map(v => v.track).filter(t => t.type === 'merged');
   const loading = new Set();
   const add = async (id, c) => {
     loading.add(id);
     try {
-      let t = await gbBrowser.loadTrack(profileTrack(base, files[id], nameOf(id), c));
-      if (t && patchArcs(t)) { gbBrowser.removeTrack(t); t = await gbBrowser.loadTrack(profileTrack(base, files[id], nameOf(id), c)); }
+      const compact = sel.size > 12;
+      let t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact));
+      if (t && patchArcs(t)) { gbBrowser.removeTrack(t); t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact)); }
       if (!sel.has(id) || sel.get(id) !== c) gbBrowser.removeTrack(t);   // deselected or recoloured while loading
     } finally { loading.delete(id); }
+  };
+  // load at most 4 tracks at a time: selecting all profiles otherwise exhausts the browser's connections
+  const queue = [];
+  let running = 0;
+  const pump = () => {
+    while (running < 4 && queue.length) {
+      const id = queue.shift();
+      if (!sel.has(id)) { loading.delete(id); continue; }
+      running++;
+      add(id, sel.get(id)).finally(() => { running--; pump(); });
+    }
   };
   const sync = (rebuild = false) => {
     for (const t of shown()) if (rebuild || !sel.has(t.config?.pid)) gbBrowser.removeTrack(t);
     const have = new Set(shown().map(t => t.config?.pid));
-    for (const [id, c] of sel) if (!have.has(id) && !loading.has(id) && files[id]?.coverage) add(id, c);
+    for (const [id] of sel) if (!have.has(id) && !loading.has(id) && files[id]?.coverage) { loading.add(id); queue.push(id); }
+    pump();
   };
   // patch junction colouring with the first track before loading the rest
   const first = [...sel].find(([id]) => files[id]?.coverage);
@@ -305,6 +344,8 @@ async function browser(prod, s, P, sel) {
   document.getElementById('gbgo').addEventListener('click', go);
   document.getElementById('gbq').addEventListener('keydown', e => { e.target.setCustomValidity(''); if (e.key === 'Enter') go(); });
   document.getElementById('gbscale').addEventListener('change', () => sync(true));
+  clearInterval(window.__cdnRefresh);
+  window.__cdnRefresh = setInterval(() => { if (document.body.contains(box)) sync(true); else clearInterval(window.__cdnRefresh); }, CDN_TTL);
   document.getElementById('gbmin').addEventListener('change', () => sync(true));
   return { sync: () => sync(false) };
 }
