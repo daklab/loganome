@@ -37,7 +37,7 @@ function overview() {
   const runs = sp.reduce((a, s) => a + s.runs, 0), pass = sp.reduce((a, s) => a + (s.qc_pass || 0), 0);
   const agg = sp.filter(s => s.aggregated);
   header('Loganome: public RNA-seq across vertebrates',
-    `Bulk RNA-seq runs of ${sp.length} vertebrate species, aligned from Logan unitigs. ${exclNote(S.excluded)}`,
+    `Bulk RNA-seq runs of ${sp.length} vertebrate species, aligned from Logan unitigs.`,
     [[fmt(runs), 'runs'], [sp.length, 'species'], [fmt(S.bioprojects), 'BioProjects'], [agg.length ? pct(pass, agg.reduce((a, s) => a + s.runs, 0)) : '–', 'pass QC (summarised species)']]);
   const max = Math.max(...sp.map(s => s.runs));
   const bars = sp.map(s => {
@@ -61,7 +61,7 @@ function overview() {
     </div>
     ${heat(agg)}
     <section id="species" style="margin-top:32px"><h2>Species</h2><div class="scroll"><table><thead><tr><th>Species</th><th>Group</th><th class="n">Runs</th><th class="n">Pass QC</th><th class="n">BioProjects</th><th class="n">Tissue labels</th><th>Assembly</th></tr></thead><tbody>${rows}</tbody></table></div></section>
-    ${about()}`;
+    ${about(S.excluded)}`;
   view.querySelectorAll('tr.click').forEach(tr => tr.addEventListener('click', () => { location.hash = 'sp-' + tr.dataset.p; }));
 }
 
@@ -80,11 +80,11 @@ function heat(agg) {
 function exclNote(ex) {
   const n = (ex || []).reduce((a, e) => a + e.runs, 0);
   if (!n) return '';
-  return `Not shown: ${fmt(n)} runs from projects of other assays submitted as RNA-seq (${ex.map(e => `${e.assay} ${fmt(e.runs)}`).join(', ')}).`;
+  return `Not shown: ${fmt(n)} runs from projects of other assays submitted as RNA-seq (${ex.map(e => `${esc(e.assay)} ${fmt(e.runs)}`).join(', ')}).`;
 }
 
-function about() {
-  return `<section id="about" style="margin-top:32px"><h2>About</h2><p style="max-width:75ch">Each run's Logan unitigs were aligned to its species' Ensembl genome without annotation (minimap2 for unitigs of at least 100 bp, STAR for shorter ones). Junction weights are summed k-mer abundance. Expression for the embedding is the per-gene sum of junction weights (log CPM, 2,000 most variable genes, PCA then UMAP), computed on runs passing QC. QC flags: under 30% of abundance-weighted sequence aligned, under 1,000 annotated introns detected with weight at least 5, or annotated junction weight per aligned base under a tenth of the species median. Junction counts and the annotated fraction are not used, because annotation-free alignment of short unitigs produces spurious junctions. Runs from BioProjects whose title or description identifies another assay (single-cell, 3′-end, targeted panels, ribosome profiling, spatial, small RNA, metatranscriptomics, immune repertoires), or that were assigned manually, are excluded from all summaries.</p></section>`;
+function about(ex) {
+  return `<section id="about" style="margin-top:32px"><h2>About</h2><p>Each run's Logan unitigs were aligned to its species' Ensembl genome without annotation (minimap2 for unitigs of at least 100 bp, STAR for shorter ones). Junction weights are summed k-mer abundance. Expression for the embedding is the per-gene sum of junction weights (log CPM, 2,000 most variable genes, PCA then UMAP), computed on runs passing QC. QC flags: under 30% of abundance-weighted sequence aligned, under 1,000 annotated introns detected with weight at least 5, or annotated junction weight per aligned base under a tenth of the species median. Junction counts and the annotated fraction are not used, because annotation-free alignment of short unitigs produces spurious junctions. Runs from BioProjects whose title or description identifies another assay (single-cell, 3′-end, targeted panels, ribosome profiling, spatial, small RNA, metatranscriptomics, immune repertoires), or that were assigned manually, are excluded from all summaries.</p>${ex ? `<p>${exclNote(ex)}</p>` : ''}</section>`;
 }
 
 // ---------------------------------------------------------------- species page: profiles, expression map and genome browser
@@ -99,7 +99,7 @@ async function species(prod) {
   const s = S.species.find(x => x.prod === prod);
   if (!s) { overview(); return; }
   document.body.classList.add('wide');
-  header(s.name, `${s.common || ''}${s.common ? ' · ' : ''}${s.assembly}. ${s.aggregated ? exclNote(s.excluded) : 'Summaries for this species are still being computed.'}`,
+  header(s.name, `${s.common || ''}${s.common ? ' · ' : ''}${s.assembly}.${s.aggregated ? '' : ' Summaries for this species are still being computed.'}`,
     [[fmt(s.runs), 'runs'], [s.aggregated ? pct(s.qc_pass, s.runs) : '–', 'pass QC'], [fmt(s.bioprojects), 'BioProjects'], [s.aggregated ? fmt((s.profiles || []).length) : '–', 'profiles']]);
   if (!s.aggregated) { view.innerHTML = `<p><a href="#overview">Back to overview</a></p>${about()}`; return; }
   view.innerHTML = `<p class="load" id="prog">Loading runs…</p>`;
@@ -143,7 +143,8 @@ async function species(prod) {
         <tbody>${s.tissue_top.map(t => `<tr><td>${esc(t.tissue)}</td><td class="n">${fmt(t.runs)}</td><td class="n">${fmt(t.pass)}</td><td class="n">${fmt(t.bioprojects)}</td></tr>`).join('')}</tbody></table></div></section>
       <section><h2>Quality control</h2><div class="hist">${s.flags.map(f => `<div class="panel flag"><b>${fmt(f.n)}</b>${esc(f.label)}</div>`).join('')}</div></section>
     </div>
-    <p style="margin-top:24px"><a href="#overview">Back to overview</a></p>`;
+    <p class="note" style="margin-top:24px">${exclNote(s.excluded)}</p>
+    <p><a href="#overview">Back to overview</a></p>`;
 
   const list = document.getElementById('profiles'), pf = document.getElementById('pf');
   const drawList = () => {
