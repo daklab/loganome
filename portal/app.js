@@ -131,6 +131,12 @@ async function species(prod) {
           <p class="note">${fmt(R.filter(r => r.x !== null).length)} runs passing QC; each point is a run.</p>
         </div>
       </div>
+      <h3 style="margin:28px 0 6px">Differentially expressed genes</h3>
+      <div class="ctl"><label for="hmn">Genes</label><select id="hmn"><option>25</option><option selected>50</option><option>100</option></select>
+        <label for="hmcol">Columns</label><select id="hmcol"><option value="auto">Automatic</option><option value="runs">Runs (up to 20 per profile)</option><option value="avg">Profile averages</option></select>
+        <label class="chk"><input type="checkbox" id="hmz" checked> Scale rows (z-score)</label></div>
+      <div class="hmwrap"><canvas id="hm"></canvas><div class="tip" id="hmtip"></div></div>
+      <p class="note" id="hmnote"></p>
       <div class="ctl gbctl" style="margin-top:20px"><label for="gbq">Gene or locus</label><input id="gbq" placeholder="e.g. ACTB or 1:1000000-1100000" aria-label="Gene or locus">
         <button id="gbgo" type="button">Go</button>
         <label class="chk"><input type="checkbox" id="gbscale"> Same coverage scale</label>
@@ -160,19 +166,21 @@ async function species(prod) {
   const st = (s.sample_types || []).map(t => t.type).filter(t => t !== 'unknown');
   const tis = s.tissue_top.map(t => t.tissue).filter(t => t !== 'unknown');
   const map = umap(R, { t: tis, g: grp, s: st }, sel, byId, id => toggle(id));
+  const heat = heatmap(prod, P, byId, sel, loc => gb.goto(loc));
   const gb = await browser(prod, s, P, sel);
+  const changed = () => { drawList(); map.draw(); gb.sync(); heat.update(); };
   function toggle(id, on) {
     const want = on === undefined ? !sel.has(id) : on;
     if (want) pick(id); else unpick(id);
-    drawList(); map.draw(); gb.sync();
+    changed();
   }
   list.addEventListener('change', e => { const id = Number(e.target.dataset.id); if (!Number.isNaN(id)) toggle(id, e.target.checked); });
   pf.addEventListener('input', drawList);
-  document.getElementById('pclear').addEventListener('click', () => { [...sel.keys()].forEach(unpick); free.splice(0, free.length, ...PAL); extra = 0; drawList(); map.draw(); gb.sync(); });
+  document.getElementById('pclear').addEventListener('click', () => { [...sel.keys()].forEach(unpick); free.splice(0, free.length, ...PAL); extra = 0; changed(); });
   document.getElementById('pall').addEventListener('click', () => {
     const term = pf.value.trim().toLowerCase();
     P.filter(p => !term || p.name.toLowerCase().includes(term)).forEach(p => pick(p.id));
-    drawList(); map.draw(); gb.sync();
+    changed();
   });
 }
 
@@ -263,6 +271,176 @@ function patchArcs(track) {
   return true;
 }
 
+// ---------------------------------------------------------------- differential expression heatmap
+// Per-profile mean and SD of log(1 + CPM) for every gene, and up to 20 subsampled runs per profile, are
+// precomputed (expr/ on Hugging Face). Genes are ranked by the variance of the selected profiles' means over
+// their mean within-profile variance (one profile: against all others pooled); rows and columns are clustered
+// by average linkage on Euclidean distance.
+const exprCache = {};
+async function loadExpr(prod) {
+  if (exprCache[prod]) return exprCache[prod];
+  const base = `${GB}${prod}/expr/`;
+  const meta = await getJSON(await cdn(base + 'meta.json'));
+  const buf = new Uint8Array(await (await fetch(await cdn(base + 'stats.bin'))).arrayBuffer());
+  const P = meta.profiles.length, G = meta.genes.length;
+  return (exprCache[prod] = {meta, P, G, base, k: 1 / meta.scale, pidx: Object.fromEntries(meta.profiles.map((p, i) => [p, i])),
+                             mean: buf.subarray(0, P * G), sd: buf.subarray(P * G, 2 * P * G), runs: {}});
+}
+const profileRuns = async (E, pid) => E.runs[pid] || (E.runs[pid] = new Uint8Array(await (await fetch(await cdn(`${E.base}runs_p${pid}.bin`))).arrayBuffer()));
+
+function deGenes(E, ids, nTop) {
+  const {G, mean, sd, k, meta, pidx} = E;
+  const sel = ids.filter(id => id in pidx).map(id => pidx[id]);
+  const groups = sel.map(i => ({m: g => mean[i * G + g] * k, v: g => (sd[i * G + g] * k) ** 2}));
+  if (sel.length === 1) {  // one profile against all others pooled (weighted by runs)
+    const others = meta.profiles.map((_, j) => j).filter(j => j !== sel[0]);
+    const N = others.reduce((a, j) => a + meta.n[j], 0) || 1;
+    const rm = new Float32Array(G), rv = new Float32Array(G);
+    for (let g = 0; g < G; g++) {
+      let s1 = 0, s2 = 0;
+      for (const j of others) { const m = mean[j * G + g] * k, v = (sd[j * G + g] * k) ** 2; s1 += meta.n[j] * m; s2 += meta.n[j] * (v + m * m); }
+      rm[g] = s1 / N; rv[g] = Math.max(s2 / N - rm[g] ** 2, 0);
+    }
+    groups.push({m: g => rm[g], v: g => rv[g]});
+  }
+  const score = new Float32Array(G);
+  for (let g = 0; g < G; g++) {
+    let mu = 0, mx = 0, wv = 0;
+    for (const q of groups) { const m = q.m(g); mu += m; mx = Math.max(mx, m); wv += q.v(g); }
+    mu /= groups.length; wv /= groups.length;
+    let bv = 0; for (const q of groups) bv += (q.m(g) - mu) ** 2;
+    score[g] = mx >= 1 ? (bv / groups.length) / (wv + 0.05) : -1;
+  }
+  return [...score.keys()].sort((a, b) => score[b] - score[a]).slice(0, nTop).filter(g => score[g] > 0);
+}
+
+function hclust(V) {  // average linkage on Euclidean distance; returns leaf order and merges [a, b, height] (nodes >= n are merges)
+  const n = V.length;
+  if (n < 2) return {order: [...Array(n).keys()], merges: []};
+  const D = new Float64Array(n * n);
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+    let d = 0; const a = V[i], b = V[j]; for (let t = 0; t < a.length; t++) d += (a[t] - b[t]) ** 2;
+    D[i * n + j] = D[j * n + i] = Math.sqrt(d);
+  }
+  const size = new Array(n).fill(1), on = new Array(n).fill(true), node = [...Array(n).keys()], nn = new Int32Array(n), nd = new Float64Array(n);
+  const near = i => { let b = -1, bd = Infinity; for (let j = 0; j < n; j++) if (on[j] && j !== i && D[i * n + j] < bd) { bd = D[i * n + j]; b = j; } nn[i] = b; nd[i] = bd; };
+  for (let i = 0; i < n; i++) near(i);
+  const merges = [], kids = {};
+  for (let step = 0; step < n - 1; step++) {
+    let i = -1, bd = Infinity;
+    for (let a = 0; a < n; a++) if (on[a] && nd[a] < bd) { bd = nd[a]; i = a; }
+    const j = nn[i];
+    for (let t = 0; t < n; t++) if (on[t] && t !== i && t !== j) { const d = (size[i] * D[i * n + t] + size[j] * D[j * n + t]) / (size[i] + size[j]); D[i * n + t] = D[t * n + i] = d; }
+    on[j] = false; size[i] += size[j];
+    const id = n + merges.length; merges.push([node[i], node[j], bd]); kids[id] = [node[i], node[j]]; node[i] = id;
+    near(i);
+    for (let t = 0; t < n; t++) if (on[t] && t !== i && (nn[t] === i || nn[t] === j)) near(t);
+  }
+  const order = [], walk = x => { if (x < n) order.push(x); else { walk(kids[x][0]); walk(kids[x][1]); } };
+  walk(n + merges.length - 1);
+  return {order, merges};
+}
+
+function heatmap(prod, P, byId, sel, goto) {
+  const cv = document.getElementById('hm'), tip = document.getElementById('hmtip'), note = document.getElementById('hmnote');
+  let E = null, model = null, timer = null, token = 0;
+  const say = t => { note.textContent = t; };
+  const draw = () => {
+    const g = cv.getContext('2d'), d = devicePixelRatio || 1;
+    if (!model) { cv.width = cv.clientWidth * d; cv.height = 40 * d; cv.style.height = '40px'; return; }
+    const {rows, cols, X, rowTree, colTree, z} = model;
+    const nameW = 110, dendW = 50, dendH = 48, barH = 10, cellH = rows.length > 60 ? 11 : 14;
+    const W = cv.clientWidth, H = dendH + barH + 4 + rows.length * cellH + 6;
+    cv.style.height = H + 'px'; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+    const x0 = dendW, cw = Math.max(1, (W - dendW - nameW - 6) / cols.length), y0 = dendH + barH + 4;
+    g.clearRect(0, 0, W, H);
+    const col = v => {
+      if (z) { const t = Math.max(-1, Math.min(1, v / 2.5)); return t >= 0 ? `rgb(255,${Math.round(255 - 200 * t)},${Math.round(255 - 215 * t)})` : `rgb(${Math.round(255 + 215 * t)},${Math.round(255 + 160 * t)},255)`; }
+      const t = Math.min(1, v / model.vmax); return `rgb(${Math.round(255 - 244 * t)},${Math.round(255 - 224 * t)},${Math.round(255 - 180 * t)})`;
+    };
+    rowTree.order.forEach((r, ri) => colTree.order.forEach((c, ci) => { g.fillStyle = col(X[r][c]); g.fillRect(x0 + ci * cw, y0 + ri * cellH, Math.ceil(cw), cellH); }));
+    colTree.order.forEach((c, ci) => { g.fillStyle = sel.get(cols[c].pid) || OTHER; g.fillRect(x0 + ci * cw, dendH, Math.ceil(cw), barH); });
+    g.fillStyle = '#10183a'; g.font = `${cellH > 11 ? 12 : 10}px "Red Hat Text",sans-serif`; g.textBaseline = 'middle';
+    rowTree.order.forEach((r, ri) => g.fillText(rows[r].name, x0 + cols.length * cw + 6, y0 + ri * cellH + cellH / 2));
+    // dendrograms
+    const dend = (tree, n, pos, horizontal) => {
+      const hmax = Math.max(...tree.merges.map(m => m[2]), 1e-9), at = {}, ht = {};
+      tree.order.forEach((leaf, i) => { at[leaf] = pos(i); ht[leaf] = 0; });
+      g.strokeStyle = '#8a93b5'; g.lineWidth = 1; g.beginPath();
+      tree.merges.forEach(([a, b, h], k) => {
+        const id = n + k, ha = ht[a], hb = ht[b];
+        at[id] = (at[a] + at[b]) / 2; ht[id] = h;
+        const L = v => (horizontal ? dendH - 2 - (v / hmax) * (dendH - 6) : dendW - 2 - (v / hmax) * (dendW - 6));
+        if (horizontal) { g.moveTo(at[a], L(ha)); g.lineTo(at[a], L(h)); g.lineTo(at[b], L(h)); g.lineTo(at[b], L(hb)); }
+        else { g.moveTo(L(ha), at[a]); g.lineTo(L(h), at[a]); g.lineTo(L(h), at[b]); g.lineTo(L(hb), at[b]); }
+      });
+      g.stroke();
+    };
+    if (cols.length > 1) dend(colTree, cols.length, i => x0 + (i + 0.5) * cw, true);
+    if (rows.length > 1) dend(rowTree, rows.length, i => y0 + (i + 0.5) * cellH, false);
+    model.geom = {x0, y0, cw, cellH, nameX: x0 + cols.length * cw};
+  };
+  const update = () => { clearTimeout(timer); timer = setTimeout(run, 250); };
+  async function run() {
+    const my = ++token;
+    if (!E) {
+      say('Loading expression summaries…');
+      try { E = await loadExpr(prod); } catch (e) { model = null; draw(); say('Expression summaries for this species are not available yet.'); return; }
+    }
+    const ids = [...sel.keys()].filter(id => id in E.pidx);
+    if (!ids.length) { model = null; draw(); say('Select one or more profiles.'); return; }
+    const nTop = Number(document.getElementById('hmn').value), z = document.getElementById('hmz').checked;
+    const genes = deGenes(E, ids, nTop);
+    let mode = document.getElementById('hmcol').value;
+    const nRuns = ids.reduce((a, id) => a + (E.meta.runs[id] || []).length, 0);
+    if (mode === 'auto') mode = ids.length >= 2 && nRuns <= 600 ? 'runs' : 'avg';
+    let cols, X;
+    const G = E.G, k = E.k;
+    if (mode === 'runs') {
+      const bufs = await Promise.all(ids.map(id => profileRuns(E, id)));
+      if (my !== token) return;
+      cols = []; ids.forEach((id, i) => (E.meta.runs[id] || []).forEach((acc, j) => cols.push({pid: id, acc, buf: bufs[i], j, m: E.meta.runs[id].length})));
+      X = genes.map(gg => Float32Array.from(cols, c => c.buf[gg * c.m + c.j] * k));
+    } else {
+      const show = ids.length === 1 ? E.meta.profiles : ids;  // one profile: show it against every other profile
+      cols = show.map(id => ({pid: id}));
+      X = genes.map(gg => Float32Array.from(cols, c => E.mean[E.pidx[c.pid] * G + gg] * k));
+    }
+    const raw = X.map(r => Float32Array.from(r));
+    if (z) X = X.map(r => { const m = r.reduce((a, b) => a + b, 0) / r.length, sdv = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) || 1; return r.map(v => (v - m) / Math.max(sdv, 0.1)); });
+    const rowTree = hclust(X), colTree = hclust(cols.map((_, c) => Float32Array.from(X, r => r[c])));
+    if (my !== token) return;
+    model = {rows: genes.map(gg => ({g: gg, name: E.meta.names[gg], locus: E.meta.loci[gg]})), cols, X, raw, rowTree, colTree, z,
+             vmax: Math.max(...raw.map(r => Math.max(...r)), 1)};
+    draw();
+    say(`${genes.length} genes with the most variable expression between the selected profiles${ids.length === 1 ? ' (one profile: against all others)' : ''}; ` +
+        `${mode === 'runs' ? `${cols.length} runs (up to 20 per profile, across projects)` : `${cols.length} profile averages`}. ` +
+        `Expression is ${E.meta.measure}${z ? ', scaled per gene' : ''}. Click a gene to show it in the genome browser.`);
+  }
+  const hit = e => {
+    if (!model?.geom) return null;
+    const b = cv.getBoundingClientRect(), X = e.clientX - b.left, Y = e.clientY - b.top, {x0, y0, cw, cellH, nameX} = model.geom;
+    const ri = Math.floor((Y - y0) / cellH), ci = Math.floor((X - x0) / cw);
+    if (ri < 0 || ri >= model.rows.length || X < x0) return null;
+    return {r: model.rowTree.order[ri], c: X < nameX && ci < model.cols.length ? model.colTree.order[ci] : null, X, Y, b};
+  };
+  cv.addEventListener('mousemove', e => {
+    const h = hit(e);
+    if (!h) { tip.style.display = 'none'; cv.style.cursor = ''; return; }
+    const row = model.rows[h.r], c = h.c == null ? null : model.cols[h.c];
+    const what = c ? `${c.acc ? c.acc + ' · ' : ''}${headName(byId[c.pid]?.name || '')} · ${model.raw[h.r][h.c].toFixed(2)}` : 'click to show in the browser';
+    tip.textContent = `${row.name} · ${what}`;
+    tip.style.display = 'block'; tip.style.left = Math.min(h.X + 12, h.b.width - 270) + 'px'; tip.style.top = (h.Y + 12) + 'px';
+    cv.style.cursor = 'pointer';
+  });
+  cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+  cv.addEventListener('click', e => { const h = hit(e); if (h) goto(model.rows[h.r].locus); });
+  ['hmn', 'hmcol', 'hmz'].forEach(id => document.getElementById(id).addEventListener('change', update));
+  new ResizeObserver(() => draw()).observe(cv);
+  update();
+  return {update};
+}
+
 // Hugging Face counts every request to a /resolve/ URL against a per-IP limit (3,000 per 5 minutes), and
 // igv makes one per byte-range read. Resolve each file once to its signed CDN URL (valid about an hour,
 // CORS open) and reuse it; links are refreshed after 45 minutes.
@@ -287,7 +465,7 @@ async function profileTrack(base, p, name, color, compact = false) {
 
 async function browser(prod, s, P, sel) {
   const box = document.getElementById('igv'), note = document.getElementById('gbnote');
-  const none = { sync() {} };
+  const none = { sync() {}, goto() {} };
   const say = html => { box.innerHTML = `<p style="padding:16px;margin:0">${html}</p>`; };
   if (!PUBLIC && location.protocol !== 'http:') { say(`The genome browser loads its tracks from Hugging Face and runs on the public site, <a href="https://daklab.org/loganome/#sp-${slug(prod)}">daklab.org/loganome</a>.`); return none; }
   const base = `${GB}${prod}/`;
@@ -349,7 +527,7 @@ async function browser(prod, s, P, sel) {
   clearInterval(window.__cdnRefresh);
   window.__cdnRefresh = setInterval(() => { if (document.body.contains(box)) sync(true); else clearInterval(window.__cdnRefresh); }, CDN_TTL);
   document.getElementById('gbmin').addEventListener('change', () => sync(true));
-  return { sync: () => sync(false) };
+  return { sync: () => sync(false), goto: loc => { gbBrowser.search(loc); box.scrollIntoView({behavior: 'smooth', block: 'start'}); } };
 }
 
 function route() {
