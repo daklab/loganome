@@ -46,6 +46,9 @@ prof = pl.read_parquet(BR / "profiles.parquet").sort("profile")
 fai = pl.read_csv(D / "ref" / prod / "genome.fa.fai", separator="\t", has_header=False,
                   new_columns=["chrom", "len", "a", "b", "c"], schema_overrides={"chrom": pl.Utf8})
 sizes = dict(fai.select("chrom", "len").iter_rows())
+# .tbi indexes cannot address positions beyond 2^29 (e.g. opossum chromosomes); use CSI there (igv.js reads both)
+IDX = ".csi" if max(sizes.values()) >= 2 ** 29 else ".tbi"
+TABIX = "tabix -C" if IDX == ".csi" else "tabix"
 order = {c: i for i, c in enumerate(fai["chrom"])}
 
 # ---- coverage bigWigs
@@ -85,13 +88,13 @@ for (p,), g in jx.group_by("profile", maintain_order=True):
         for c, s, e, dp, nr, an, st, mo in g.select("chrom", "start", "end", "depth", "n_runs", "annotated", "strand", "motif").iter_rows():
             d = max(1, int(round(dp)))
             f.write(f"{c}\t{s}\t{e}\t{B.junction_bed_name(mo, d, nr, an)}\t{d}\t{st}\n")
-    sh(f"{HTS} bgzip -f -l 9 {path} && tabix -f -p bed {path}.gz")
+    sh(f"{HTS} bgzip -f -l 9 {path} && {TABIX} -f -p bed {path}.gz")
 print(f"{prod}: junctions for {jx['profile'].n_unique()} profiles, {jx.height} rows", flush=True)
 
 # ---- genes, search index, reference
 gtf = D / "ref" / prod / "genes.gtf.gz"
 sh(f"{HTS} zcat {gtf} | grep -v '^#' | awk -F'\\t' '$3==\"gene\"||$3==\"transcript\"||$3==\"exon\"||$3==\"CDS\"||$3==\"UTR\"||$3==\"five_prime_utr\"||$3==\"three_prime_utr\"' "
-   f"| sort -t$'\\t' -k1,1 -k4,4n | bgzip -l 9 > {OUT}/genes.gtf.gz && tabix -f -p gff {OUT}/genes.gtf.gz")
+   f"| sort -t$'\\t' -k1,1 -k4,4n | bgzip -l 9 > {OUT}/genes.gtf.gz && {TABIX} -f -p gff {OUT}/genes.gtf.gz")
 genes = {}
 with gzip.open(gtf, "rt") as f:
     for line in f:
@@ -117,7 +120,7 @@ s, e = map(int, r.split("-"))
 pad = max(2000, (e - s) // 5)
 have_cov = {int(p.stem[1:]) for p in (OUT / "coverage").glob("p*.bw")}
 have_j = {int(p.name.split(".")[0][1:]) for p in (OUT / "junctions").glob("p*.bed.gz")}
-manifest = {"prod": prod, "default_locus": f"{c}:{max(1, s - pad)}-{e + pad}", "units": "per 1e10 aligned bases",
+manifest = {"prod": prod, "default_locus": f"{c}:{max(1, s - pad)}-{e + pad}", "units": "per 1e10 aligned bases", "index_ext": IDX,
             "profiles": [{"id": r["profile"], "name": r["name"], "tissue_group": r["tissue_group"], "sample_class": r["sample_class"],
                           "n_runs": r["n_runs"], "n_projects": r["n_projects"], "n_outliers": r["n_outliers"],
                           "coverage": f"coverage/p{r['profile']}.bw" if r["profile"] in have_cov else None,

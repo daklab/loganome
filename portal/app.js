@@ -543,10 +543,10 @@ async function cdn(u) {
   return url;
 }
 
-async function profileTrack(base, p, name, color, compact = false) {
+async function profileTrack(base, p, name, color, compact = false, idx = '.tbi') {
   const t = {type: 'merged', name: `${name} (${p.n_runs} runs)`, height: compact ? 60 : 110, order: 10 + p.id, pid: p.id, tracks: []};
   if (p.coverage) t.tracks.push({type: 'wig', format: 'bigwig', url: await cdn(base + p.coverage), color, autoscaleGroup: document.getElementById('gbscale')?.checked ? 'cov' : undefined});
-  if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: await cdn(base + p.junctions), indexURL: await cdn(base + p.junctions + '.tbi'),
+  if (p.junctions) t.tracks.push({type: 'spliceJunctions', format: 'bed', url: await cdn(base + p.junctions), indexURL: await cdn(base + p.junctions + (idx || '.tbi')),
     arcColor: tint(color, 0.3), thicknessBasedOn: 'numUniqueReads', bounceHeightBasedOn: 'thickness', labelUniqueReadCount: true,
     labelMultiMappedReadCount: false, minUniquelyMappedReads: Number(document.getElementById('gbmin')?.value || 1)});
   return t;
@@ -565,7 +565,7 @@ async function browser(prod, s, P, sel) {
   const nameOf = id => (P.find(p => p.id === id) || files[id]).name;
   if (gbBrowser) { igv.removeBrowser(gbBrowser); gbBrowser = null; }
   box.innerHTML = '';
-  const [twoBit, sizes, gtf, gtfi] = await Promise.all(['genome.2bit', 'chrom.sizes', 'genes.gtf.gz', 'genes.gtf.gz.tbi'].map(f => cdn(base + f)));
+  const [twoBit, sizes, gtf, gtfi] = await Promise.all(['genome.2bit', 'chrom.sizes', 'genes.gtf.gz', 'genes.gtf.gz' + (man.index_ext || '.tbi')].map(f => cdn(base + f)));
   gbBrowser = await igv.createBrowser(box, {
     reference: {id: prod, name: s.name, twoBitURL: twoBit, chromSizesURL: sizes},
     locus: man.default_locus, showSampleNames: false,
@@ -577,8 +577,8 @@ async function browser(prod, s, P, sel) {
     loading.add(id);
     try {
       const compact = sel.size > 12;
-      let t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact));
-      if (t && patchArcs(t)) { gbBrowser.removeTrack(t); t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact)); }
+      let t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact, man.index_ext));
+      if (t && patchArcs(t)) { gbBrowser.removeTrack(t); t = await gbBrowser.loadTrack(await profileTrack(base, files[id], nameOf(id), c, compact, man.index_ext)); }
       if (!sel.has(id) || sel.get(id) !== c) gbBrowser.removeTrack(t);   // deselected or recoloured while loading
     } finally { loading.delete(id); }
   };
