@@ -293,6 +293,25 @@ Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentra
 
 **Caveat**: junction sums miss single-exon genes and favour genes with many introns, so this is a relative measure, not TPM.
 
+## Portal: differential-splicing heatmap (2026-12-09)
+
+**Precomputed data** (`scripts/v1/browser_splicing.py`)
+- Junctions are pooled over profile runs (bulk, QC pass, outliers excluded). A junction is kept if annotated, or if it has a canonical motif, length ≤ the 99th-percentile protein-coding intron, and appears in ≥ max(10, 1% of profile runs) runs.
+- Leafcutter-style clustering:
+  - introns sharing a start or end on the same strand are linked into connected components;
+  - introns with < 1% of their cluster's pooled weight are removed and the rest re-clustered until stable;
+  - clusters need ≥2 introns, pooled weight ≥30, and ≥1 annotated intron.
+- Requiring recurrence and an annotated intron took zebra finch from 712k introns / 149k clusters / 177 MB to 70k / 23k / 18 MB.
+- PSI per run is intron weight / cluster weight, defined when the cluster has ≥10 weight in that run.
+- Stored: per-profile mean and SD of PSI and covered-run counts per cluster (`stats.bin`), plus PSI of the same subsampled runs as the expression heatmap (`runs_p<k>.bin`, 255 = not covered).
+
+**Ranking** (in the browser)
+- A profile counts only if the cluster is covered in ≥25% (and ≥3) of its runs. Without this, sparse clusters with binary PSIs dominated.
+- Score: variance of profile mean PSI / (mean within-profile variance + 0.01), requiring a range ≥0.1. With one profile selected, it is compared against the others pooled, weighted by covered runs.
+- One row per cluster, its top intron. Missing values are drawn grey and imputed with the row mean for clustering. Raw PSI by default, z-score optional. Clicking opens the cluster span in igv.
+- Zebra finch example: ESRP2 and other epithelial/liver splicing, and a block of testis-specific introns.
+- The heatmap code is a generic component (`heatmap(prefix, source, ...)`) with expression and splicing sources.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
