@@ -274,6 +274,25 @@ Pass rates (v1 QC): rat 86%, zebrafish 73%, *M. mulatta* 47%. Failures concentra
 - Profile picker grouped by tissue; gene search via `genes.json`; optional shared coverage scale; minimum junction depth.
 - The browser cannot run inside the claude.ai artifact, whose CSP blocks external fetches. There it links to the public site.
 
+## Portal: differential-expression heatmap (2026-12-09)
+
+**Precomputed data** (`scripts/v1/browser_expression.py`, about 10 s to minutes per species)
+- Expression measure: log(1 + CPM) of per-gene junction sums over protein-coding genes detected in ≥1% of profile runs, outliers excluded. That is 14–17k genes per species.
+- Stored in `browser/<sp>/expr/` on HF:
+  - per-profile mean and SD (`stats.bin`, uint8, value × 18);
+  - up to 20 runs per profile chosen round-robin across projects (`runs_p<k>.bin`, gene-major uint8);
+  - `meta.json` with genes, names, loci, profile sizes and subsampled accessions.
+- Dog: 81 profiles, 1,574 subsampled runs, 30 MB.
+
+**In the browser** (app.js `heatmap`)
+- Ranking: genes are scored by the variance of the selected profiles' means divided by (mean within-profile variance + 0.05). The maximum mean must be ≥ 1. With one profile selected, it is compared against all other profiles pooled.
+- Columns: subsampled runs when ≥2 profiles are selected and ≤600 runs result; otherwise profile averages (a single selection shows every profile's average).
+- Rows are z-scored (optional). Rows and columns are clustered by average linkage on Euclidean distance (O(n²) memory, nearest-neighbour updates). There is a profile colour bar and dendrograms.
+- Clicking a gene calls igv search on its locus.
+- Speed: 0.3–0.5 s for dog, whether all 81 profiles or one is selected, so WebGPU isn't needed.
+
+**Caveat**: junction sums miss single-exon genes and favour genes with many introns, so this is a relative measure, not TPM.
+
 ## Open issues
 
 - Coverage is unstranded (Logan stores k-mers without strand); stranded tracks would need splice motifs or the annotation to assign strand.
