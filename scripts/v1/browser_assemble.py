@@ -52,13 +52,16 @@ TABIX = "tabix -C" if IDX == ".csi" else "tabix"
 order = {c: i for i, c in enumerate(fai["chrom"])}
 
 # ---- coverage bigWigs
+done = {int(f.stem[1:]) for f in (OUT / "coverage").glob("p*.bw")}
+todo = set(prof["profile"].to_list()) - done
 cov = pl.concat([pl.read_parquet(p) for p in sorted((BR / "cov").glob("task_*.parquet")) if "tmp" not in p.name]) \
-        .filter(pl.col("val") >= COV_MIN)
+        .filter((pl.col("val") >= COV_MIN) & pl.col("profile").is_in(list(todo))) if todo else pl.DataFrame(
+        schema={"profile": pl.Int32, "chrom": pl.Utf8, "start": pl.Int64, "end": pl.Int64, "val": pl.Float32})
 cov = cov.with_columns(pl.col("chrom").replace_strict(order, return_dtype=pl.Int64).alias("o"), (pl.col("val") * SCALE).alias("val"))
 for (p,), g in cov.sort("profile", "o", "start").group_by("profile", maintain_order=True):
     figwig.write_bigwig(str(OUT / "coverage" / f"p{p}.bw"), sizes, g["chrom"].to_list(), g["start"].to_numpy(),
                         g["val"].to_numpy().astype(np.float32), ends=g["end"].to_numpy(), zooms=6, level=9, n_jobs=4)
-print(f"{prod}: {cov['profile'].n_unique()} bigWigs", flush=True)
+print(f"{prod}: {cov['profile'].n_unique()} bigWigs written ({len(done)} already present)", flush=True)
 del cov
 
 # ---- junctions per profile
@@ -68,14 +71,25 @@ pc = J.annotated_introns(exons.filter(pl.col("gene_biotype") == "protein_coding"
 max_len = int(pc.select((pl.col("end") - pl.col("start")).quantile(0.99)).item())
 mem = pl.read_parquet(BR / "members.parquet").filter(~pl.col("outlier") & pl.col("profile").is_not_null()).select("acc", "profile")
 norm = prof.select("profile", (pl.col("kabp_aligned") / 1e9 / SCALE).alias("norm"))
-con = A.connect(Path(f"/scratch/{Path.home().name}_loganome_gba/{prod}"), threads=8, memory="60GB")
-con.register("mem", mem.to_arrow())
+con = A.connect(Path(f"/scratch/{Path.home().name}_loganome_gba/{prod}"), threads=8, memory="100GB")
 con.register("nrm", norm.to_arrow())
 files = sorted(str(p) for p in (D / "out" / prod).glob("b*/junctions.parquet"))
-jx = pl.from_arrow(con.execute(f"""
-    SELECT m.profile, j.chrom, j.start, j."end", sum(j.w) / any_value(n.norm) AS depth, count(*) AS n_runs
-    FROM read_parquet({files}) j JOIN mem m USING (acc) JOIN nrm n USING (profile)
-    GROUP BY ALL HAVING sum(j.w) / any_value(n.norm) >= {J_MIN}""").to_arrow_table())
+# profiles in batches of about 8,000 runs: one query over all runs of large species (rat) exhausted memory
+sizes_p = mem.group_by("profile").len().sort("profile")
+batches, cur, n = [], [], 0
+for pid, k in sizes_p.iter_rows():
+    if cur and n + k > 8000:
+        batches.append(cur); cur, n = [], 0
+    cur.append(pid); n += k
+batches.append(cur)
+parts = []
+for b in batches:
+    con.register("mem", mem.filter(pl.col("profile").is_in(b)).to_arrow())
+    parts.append(pl.from_arrow(con.execute(f"""
+        SELECT m.profile, j.chrom, j.start, j."end", sum(j.w) / any_value(n.norm) AS depth, count(*) AS n_runs
+        FROM read_parquet({files}) j JOIN mem m USING (acc) JOIN nrm n USING (profile)
+        GROUP BY ALL HAVING sum(j.w) / any_value(n.norm) >= {J_MIN}""").to_arrow_table()))
+jx = pl.concat(parts)
 jx = jx.join(intr.with_columns(pl.lit(True).alias("annotated")), on=["chrom", "start", "end"], how="left") \
        .with_columns(pl.col("annotated").fill_null(False))
 jx = jx.filter(pl.col("annotated") | ((pl.col("n_runs") >= 2) & (pl.col("end") - pl.col("start") <= max_len)))
