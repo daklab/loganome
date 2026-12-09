@@ -131,12 +131,8 @@ async function species(prod) {
           <p class="note">${fmt(R.filter(r => r.x !== null).length)} runs passing QC; each point is a run.</p>
         </div>
       </div>
-      <h3 style="margin:28px 0 6px">Differentially expressed genes</h3>
-      <div class="ctl"><label for="hmn">Genes</label><select id="hmn"><option>25</option><option selected>50</option><option>100</option></select>
-        <label for="hmcol">Columns</label><select id="hmcol"><option value="auto">Automatic</option><option value="runs">Runs (up to 20 per profile)</option><option value="avg">Profile averages</option></select>
-        <label class="chk"><input type="checkbox" id="hmz" checked> Scale rows (z-score)</label></div>
-      <div class="hmwrap"><canvas id="hm"></canvas><div class="tip" id="hmtip"></div></div>
-      <p class="note" id="hmnote"></p>
+      ${hmBlock('he', 'Differentially expressed genes', 'Genes', true)}
+      ${hmBlock('hs', 'Differentially spliced introns', 'Clusters', false)}
       <div class="ctl gbctl" style="margin-top:20px"><label for="gbq">Gene or locus</label><input id="gbq" placeholder="e.g. ACTB or 1:1000000-1100000" aria-label="Gene or locus">
         <button id="gbgo" type="button">Go</button>
         <label class="chk"><input type="checkbox" id="gbscale"> Same coverage scale</label>
@@ -166,9 +162,10 @@ async function species(prod) {
   const st = (s.sample_types || []).map(t => t.type).filter(t => t !== 'unknown');
   const tis = s.tissue_top.map(t => t.tissue).filter(t => t !== 'unknown');
   const map = umap(R, { t: tis, g: grp, s: st }, sel, byId, id => toggle(id));
-  const heat = heatmap(prod, P, byId, sel, loc => gb.goto(loc));
+  const heat = heatmap('he', exprSource(prod), byId, sel, loc => gb.goto(loc));
+  const heatS = heatmap('hs', spliceSource(prod), byId, sel, loc => gb.goto(loc));
   const gb = await browser(prod, s, P, sel);
-  const changed = () => { drawList(); map.draw(); gb.sync(); heat.update(); };
+  const changed = () => { drawList(); map.draw(); gb.sync(); heat.update(); heatS.update(); };
   function toggle(id, on) {
     const want = on === undefined ? !sel.has(id) : on;
     if (want) pick(id); else unpick(id);
@@ -288,6 +285,14 @@ async function loadExpr(prod) {
 }
 const profileRuns = async (E, pid) => E.runs[pid] || (E.runs[pid] = new Uint8Array(await (await fetch(await cdn(`${E.base}runs_p${pid}.bin`))).arrayBuffer()));
 
+const hmBlock = (pre, title, unit, zdef) => `
+      <h3 style="margin:28px 0 6px">${title}</h3>
+      <div class="ctl"><label for="${pre}n">${unit}</label><select id="${pre}n"><option>25</option><option selected>50</option><option>100</option></select>
+        <label for="${pre}col">Columns</label><select id="${pre}col"><option value="auto">Automatic</option><option value="runs">Runs (up to 20 per profile)</option><option value="avg">Profile averages</option></select>
+        <label class="chk"><input type="checkbox" id="${pre}z" ${zdef ? 'checked' : ''}> Scale rows (z-score)</label></div>
+      <div class="hmwrap"><canvas id="${pre}cv"></canvas><div class="tip" id="${pre}tip"></div></div>
+      <p class="note" id="${pre}note"></p>`;
+
 function deGenes(E, ids, nTop) {
   const {G, mean, sd, k, meta, pidx} = E;
   const sel = ids.filter(id => id in pidx).map(id => pidx[id]);
@@ -341,36 +346,40 @@ function hclust(V) {  // average linkage on Euclidean distance; returns leaf ord
   return {order, merges};
 }
 
-function heatmap(prod, P, byId, sel, goto) {
-  const cv = document.getElementById('hm'), tip = document.getElementById('hmtip'), note = document.getElementById('hmnote');
-  let E = null, model = null, timer = null, token = 0;
+// Generic clustered heatmap over the selected profiles. `src` supplies: load() -> data, rank(data, ids, n) -> rows,
+// values(data, rows, ids, mode) -> {cols, X} (NaN = missing), label(row), locus(row), describe(...).
+function heatmap(pre, src, byId, sel, goto) {
+  const $ = id => document.getElementById(pre + id);
+  const cv = $('cv'), tip = $('tip'), note = $('note');
+  let data = null, model = null, timer = null, token = 0;
   const say = t => { note.textContent = t; };
   const draw = () => {
     const g = cv.getContext('2d'), d = devicePixelRatio || 1;
     if (!model) { cv.width = cv.clientWidth * d; cv.height = 40 * d; cv.style.height = '40px'; return; }
     const {rows, cols, X, rowTree, colTree, z} = model;
-    const nameW = 110, dendW = 50, dendH = 48, barH = 10, cellH = rows.length > 60 ? 11 : 14;
+    g.font = `12px "Red Hat Text",sans-serif`;
+    const nameW = Math.min(260, 12 + Math.max(...rows.map(r => g.measureText(src.label(r)).width))), dendW = 50, dendH = 48, barH = 10, cellH = rows.length > 60 ? 11 : 14;
     const W = cv.clientWidth, H = dendH + barH + 4 + rows.length * cellH + 6;
     cv.style.height = H + 'px'; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
     const x0 = dendW, cw = Math.max(1, (W - dendW - nameW - 6) / cols.length), y0 = dendH + barH + 4;
     g.clearRect(0, 0, W, H);
     const col = v => {
+      if (Number.isNaN(v)) return '#c8ccd8';
       if (z) { const t = Math.max(-1, Math.min(1, v / 2.5)); return t >= 0 ? `rgb(255,${Math.round(255 - 200 * t)},${Math.round(255 - 215 * t)})` : `rgb(${Math.round(255 + 215 * t)},${Math.round(255 + 160 * t)},255)`; }
-      const t = Math.min(1, v / model.vmax); return `rgb(${Math.round(255 - 244 * t)},${Math.round(255 - 224 * t)},${Math.round(255 - 180 * t)})`;
+      const t = Math.max(0, Math.min(1, v / model.vmax)); return `rgb(${Math.round(255 - 244 * t)},${Math.round(255 - 224 * t)},${Math.round(255 - 180 * t)})`;
     };
     rowTree.order.forEach((r, ri) => colTree.order.forEach((c, ci) => { g.fillStyle = col(X[r][c]); g.fillRect(x0 + ci * cw, y0 + ri * cellH, Math.ceil(cw), cellH); }));
     colTree.order.forEach((c, ci) => { g.fillStyle = sel.get(cols[c].pid) || OTHER; g.fillRect(x0 + ci * cw, dendH, Math.ceil(cw), barH); });
     g.fillStyle = '#10183a'; g.font = `${cellH > 11 ? 12 : 10}px "Red Hat Text",sans-serif`; g.textBaseline = 'middle';
-    rowTree.order.forEach((r, ri) => g.fillText(rows[r].name, x0 + cols.length * cw + 6, y0 + ri * cellH + cellH / 2));
-    // dendrograms
+    rowTree.order.forEach((r, ri) => g.fillText(src.label(rows[r]), x0 + cols.length * cw + 6, y0 + ri * cellH + cellH / 2));
     const dend = (tree, n, pos, horizontal) => {
       const hmax = Math.max(...tree.merges.map(m => m[2]), 1e-9), at = {}, ht = {};
       tree.order.forEach((leaf, i) => { at[leaf] = pos(i); ht[leaf] = 0; });
       g.strokeStyle = '#8a93b5'; g.lineWidth = 1; g.beginPath();
+      const L = v => (horizontal ? dendH - 2 - (v / hmax) * (dendH - 6) : dendW - 2 - (v / hmax) * (dendW - 6));
       tree.merges.forEach(([a, b, h], k) => {
         const id = n + k, ha = ht[a], hb = ht[b];
         at[id] = (at[a] + at[b]) / 2; ht[id] = h;
-        const L = v => (horizontal ? dendH - 2 - (v / hmax) * (dendH - 6) : dendW - 2 - (v / hmax) * (dendW - 6));
         if (horizontal) { g.moveTo(at[a], L(ha)); g.lineTo(at[a], L(h)); g.lineTo(at[b], L(h)); g.lineTo(at[b], L(hb)); }
         else { g.moveTo(L(ha), at[a]); g.lineTo(L(h), at[a]); g.lineTo(L(h), at[b]); g.lineTo(L(hb), at[b]); }
       });
@@ -383,39 +392,28 @@ function heatmap(prod, P, byId, sel, goto) {
   const update = () => { clearTimeout(timer); timer = setTimeout(run, 250); };
   async function run() {
     const my = ++token;
-    if (!E) {
-      say('Loading expression summaries…');
-      try { E = await loadExpr(prod); } catch (e) { model = null; draw(); say('Expression summaries for this species are not available yet.'); return; }
+    if (!data) {
+      say('Loading…');
+      try { data = await src.load(); } catch (e) { model = null; draw(); say(src.unavailable); return; }
     }
-    const ids = [...sel.keys()].filter(id => id in E.pidx);
+    const ids = [...sel.keys()].filter(id => src.has(data, id));
     if (!ids.length) { model = null; draw(); say('Select one or more profiles.'); return; }
-    const nTop = Number(document.getElementById('hmn').value), z = document.getElementById('hmz').checked;
-    const genes = deGenes(E, ids, nTop);
-    let mode = document.getElementById('hmcol').value;
-    const nRuns = ids.reduce((a, id) => a + (E.meta.runs[id] || []).length, 0);
+    const n = Number($('n').value), z = $('z').checked;
+    const rows = src.rank(data, ids, n);
+    if (!rows.length) { model = null; draw(); say('No rows pass the filters for this selection.'); return; }
+    let mode = $('col').value;
+    const nRuns = ids.reduce((a, id) => a + (data.meta.runs[id] || []).length, 0);
     if (mode === 'auto') mode = ids.length >= 2 && nRuns <= 600 ? 'runs' : 'avg';
-    let cols, X;
-    const G = E.G, k = E.k;
-    if (mode === 'runs') {
-      const bufs = await Promise.all(ids.map(id => profileRuns(E, id)));
-      if (my !== token) return;
-      cols = []; ids.forEach((id, i) => (E.meta.runs[id] || []).forEach((acc, j) => cols.push({pid: id, acc, buf: bufs[i], j, m: E.meta.runs[id].length})));
-      X = genes.map(gg => Float32Array.from(cols, c => c.buf[gg * c.m + c.j] * k));
-    } else {
-      const show = ids.length === 1 ? E.meta.profiles : ids;  // one profile: show it against every other profile
-      cols = show.map(id => ({pid: id}));
-      X = genes.map(gg => Float32Array.from(cols, c => E.mean[E.pidx[c.pid] * G + gg] * k));
-    }
-    const raw = X.map(r => Float32Array.from(r));
-    if (z) X = X.map(r => { const m = r.reduce((a, b) => a + b, 0) / r.length, sdv = Math.sqrt(r.reduce((a, b) => a + (b - m) ** 2, 0) / r.length) || 1; return r.map(v => (v - m) / Math.max(sdv, 0.1)); });
-    const rowTree = hclust(X), colTree = hclust(cols.map((_, c) => Float32Array.from(X, r => r[c])));
+    const v = await src.values(data, rows, ids, mode);
     if (my !== token) return;
-    model = {rows: genes.map(gg => ({g: gg, name: E.meta.names[gg], locus: E.meta.loci[gg]})), cols, X, raw, rowTree, colTree, z,
-             vmax: Math.max(...raw.map(r => Math.max(...r)), 1)};
+    const raw = v.X;
+    let X = raw.map(r => Float32Array.from(r));
+    if (z) X = X.map(r => { const ok = r.filter(x => !Number.isNaN(x)), m = ok.reduce((a, b) => a + b, 0) / (ok.length || 1), sdv = Math.sqrt(ok.reduce((a, b) => a + (b - m) ** 2, 0) / (ok.length || 1)); return r.map(x => (x - m) / Math.max(sdv, src.minSd)); });
+    const fill = X.map(r => { const ok = r.filter(x => !Number.isNaN(x)), m = ok.length ? ok.reduce((a, b) => a + b, 0) / ok.length : 0; return r.map(x => (Number.isNaN(x) ? m : x)); });
+    const rowTree = hclust(fill), colTree = hclust(v.cols.map((_, c) => Float32Array.from(fill, r => r[c])));
+    model = {rows, cols: v.cols, X, raw, rowTree, colTree, z, vmax: src.vmax ?? Math.max(...raw.map(r => Math.max(...r.filter(x => !Number.isNaN(x)), 0)), 1)};
     draw();
-    say(`${genes.length} genes with the most variable expression between the selected profiles${ids.length === 1 ? ' (one profile: against all others)' : ''}; ` +
-        `${mode === 'runs' ? `${cols.length} runs (up to 20 per profile, across projects)` : `${cols.length} profile averages`}. ` +
-        `Expression is ${E.meta.measure}${z ? ', scaled per gene' : ''}. Click a gene to show it in the genome browser.`);
+    say(src.describe(rows.length, ids.length, mode, v.cols.length, z));
   }
   const hit = e => {
     if (!model?.geom) return null;
@@ -427,18 +425,109 @@ function heatmap(prod, P, byId, sel, goto) {
   cv.addEventListener('mousemove', e => {
     const h = hit(e);
     if (!h) { tip.style.display = 'none'; cv.style.cursor = ''; return; }
-    const row = model.rows[h.r], c = h.c == null ? null : model.cols[h.c];
-    const what = c ? `${c.acc ? c.acc + ' · ' : ''}${headName(byId[c.pid]?.name || '')} · ${model.raw[h.r][h.c].toFixed(2)}` : 'click to show in the browser';
-    tip.textContent = `${row.name} · ${what}`;
+    const row = model.rows[h.r], c = h.c == null ? null : model.cols[h.c], v = c ? model.raw[h.r][h.c] : NaN;
+    const what = c ? `${c.acc ? c.acc + ' · ' : ''}${headName(byId[c.pid]?.name || '')} · ${Number.isNaN(v) ? 'not covered' : v.toFixed(2)}` : 'click to show in the browser';
+    tip.textContent = `${src.label(row)} · ${what}`;
     tip.style.display = 'block'; tip.style.left = Math.min(h.X + 12, h.b.width - 270) + 'px'; tip.style.top = (h.Y + 12) + 'px';
     cv.style.cursor = 'pointer';
   });
   cv.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
-  cv.addEventListener('click', e => { const h = hit(e); if (h) goto(model.rows[h.r].locus); });
-  ['hmn', 'hmcol', 'hmz'].forEach(id => document.getElementById(id).addEventListener('change', update));
+  cv.addEventListener('click', e => { const h = hit(e); if (h) goto(src.locus(model.rows[h.r])); });
+  ['n', 'col', 'z'].forEach(id => $(id).addEventListener('change', update));
   new ResizeObserver(() => draw()).observe(cv);
   update();
   return {update};
+}
+
+const fetchBytes = async u => new Uint8Array(await (await fetch(await cdn(u))).arrayBuffer());
+
+function exprSource(prod) {
+  return {
+    unavailable: 'Expression summaries for this species are not available yet.', minSd: 0.1,
+    load: () => loadExpr(prod),
+    has: (E, id) => id in E.pidx,
+    rank: (E, ids, n) => deGenes(E, ids, n).map(g => ({g, name: E.meta.names[g], locus: E.meta.loci[g]})),
+    label: r => r.name, locus: r => r.locus,
+    async values(E, rows, ids, mode) {
+      const G = E.G, k = E.k;
+      if (mode === 'runs') {
+        const bufs = await Promise.all(ids.map(id => profileRuns(E, id)));
+        const cols = []; ids.forEach((id, i) => (E.meta.runs[id] || []).forEach((acc, j) => cols.push({pid: id, acc, buf: bufs[i], j, m: E.meta.runs[id].length})));
+        return {cols, X: rows.map(r => Float32Array.from(cols, c => c.buf[r.g * c.m + c.j] * k))};
+      }
+      const cols = (ids.length === 1 ? E.meta.profiles : ids).map(id => ({pid: id}));
+      return {cols, X: rows.map(r => Float32Array.from(cols, c => E.mean[E.pidx[c.pid] * G + r.g] * k))};
+    },
+    describe: (nr, ns, mode, nc, z) => `${nr} genes with the most variable expression between the selected profiles${ns === 1 ? ' (one profile: against all others)' : ''}; ` +
+      `${mode === 'runs' ? `${nc} runs (up to 20 per profile, across projects)` : `${nc} profile averages`}. Expression is log(1 + CPM) of per-gene junction sums${z ? ', scaled per gene' : ''}. Click a gene to show it in the genome browser.`,
+  };
+}
+
+// ---- splicing: leafcutter-style intron clusters, PSI = intron weight / cluster weight
+const spliceCache = {};
+async function loadSplice(prod) {
+  if (spliceCache[prod]) return spliceCache[prod];
+  const base = `${GB}${prod}/splice/`;
+  const meta = await getJSON(await cdn(base + 'meta.json'));
+  const buf = await fetchBytes(base + 'stats.bin');
+  const P = meta.profiles.length, I = meta.start.length, C = meta.n_clusters;
+  const span = {};  // cluster span for browsing
+  meta.cluster.forEach((c, i) => { const s = span[c]; if (!s) span[c] = [meta.chrom[i], meta.start[i], meta.end[i]]; else { s[1] = Math.min(s[1], meta.start[i]); s[2] = Math.max(s[2], meta.end[i]); } });
+  return (spliceCache[prod] = {meta, P, I, C, base, span, pidx: Object.fromEntries(meta.profiles.map((p, i) => [p, i])),
+    mean: buf.subarray(0, P * I), sd: buf.subarray(P * I, 2 * P * I), ncov: buf.subarray(2 * P * I, 2 * P * I + P * C), runs: {}});
+}
+
+function dsIntrons(Sd, ids, nTop) {
+  const {I, C, mean, sd, ncov, meta, pidx} = Sd, k = 1 / meta.scale, MISS = meta.missing;
+  const sel = ids.filter(id => id in pidx).map(id => pidx[id]);
+  // a profile's PSI counts only if its cluster is covered in >= 25% (and >= 3) of the profile's runs
+  const ok = (i, t) => mean[i * I + t] !== MISS && ncov[i * C + meta.cluster[t]] >= Math.max(3, 0.25 * (meta.n?.[i] || 0));
+  const groups = sel.map(i => ({m: t => (ok(i, t) ? mean[i * I + t] * k : NaN), v: t => (ok(i, t) ? (sd[i * I + t] * k) ** 2 : NaN)}));
+  if (sel.length === 1) {  // one profile against all others pooled (weighted by covered runs)
+    const others = meta.profiles.map((_, j) => j).filter(j => j !== sel[0]);
+    const rm = new Float32Array(I).fill(NaN), rv = new Float32Array(I).fill(NaN);
+    for (let t = 0; t < I; t++) {
+      const c = meta.cluster[t]; let N = 0, s1 = 0, s2 = 0;
+      for (const j of others) { if (!ok(j, t)) continue; const w = ncov[j * C + c], m = mean[j * I + t] * k, v = (sd[j * I + t] * k) ** 2; N += w; s1 += w * m; s2 += w * (v + m * m); }
+      if (N >= 3) { rm[t] = s1 / N; rv[t] = Math.max(s2 / N - rm[t] ** 2, 0); }
+    }
+    groups.push({m: t => rm[t], v: t => rv[t]});
+  }
+  const best = new Map();  // cluster -> [score, intron]
+  for (let t = 0; t < I; t++) {
+    let n = 0, mu = 0, mn = 1, mx = 0, wv = 0;
+    const ms = [];
+    for (const q of groups) { const m = q.m(t); if (Number.isNaN(m)) continue; ms.push(m); mu += m; mn = Math.min(mn, m); mx = Math.max(mx, m); wv += q.v(t); n++; }
+    if (n < 2 || mx - mn < 0.1) continue;
+    mu /= n; wv /= n;
+    let bv = 0; for (const m of ms) bv += (m - mu) ** 2;
+    const sc = (bv / n) / (wv + 0.01), c = meta.cluster[t];
+    if (!best.has(c) || best.get(c)[0] < sc) best.set(c, [sc, t]);
+  }
+  return [...best.values()].sort((a, b) => b[0] - a[0]).slice(0, nTop).map(x => x[1]);
+}
+
+function spliceSource(prod) {
+  return {
+    unavailable: 'Splicing summaries for this species are not available yet.', minSd: 0.02, vmax: 1,
+    load: () => loadSplice(prod),
+    has: (Sd, id) => id in Sd.pidx,
+    rank: (Sd, ids, n) => dsIntrons(Sd, ids, n).map(t => ({t, c: Sd.meta.cluster[t], gene: Sd.meta.gene[t], chrom: Sd.meta.chrom[t], start: Sd.meta.start[t], end: Sd.meta.end[t], span: Sd.span[Sd.meta.cluster[t]], annot: Sd.meta.annotated[t]})),
+    label: r => `${r.gene || '–'} ${r.chrom}:${r.start + 1}-${r.end}${r.annot ? '' : ' *'}`,
+    locus: r => { const [c, a, b] = r.span, pad = Math.max(200, Math.round((b - a) * 0.15)); return `${c}:${Math.max(1, a - pad)}-${b + pad}`; },
+    async values(Sd, rows, ids, mode) {
+      const k = 1 / Sd.meta.scale, MISS = Sd.meta.missing, I = Sd.I;
+      if (mode === 'runs') {
+        const bufs = await Promise.all(ids.map(id => Sd.runs[id] || (Sd.runs[id] = fetchBytes(`${Sd.base}runs_p${id}.bin`))));
+        const cols = []; ids.forEach((id, i) => (Sd.meta.runs[id] || []).forEach((acc, j) => cols.push({pid: id, acc, buf: bufs[i], j, m: Sd.meta.runs[id].length})));
+        return {cols, X: rows.map(r => Float32Array.from(cols, c => { const v = c.buf[r.t * c.m + c.j]; return v === MISS ? NaN : v * k; }))};
+      }
+      const cols = (ids.length === 1 ? Sd.meta.profiles : ids).map(id => ({pid: id}));
+      return {cols, X: rows.map(r => Float32Array.from(cols, c => { const v = Sd.mean[Sd.pidx[c.pid] * I + r.t]; return v === MISS ? NaN : v * k; }))};
+    },
+    describe: (nr, ns, mode, nc, z) => `${nr} intron clusters with the most variable splicing between the selected profiles${ns === 1 ? ' (one profile: against all others)' : ''}, showing the most variable intron of each; ` +
+      `${mode === 'runs' ? `${nc} runs` : `${nc} profile averages`}. Values are PSI, the intron's share of its cluster's junction weight${z ? ', scaled per intron' : ''}; grey means the cluster is not covered; * marks an unannotated intron. Click an intron to show its cluster in the genome browser.`,
+  };
 }
 
 // Hugging Face counts every request to a /resolve/ URL against a per-IP limit (3,000 per 5 minutes), and
