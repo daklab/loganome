@@ -40,7 +40,7 @@ intr_annot = J.annotated_introns(exons)
 pc = exons.filter(pl.col("gene_biotype") == "protein_coding")
 max_len = int(J.annotated_introns(pc).select((pl.col("end") - pl.col("start")).quantile(0.99)).item())
 files = sorted(str(p) for p in (D / "out" / prod).glob("b*/junctions.parquet"))
-con = A.connect(Path(f"/scratch/{Path.home().name}_loganome_splice/{prod}"), threads=8, memory="60GB")
+con = A.connect(Path(f"/scratch/{Path.home().name}_loganome_splice/{prod}"), threads=8, memory="120GB")
 con.register("mem", mem.to_arrow())
 
 # ---- candidate junctions (pooled over profile runs)
