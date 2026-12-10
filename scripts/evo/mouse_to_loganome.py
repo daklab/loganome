@@ -46,7 +46,7 @@ def convert(study: str):
     rr = pl.read_csv(f["RR"], separator="\t", columns=["chromosome", "start", "end"], schema_overrides={"chromosome": pl.Utf8}) \
            .with_row_index("ji", offset=1).with_columns(pl.col("chromosome").str.replace(r"^chr", "").str.replace(r"^M$", "MT").alias("chrom"),
                                                         (pl.col("start") - 1).alias("start"))
-    mm = pl.read_csv(f["MM"], separator=" ", has_header=False, skip_rows=3, new_columns=["ji", "si", "w"],
+    mm = pl.read_csv(f["MM"], separator="\t", has_header=False, skip_rows=3, new_columns=["ji", "si", "w"],
                      schema_overrides={"ji": pl.UInt32, "si": pl.UInt32, "w": pl.Int64})
     j = mm.join(ids.select(pl.col("si").cast(pl.UInt32), pl.col("external_id").alias("acc")), on="si") \
           .join(rr.select(pl.col("ji").cast(pl.UInt32), "chrom", "start", "end"), on="ji") \

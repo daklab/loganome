@@ -35,7 +35,7 @@ def convert(t: str):
     md = pl.read_csv(R3 / f"gtex.gtex.{t}.MD.gz", separator="\t", columns=["rail_id", "SAMPID"], infer_schema_length=0) \
            .with_columns(pl.col("rail_id").cast(pl.Int64))
     ids = ids.join(md, on="rail_id", how="left")
-    mm = pl.read_csv(R3 / f"gtex.junctions.{t}.ALL.MM.gz", separator=" ", has_header=False, skip_rows=3,
+    mm = pl.read_csv(R3 / f"gtex.junctions.{t}.ALL.MM.gz", separator="\t", has_header=False, skip_rows=3,
                      new_columns=["ji", "si", "w"], schema_overrides={"ji": pl.UInt32, "si": pl.UInt32, "w": pl.Int64})
     j = mm.join(rr.select(pl.col("ji").cast(pl.UInt32), "chrom", "start", "end"), on="ji") \
           .join(ids.select(pl.col("si").cast(pl.UInt32), pl.col("SAMPID").alias("acc")), on="si") \

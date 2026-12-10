@@ -3,7 +3,7 @@
 Runs: TRANSCRIPTOMIC RNA-Seq, not from projects of other assays (sra.assay_from_text on study title and abstract),
 tissue label (tissue, else cell type, else source name) mapped to UBERON / CL with the Loganome tissue map
 (labels already curated for the 38 species), else exact or fuzzy ontology matching. Tissue samples only, plus
-whole embryos for the developmental comparison. Per tissue group at most MAX_GROUP runs, at most MAX_STUDY per study.
+whole embryos for the developmental comparison. Per tissue group at most MAX_GROUP runs, at most MAX_STUDY per study, taken from the largest studies first.
 Outputs: data/evo/mouse_runs_all.parquet (all parsed runs), data/evo/mouse_selected.parquet, data/evo/mouse_studies.txt
 """
 import gzip
@@ -59,9 +59,11 @@ ok = (pl.col("library_source") == "TRANSCRIPTOMIC") & (pl.col("library_strategy"
      & ~pl.col("library_selection").fill_null("").str.contains("(?i)size|mirna|cage|race")
 C = R.filter(ok)
 print(f"{R.height} runs parsed; {C.height} eligible; groups:", C["group"].n_unique(), flush=True)
-# at most MAX_STUDY per study within a group, then at most MAX_GROUP per group spread over studies
-C = C.with_columns(pl.int_range(pl.len()).shuffle(seed=0).over("group", "study").alias("r")).filter(pl.col("r") < MAX_STUDY)
-C = C.with_columns(pl.col("r").rank("ordinal").over("group").alias("rr")).filter(pl.col("rr") <= MAX_GROUP).drop("r", "rr")
+# at most MAX_STUDY runs per study within a group; fill each group to MAX_GROUP from its largest studies first, which
+# keeps the number of projects whose junction files must be downloaded small
+C = C.with_columns(pl.int_range(pl.len()).shuffle(seed=0).over("group", "study").alias("r"), pl.len().over("group", "study").alias("ns"))
+C = C.filter(pl.col("r") < MAX_STUDY).sort("group", "ns", "study", "r", descending=[False, True, False, False])
+C = C.with_columns(pl.int_range(pl.len()).over("group").alias("rr")).filter(pl.col("rr") < MAX_GROUP).drop("r", "rr", "ns")
 C.write_parquet("data/evo/mouse_selected.parquet")
 Path("data/evo/mouse_studies.txt").write_text("\n".join(sorted(C["study"].unique())) + "\n")
 print(C.group_by("group").agg(pl.len(), pl.col("study").n_unique().alias("studies")).sort("len", descending=True))
