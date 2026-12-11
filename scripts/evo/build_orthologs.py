@@ -57,12 +57,19 @@ print(orth.group_by("species").agg(pl.col("human_gene").n_unique().alias("human_
 pairs = []
 fish = ["danio_rerio", "oryzias_latipes", "oreochromis_niloticus", "gasterosteus_aculeatus", "nothobranchius_furzeri",
         "dicentrarchus_labrax", "micropterus_salmoides_gca022435785v1", "cyprinus_carpio_carpio", "salmo_salar", "oncorhynchus_mykiss"]
+z = evo.read_compara(D / "compara" / "danio_rerio.homologies.tsv.gz", ["salmo_salar", "oncorhynchus_mykiss", "cyprinus_carpio_carpio"])
+z = z.filter(pl.col("type").str.starts_with("ortholog")).with_columns(pl.len().over("gene", "other_species").alias("n"))
+zf = {}  # 4R-species gene -> zebrafish orthologs
+for zg, og in z.select("gene", "other_gene").iter_rows():
+    zf.setdefault(og, set()).add(zg)
 two = orth.filter(pl.col("species").is_in(fish) & (pl.col("n_copies") == 2)).sort("gene")
 for (sp, hg), g in two.group_by("species", "human_gene"):
     a, b = g["gene"].to_list()
+    if sp in ("salmo_salar", "oncorhynchus_mykiss", "cyprinus_carpio_carpio"):
+        # a 3R pair maps to two different zebrafish genes (the zebrafish 3R ohnologs); two copies of one zebrafish gene are 4R
+        if not zf.get(a) or not zf.get(b) or zf[a] & zf[b]:
+            continue
     pairs.append((sp, a, b, "teleost_3R", hg))
-z = evo.read_compara(D / "compara" / "danio_rerio.homologies.tsv.gz", ["salmo_salar", "oncorhynchus_mykiss", "cyprinus_carpio_carpio"])
-z = z.filter(pl.col("type").str.starts_with("ortholog")).with_columns(pl.len().over("gene", "other_species").alias("n"))
 for (sp, zg), g in z.filter(pl.col("n") == 2).group_by("other_species", "gene"):
     a, b = sorted(g["other_gene"].to_list())
     pairs.append((sp, a, b, "carp_4R" if sp.startswith("cyprinus") else "salmonid_4R", zg))
@@ -72,6 +79,7 @@ for tg, g in xl.group_by("target"):
     if g.height == 2 and set(g["sub"]) == {"L", "S"}:
         a, b = g.sort("sub")["query"].to_list()
         pairs.append(("xenopus_laevis_gca017654675v1", a, b, "xenopus_LS", tg[0]))
-P = pl.DataFrame(pairs, orient="row", schema=["species", "gene_a", "gene_b", "event", "anchor"]).unique(["species", "gene_a", "gene_b"])
+P = pl.DataFrame(pairs, orient="row", schema=["species", "gene_a", "gene_b", "event", "anchor"])
+P = P.with_columns((pl.col("event") == "teleost_3R").alias("_o")).sort("_o").unique(["species", "gene_a", "gene_b"], keep="first", maintain_order=True).drop("_o")
 P.write_parquet(D / "paralog_pairs.parquet")
 print(P.group_by("species", "event").len().sort("species", "event"))
