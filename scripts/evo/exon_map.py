@@ -67,10 +67,11 @@ for hg, sg in orth.select("human_gene", "gene").iter_rows():
         i1, i2, sk = junctions(c, ks)
         s, e = c["exons"][ks]
         rows.append((hg, kh, sg, ks, c["chrom"], c["strand"], s, e, e - s, i1[0], i1[1], i2[0], i2[1], sk[0], sk[1]))
-df = pl.DataFrame(rows, orient="row", schema=["human_gene", "human_exon", "gene", "exon", "chrom", "strand", "start", "end", "length",
-                                              "inc1_s", "inc1_e", "inc2_s", "inc2_e", "skip_s", "skip_e"])
+df = pl.DataFrame(rows, orient="row", schema={"human_gene": pl.Utf8, "human_exon": pl.Int64, "gene": pl.Utf8, "exon": pl.Int64, "chrom": pl.Utf8,
+                                              "strand": pl.Utf8, "start": pl.Int64, "end": pl.Int64, "length": pl.Int64, "inc1_s": pl.Int64,
+                                              "inc1_e": pl.Int64, "inc2_s": pl.Int64, "inc2_e": pl.Int64, "skip_s": pl.Int64, "skip_e": pl.Int64})
 df.write_parquet(OUT / f"{prod}.parquet")
-I = pl.DataFrame(intr, orient="row", schema=["human_gene", "gene", "conserved", "tested"])
+I = pl.DataFrame(intr, orient="row", schema={"human_gene": pl.Utf8, "gene": pl.Utf8, "conserved": pl.Int64, "tested": pl.Int64})
 I.write_parquet(OUT / f"{prod}.introns.parquet")
 print(prod, f"{I.height} gene pairs aligned; {df.height} orthologous internal exons; intron positions conserved "
-      f"{I['conserved'].sum() / max(I['tested'].sum(), 1):.3f}", flush=True)
+      f"{(I['conserved'].sum() or 0) / max(I['tested'].sum() or 0, 1):.3f}", flush=True)

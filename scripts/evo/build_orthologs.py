@@ -24,6 +24,10 @@ compara_species = [s for s in species if s not in via] + ["mus_musculus"]
 h = evo.read_compara(D / "compara" / "homo_sapiens.homologies.tsv.gz", compara_species)
 orth = h.filter(pl.col("type").str.starts_with("ortholog")).select(
     pl.col("gene").alias("human_gene"), pl.col("other_species").alias("species"), pl.col("other_gene").alias("gene"), "type")
+# mouse is not in the human file's default collection; take mouse-human orthologs from the mouse file
+mm = evo.read_compara(D / "compara" / "mus_musculus.homologies.tsv.gz", ["homo_sapiens"]).filter(pl.col("type").str.starts_with("ortholog"))
+orth = pl.concat([orth.filter(pl.col("species") != "mus_musculus"),
+                  mm.select(pl.col("other_gene").alias("human_gene"), pl.lit("mus_musculus").alias("species"), "gene", "type")])
 
 # best-hit species: proteins -> relative's genes -> relative's human orthologs
 tmp = Path(f"/scratch/{Path.home().name}_loganome_orth")

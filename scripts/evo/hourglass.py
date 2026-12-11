@@ -77,7 +77,11 @@ for sp in RL["species"].unique():
         SELECT s.gene_id, r.landmark, sum(1e6 * s.w / t.tot) / any_value(n.len) AS cpm
         FROM s JOIN t USING (acc) JOIN r USING (acc) JOIN n USING (landmark) GROUP BY 1, 2""").to_arrow_table())
     o = orth.filter(pl.col("species") == sp).select("human_gene", pl.col("gene").alias("gene_id"))
-    prof[sp] = x.join(o, on="gene_id").pivot(on="landmark", index="human_gene", values="cpm").fill_null(0)
+    j = x.join(o, on="gene_id")
+    if j.height == 0:
+        print(sp, "no orthologs; skipped", flush=True)
+        continue
+    prof[sp] = j.pivot(on="landmark", index="human_gene", values="cpm").fill_null(0)
     print(sp, [l for l in LM if l in prof[sp].columns], flush=True)
 
 # ---- (a) cross-species landmark similarity

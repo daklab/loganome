@@ -22,8 +22,7 @@ import numpy as np
 import polars as pl
 
 from loganome import aggregate as A
-from loganome import browser as B
-from loganome import junction_qc as J
+from loganome import leafcutter as LC
 
 prod = sys.argv[1]
 D = Path("data/v1")
@@ -36,65 +35,17 @@ mem = pl.read_parquet(BR / "members.parquet").filter(~pl.col("outlier") & pl.col
 prof = pl.read_parquet(BR / "profiles.parquet").sort("profile")
 P = prof.height
 exons = pl.read_parquet(D / "ref" / prod / "exons.parquet")
-intr_annot = J.annotated_introns(exons)
-pc = exons.filter(pl.col("gene_biotype") == "protein_coding")
-max_len = int(J.annotated_introns(pc).select((pl.col("end") - pl.col("start")).quantile(0.99)).item())
 files = sorted(str(p) for p in (D / "out" / prod).glob("b*/junctions.parquet"))
 con = A.connect(Path(f"/scratch/{Path.home().name}_loganome_splice/{prod}"), threads=8, memory="120GB")
 con.register("mem", mem.to_arrow())
 
-# ---- candidate junctions (pooled over profile runs)
-pooled = pl.from_arrow(con.execute(f"""
-    SELECT j.chrom, j.start, j."end", sum(j.w) AS w, count(*) AS n_runs
-    FROM read_parquet({files}) j SEMI JOIN mem USING (acc) GROUP BY ALL""").to_arrow_table())
-pooled = pooled.join(intr_annot.with_columns(pl.lit(True).alias("annotated")), on=["chrom", "start", "end"], how="left") \
-               .with_columns(pl.col("annotated").fill_null(False))
-min_runs = max(10, int(0.01 * mem.height))  # unannotated junctions must recur
-pooled = pooled.filter(pl.col("annotated") | ((pl.col("n_runs") >= min_runs) & (pl.col("end") - pl.col("start") <= max_len)))
-pooled = B.junction_motifs(pooled, str(D / "ref" / prod / "genome.fa"))
-pooled = pooled.filter(pl.col("annotated") | (pl.col("motif") != "non-canonical"))
-# strand of annotated non-canonical introns from the annotation
-strand_of = dict(zip(zip(exons["chrom"], exons["start"]), exons["strand"]))
-pooled = pooled.with_columns(pl.when(pl.col("strand") == ".").then(
-    pl.struct("chrom", "end").map_elements(lambda r: strand_of.get((r["chrom"], r["end"]), "."), return_dtype=pl.Utf8))
-    .otherwise(pl.col("strand")).alias("strand")).filter(pl.col("strand") != ".")
+# ---- candidate junctions (pooled over profile runs; unannotated junctions must recur)
+pooled = LC.candidate_junctions(con, files, mem["acc"].to_list(), exons, str(D / "ref" / prod / "genome.fa"), max(10, int(0.01 * mem.height)))
 
 
-# ---- leafcutter-style clustering
-def components(df: pl.DataFrame) -> np.ndarray:
-    """Connected components of introns linked by a shared start or end (same chrom and strand)."""
-    n = df.height
-    parent = np.arange(n)
-
-    def find(x):
-        while parent[x] != x:
-            parent[x] = parent[parent[x]]
-            x = parent[x]
-        return x
-    for key in (["chrom", "strand", "start"], ["chrom", "strand", "end"]):
-        g = df.with_row_index("i").group_by(key).agg(pl.col("i"))
-        for idx in g["i"]:
-            if len(idx) > 1:
-                r = find(idx[0])
-                for x in idx[1:]:
-                    rx = find(x)
-                    if rx != r:
-                        parent[rx] = r
-    return np.array([find(i) for i in range(n)])
-
-
-df = pooled.select("chrom", "start", "end", "strand", "w", "annotated")
-while True:
-    df = df.with_columns(pl.Series("clu", components(df)))
-    df = df.with_columns((pl.col("w") / pl.col("w").sum().over("clu")).alias("ratio"))
-    keep = df.filter(pl.col("ratio") >= MIN_RATIO)
-    if keep.height == df.height:
-        break
-    df = keep.drop("clu", "ratio")
-df = df.filter((pl.len().over("clu") >= 2) & (pl.col("w").sum().over("clu") >= MIN_CLU) & pl.col("annotated").any().over("clu"))
-cl_ids = {c: i for i, c in enumerate(df.select("clu").unique(maintain_order=True)["clu"])}
-df = df.with_columns(pl.col("clu").replace_strict(cl_ids, return_dtype=pl.Int32).alias("cluster")).drop("clu", "ratio") \
-       .sort("cluster", "start", "end").with_row_index("ii")
+# ---- leafcutter-style clustering (loganome.leafcutter)
+df = LC.cluster_introns(pooled, MIN_RATIO, MIN_CLU, require_annotated=True).with_row_index("ii")
+cl_ids = range(df["cluster"].n_unique())
 I, C = df.height, len(cl_ids)
 print(f"{prod}: {I} introns in {C} clusters (from {pooled.height} junctions)", flush=True)
 

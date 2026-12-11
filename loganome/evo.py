@@ -43,7 +43,8 @@ def longest_proteins(pep_fa_gz: str | Path, out_fa: str | Path) -> pl.DataFrame:
                 flush()
                 pid = line[1:].split()[0]
                 g = re.search(r"gene:(\S+)", line)
-                c = re.search(r"(?:chromosome|primary_assembly|scaffold):[^:]+:([^:]+):", line)
+                # "pep chromosome:GRCh38:1:..." (main release) or "pep Xenopus_laevis_v10.1:1L:..." (Rapid Release)
+                c = re.search(r"\bpep\s+(?:(?:chromosome|primary_assembly|scaffold|supercontig):)?[^:\s]+:([^:\s]+):\d+:\d+", line)
                 cur, seq = (pid, g.group(1).split(".")[0] if g else pid, c.group(1) if c else ""), []
             else:
                 seq.append(line.strip())
@@ -80,3 +81,125 @@ def tau(x: np.ndarray, axis: int = -1) -> np.ndarray:
     with np.errstate(invalid="ignore", divide="ignore"):
         t = (1 - x / mx).sum(axis=axis) / (n - 1)
     return np.where(mx.squeeze(axis) > 0, t, np.nan)
+
+
+# ---------------------------------------------------------------- orthologous exons from protein alignments
+def canonical_cds(gtf_gz: str | Path, fasta: str | Path, genes: set | None = None) -> dict:
+    """Canonical protein-coding transcript per gene (Ensembl_canonical tag, else the longest CDS): gene -> dict with chrom,
+    strand, cds (list of [start0, end) CDS segments in transcript order), exons (same, full exon coordinates of the CDS
+    exons) and protein (translated, stop removed)."""
+    import pysam
+    from Bio.Seq import Seq
+    tx = {}
+    with gzip.open(gtf_gz, "rt") as f:
+        for line in f:
+            if line.startswith("#"):
+                continue
+            x = line.rstrip("\n").split("\t")
+            if x[2] not in ("CDS", "exon"):
+                continue
+            a = x[8]
+            gid = re.search(r'gene_id "([^"]+)"', a).group(1)
+            if genes is not None and gid not in genes:
+                continue
+            if 'gene_biotype "protein_coding"' not in a and 'gene_type "protein_coding"' not in a:
+                continue
+            tid = re.search(r'transcript_id "([^"]+)"', a).group(1)
+            t = tx.setdefault(tid, {"gene": gid, "chrom": x[0], "strand": x[6], "cds": [], "exons": [], "canon": False, "phase0": None})
+            iv = (int(x[3]) - 1, int(x[4]))
+            if x[2] == "CDS":
+                t["cds"].append(iv)
+            else:
+                t["exons"].append(iv)
+            if "Ensembl_canonical" in a:
+                t["canon"] = True
+    best = {}
+    for tid, t in tx.items():
+        if not t["cds"]:
+            continue
+        L = sum(e - s for s, e in t["cds"])
+        key = (t["canon"], L)
+        if t["gene"] not in best or key > best[t["gene"]][0]:
+            best[t["gene"]] = (key, tid)
+    fa = pysam.FastaFile(str(fasta))
+    out = {}
+    for gid, (_, tid) in best.items():
+        t = tx[tid]
+        rev = t["strand"] == "-"
+        cds = sorted(t["cds"], reverse=rev)
+        if t["chrom"] not in fa.references:
+            continue
+        seq = "".join(fa.fetch(t["chrom"], s, e) for s, e in sorted(t["cds"]))
+        if rev:
+            seq = str(Seq(seq).reverse_complement())
+        seq = seq[: len(seq) - len(seq) % 3]
+        prot = str(Seq(seq.upper()).translate()).rstrip("*")
+        exons = sorted(t["exons"], reverse=rev)
+        # full exon interval containing each CDS segment
+        ex_of = []
+        for s, e in cds:
+            ex = next(((a, b) for a, b in exons if a <= s and e <= b), (s, e))
+            ex_of.append(ex)
+        out[gid] = {"transcript": tid, "chrom": t["chrom"], "strand": t["strand"], "cds": cds, "exons": ex_of, "protein": prot}
+    return out
+
+
+def aln_map(p1: str, p2: str) -> np.ndarray:
+    """Global alignment (parasail, BLOSUM62, gap 10/1); returns m with m[i] = position in p2 aligned to p1[i] (-1 if gap)."""
+    import parasail
+    r = parasail.nw_trace_striped_16(p1, p2, 10, 1, parasail.blosum62)
+    q, t = r.traceback.query, r.traceback.ref
+    m = np.full(len(p1), -1, dtype=np.int64)
+    i = j = 0
+    for a, b in zip(q, t):
+        if a != "-" and b != "-":
+            if i < len(m):
+                m[i] = j
+        if a != "-":
+            i += 1
+        if b != "-":
+            j += 1
+    return m
+
+
+def exon_aa_bounds(c: dict) -> list:
+    """Amino-acid interval [a, b) of each CDS segment (transcript order), from cumulative CDS length."""
+    out, cum = [], 0
+    for s, e in c["cds"]:
+        L = e - s
+        out.append((cum / 3, (cum + L) / 3))
+        cum += L
+    return out
+
+
+def map_exons(h: dict, s: dict, tol: float = 3.0) -> tuple[list, int, int]:
+    """Orthologous internal coding exons between a human and a species canonical transcript. Returns
+    ([(human_exon_index, species_exon_index)], human introns conserved at the protein level, human introns tested)."""
+    if len(h["protein"]) < 30 or len(s["protein"]) < 30:
+        return [], 0, 0
+    m = aln_map(h["protein"], s["protein"])
+    hb, sb = exon_aa_bounds(h), exon_aa_bounds(s)
+    s_starts = np.array([a for a, _ in sb]); s_ends = np.array([b for _, b in sb])
+
+    def proj(x):
+        i = int(min(max(round(x), 0), len(m) - 1))
+        return m[i] if m[i] >= 0 else None
+    pairs = []
+    for k in range(1, len(hb) - 1):  # internal exons only
+        a, b = hb[k]
+        pa, pb = proj(a), proj(b - 1)
+        if pa is None or pb is None:
+            continue
+        ks = np.where((np.abs(s_starts - pa) <= tol) & (np.abs(s_ends - (pb + 1)) <= tol))[0]
+        ks = [x for x in ks if 0 < x < len(sb) - 1]
+        if len(ks) == 1:
+            pairs.append((k, int(ks[0])))
+    tested = cons = 0
+    s_intr = s_ends[:-1]
+    for k in range(len(hb) - 1):
+        p = proj(hb[k][1] - 1)
+        if p is None:
+            continue
+        tested += 1
+        cons += bool(np.any(np.abs(s_intr - (p + 1)) <= 1))
+    return pairs, cons, tested
