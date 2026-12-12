@@ -2,8 +2,11 @@
 
 For each species with >= MIN_T tissue groups: expression of each regulator (sum of CPM over all copies orthologous to the human
 gene) and PSI of each orthologous exon (data/evo/exon_psi) per tissue; Spearman correlation across tissues. An exon-regulator
-association is conserved if |rho| >= R_MIN with the same sign in >= MIN_FRAC of the species where both are measured
-(>= MIN_SP species). The null distribution comes from permuting tissue labels within each species (same counting).
+association is combined across the species where both are measured (>= MIN_SP) by a weighted Stouffer statistic
+Z = sum_s sqrt(n_s - 3) atanh(rho_s) / sqrt(sum_s 1), with n_s the number of tissues of species s (clipped |rho| <= 0.99).
+The null comes from permuting tissue labels of the PSI within each species (NPERM times); an association is called when
+|Z| exceeds the smallest threshold with estimated FDR = mean null count / observed count <= FDR. Sign consistency: the
+fraction of species with the sign of Z.
 Microexons: human exon length <= 27 nt.
 Outputs: results/evo/regulators/associations.parquet, conserved.tsv, stats.json, paper/figures/evo_reg_*.pdf
 """
@@ -20,7 +23,7 @@ FIG = Path("paper/figures")
 OUT.mkdir(parents=True, exist_ok=True)
 REG = ["RBFOX1", "RBFOX2", "RBFOX3", "NOVA1", "NOVA2", "PTBP1", "PTBP2", "SRRM3", "SRRM4", "ESRP1", "ESRP2", "CELF1", "CELF2", "CELF4",
        "MBNL1", "MBNL2", "MBNL3", "QKI", "ELAVL3", "ELAVL4", "RBM20", "RBM24", "MSI1", "KHDRBS3"]
-MIN_T, R_MIN, MIN_FRAC, MIN_SP, NPERM = 6, 0.6, 0.7, 8, 20
+MIN_T, MIN_SP, NPERM, FDR = 6, 5, 20, 0.05
 THEME = theme_classic(base_size=7) + theme(plot_title=element_text(weight="bold", size=9), legend_title=element_blank(), axis_line=element_line(size=0.4))
 rng = np.random.default_rng(0)
 
@@ -74,51 +77,49 @@ def spearman_rows(A, B):  # rows of A vs rows of B across columns
     return ra @ rb.T / A.shape[1]
 
 
-def count(perm=False):
-    """per (regulator, exon): species measured, species with rho >= R_MIN, species with rho <= -R_MIN"""
-    tot, pos, neg = {}, {}, {}
+regs_all = sorted({g for d in per_species.values() for g in d["regs"]})
+ex_all = sorted({e for d in per_species.values() for e in d["exons"]})
+ri, xi = {g: i for i, g in enumerate(regs_all)}, {e: i for i, e in enumerate(ex_all)}
+
+
+def combine(perm=False):
+    """Stouffer Z, species count and same-sign count per (regulator, exon) as dense arrays."""
+    Zs = np.zeros((len(regs_all), len(ex_all))); N = np.zeros_like(Zs); POS = np.zeros_like(Zs)
     for sp, d in per_species.items():
-        E = d["E"]
         P = d["P"][:, rng.permutation(d["P"].shape[1])] if perm else d["P"]
-        rho = spearman_rows(E, P)
-        for i, g in enumerate(d["regs"]):
-            for j, ex in enumerate(d["exons"]):
-                k = (g, ex)
-                tot[k] = tot.get(k, 0) + 1
-                if rho[i, j] >= R_MIN:
-                    pos[k] = pos.get(k, 0) + 1
-                elif rho[i, j] <= -R_MIN:
-                    neg[k] = neg.get(k, 0) + 1
-    return tot, pos, neg
+        rho = np.clip(spearman_rows(d["E"], np.where(np.isnan(P), np.nanmean(P, 1, keepdims=True), P)), -0.99, 0.99)  # missing tissues at the exon mean
+        r_ix = np.array([ri[g] for g in d["regs"]]); x_ix = np.array([xi[e] for e in d["exons"]])
+        ok = np.isfinite(rho) & (d["E"].std(1) > 0)[:, None]
+        z = np.where(ok, np.sqrt(len(d["tissues"]) - 3) * np.arctanh(np.where(ok, rho, 0)), 0)
+        Zs[np.ix_(r_ix, x_ix)] += z; N[np.ix_(r_ix, x_ix)] += ok; POS[np.ix_(r_ix, x_ix)] += ok & (rho > 0)
+    Z = np.where(N >= MIN_SP, Zs / np.sqrt(np.maximum(N, 1)), 0)
+    return Z, N, POS
 
 
-def conserved(tot, pos, neg):
-    out = []
-    for k, n in tot.items():
-        if n < MIN_SP:
-            continue
-        p, q = pos.get(k, 0), neg.get(k, 0)
-        if max(p, q) / n >= MIN_FRAC:
-            out.append((k[0], k[1], n, p, q, "+" if p >= q else "-"))
-    return out
-
-
-tot, pos, neg = count()
-obs = conserved(tot, pos, neg)
-null = [len(conserved(*count(perm=True))) for _ in range(NPERM)]
+Z, N, POS = combine()
+nullZ = [np.abs(combine(perm=True)[0]) for _ in range(NPERM)]
+absZ = np.abs(Z)
+grid = np.linspace(2, max(8, absZ.max()), 400)
+fdr = np.array([np.mean([(n >= t).sum() for n in nullZ]) / max((absZ >= t).sum(), 1) for t in grid])
+ok_t = grid[fdr <= FDR]
+thr = float(ok_t.min()) if len(ok_t) else float("inf")
+ii, jj = np.where(absZ >= thr)
+obs = [(regs_all[i], ex_all[j], int(N[i, j]), float(Z[i, j]), float((POS[i, j] if Z[i, j] > 0 else N[i, j] - POS[i, j]) / N[i, j]),
+        "+" if Z[i, j] > 0 else "-") for i, j in zip(ii, jj)]
 id2name = {v: k for k, v in name2id.items()}
-C = pl.DataFrame(obs, orient="row", schema=["regulator", "exon", "species", "pos", "neg", "sign"]) \
+C = pl.DataFrame(obs, orient="row", schema={"regulator": pl.Utf8, "exon": pl.Utf8, "species": pl.Int64, "Z": pl.Float64, "sign_consistency": pl.Float64, "sign": pl.Utf8}) \
       .with_columns(pl.col("regulator").replace_strict(id2name, default=None).alias("regulator_name"))
 hl = pl.read_parquet("data/evo/exon_map/homo_sapiens.parquet").with_columns(pl.concat_str(["human_gene", "human_exon"], separator=":").alias("exon")).select("exon", "length")
 C = C.join(hl, on="exon", how="left").with_columns((pl.col("length") <= 27).alias("microexon"))
 C.write_csv(OUT / "conserved.tsv", separator="\t")
 by = C.group_by("regulator_name", "sign").agg(pl.len().alias("exons"), pl.col("microexon").sum().alias("microexons")).sort("exons", descending=True)
-stats = {"species": list(per_species), "conserved_associations": len(obs), "null_mean": float(np.mean(null)), "null_max": int(np.max(null)),
-         "fdr_estimate": float(np.mean(null) / max(len(obs), 1)), "by_regulator": by.to_dicts()}
+stats = {"species": list(per_species), "tested": int((N >= MIN_SP).sum()), "z_threshold_fdr05": thr, "conserved_associations": len(obs),
+         "null_mean_at_threshold": float(np.mean([(n >= thr).sum() for n in nullZ])), "median_sign_consistency": float(C["sign_consistency"].median()) if C.height else None,
+         "by_regulator": by.to_dicts()}
 json.dump(stats, open(OUT / "stats.json", "w"), indent=1, default=float)
 by2 = by.with_columns(pl.concat_str(["regulator_name", "sign"], separator=" ").alias("lab"))
 by2 = by2.with_columns(pl.Series("o", range(by2.height)[::-1]))
 p = (ggplot(by2.head(20), aes("reorder(lab, o)", "exons")) + geom_col(fill="#2f5fd0", width=0.7) + coord_flip()
-     + labs(x="", y=f"Exons with a conserved association (>= {MIN_SP} species)", title="a") + THEME)
+     + labs(x="", y=f"Exons with a conserved association (FDR {FDR:.0%})", title="a") + THEME)
 p.save(FIG / "evo_reg_counts.pdf", width=3.0, height=2.6, verbose=False)
 print(json.dumps({k: v for k, v in stats.items() if k != "by_regulator"}, indent=1)); print(by.head(15))

@@ -108,7 +108,7 @@ MB = pl.DataFrame(micro_brain, orient="row", schema=["species", "microexons", "f
 MB.write_csv(OUT / "microexons_brain.tsv", separator="\t")
 stats["microexons_brain"] = MB.sort("species").to_dicts()
 stats["brain_dpsi_r_by_time"] = Bc.with_columns(pl.col("mya").cut([100, 320, 400], labels=["<100", "100-320", "320-400", ">400"]).alias("bin")) \
-    .group_by("bin").agg(pl.col("r_dpsi_brain").mean(), pl.col("r_dpsi_brain_micro").mean(), pl.len()).sort("bin").to_dicts()
+    .group_by("bin").agg(pl.col("r_dpsi_brain").fill_nan(None).mean(), pl.col("r_dpsi_brain_micro").fill_nan(None).mean(), pl.len()).sort("bin").to_dicts()
 
 # (d) intron position conservation
 ip = []

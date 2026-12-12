@@ -60,7 +60,8 @@ counts = RL.group_by("species", "landmark").len().pivot(on="landmark", index="sp
 print(counts)
 
 # ---- species x landmark mean expression (single-copy genes mapped to human)
-orth = pl.read_parquet("data/evo/orthologs.parquet").filter(pl.col("n_copies") == 1)
+# all orthologs, copies summed per human gene (single-copy only would leave ~3.7k genes in X. laevis)
+orth = pl.read_parquet("data/evo/orthologs.parquet")
 prof = {}
 for sp in RL["species"].unique():
     r = RL.filter(pl.col("species") == sp)
@@ -81,13 +82,16 @@ for sp in RL["species"].unique():
     if j.height == 0:
         print(sp, "no orthologs; skipped", flush=True)
         continue
-    prof[sp] = j.pivot(on="landmark", index="human_gene", values="cpm").fill_null(0)
+    prof[sp] = j.pivot(on="landmark", index="human_gene", values="cpm", aggregate_function="sum").fill_null(0)
     print(sp, [l for l in LM if l in prof[sp].columns], flush=True)
 
 # ---- (a) cross-species landmark similarity
 rows = []
 for a, b in itertools.combinations(sorted(prof), 2):
-    la = [l for l in LM if l in prof[a].columns]; lb = [l for l in LM if l in prof[b].columns]
+    # centre each species over the landmarks both have, so the matched comparison is not confounded by different stage sets
+    la = lb = [l for l in LM if l in prof[a].columns and l in prof[b].columns]
+    if len(la) < 3:
+        continue
     m = prof[a].join(prof[b].rename({l: l + "_b" for l in lb}), on="human_gene")
     Xa = np.log1p(m.select(la).to_numpy()); Xb = np.log1p(m.select([l + "_b" for l in lb]).to_numpy())
     keep = (Xa.max(1) > np.log1p(5)) & (Xb.max(1) > np.log1p(5))
@@ -97,7 +101,10 @@ for a, b in itertools.combinations(sorted(prof), 2):
             rows.append((a, b, li, lj, float(np.corrcoef(Xa[:, i], Xb[:, j])[0, 1]), int(keep.sum())))
 S = pl.DataFrame(rows, orient="row", schema=["a", "b", "landmark_a", "landmark_b", "r", "genes"])
 S.write_csv(OUT / "similarity.tsv", separator="\t")
-diag = S.filter(pl.col("landmark_a") == pl.col("landmark_b")).group_by("landmark_a").agg(pl.col("r").mean().alias("mean_r"), pl.len().alias("pairs")) \
+# specificity: matched-stage r minus the mean r of that stage with the other species' other stages
+spec = S.join(S.filter(pl.col("landmark_a") != pl.col("landmark_b")).group_by("a", "b", "landmark_a").agg(pl.col("r").mean().alias("r_off")), on=["a", "b", "landmark_a"]) \
+        .filter(pl.col("landmark_a") == pl.col("landmark_b")).with_columns((pl.col("r") - pl.col("r_off")).alias("specificity"))
+diag = spec.group_by("landmark_a").agg(pl.col("r").mean().alias("mean_r"), pl.col("specificity").mean(), pl.len().alias("pairs")) \
         .with_columns(pl.col("landmark_a").replace_strict({l: i for i, l in enumerate(LM)}).alias("o")).sort("o")
 
 # ---- (b) transcriptome age index

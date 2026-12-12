@@ -127,7 +127,7 @@ for a, b in itertools.combinations(species, 2):
 Pp = pl.DataFrame(rows, orient="row", schema=["a", "b", "mya", "alt_a", "alt_b", "alt_both", "jaccard", "brain_keys", "r_dpsi_brain"])
 Pp.write_csv(OUT / "pairs.tsv", separator="\t")
 bins = pl.col("mya").cut([100, 320, 400], labels=["<100", "100-320", "320-400", ">400"]).alias("bin")
-stats["pairs_by_time"] = Pp.with_columns(bins).group_by("bin").agg(pl.col("jaccard").mean(), pl.col("r_dpsi_brain").mean(), pl.len()).sort("bin").to_dicts()
+stats["pairs_by_time"] = Pp.with_columns(bins).group_by("bin").agg(pl.col("jaccard").mean(), pl.col("r_dpsi_brain").fill_nan(None).mean(), pl.col("r_dpsi_brain").is_not_nan().sum().alias("pairs_with_brain"), pl.len()).sort("bin").to_dicts()
 
 # (c) species x tissue profiles
 cols = [(sp, t) for sp in species for t in CORE if t in W[sp].columns]
