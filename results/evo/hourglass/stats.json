@@ -1,0 +1,353 @@
+{
+ "run_counts": [
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "gastrula": 728,
+   "segmentation_neurula": 204,
+   "pharyngula": 27,
+   "zygote_cleavage": 23,
+   "late_embryo": 40,
+   "larva_hatchling": 12,
+   "blastula": 197
+  },
+  {
+   "species": "danio_rerio",
+   "gastrula": 451,
+   "segmentation_neurula": 390,
+   "pharyngula": 676,
+   "zygote_cleavage": 238,
+   "late_embryo": 438,
+   "larva_hatchling": 3537,
+   "blastula": 267
+  },
+  {
+   "species": "gallus_gallus",
+   "gastrula": 10,
+   "segmentation_neurula": 269,
+   "pharyngula": 99,
+   "zygote_cleavage": 0,
+   "late_embryo": 149,
+   "larva_hatchling": 15,
+   "blastula": 39
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "gastrula": 164,
+   "segmentation_neurula": 155,
+   "pharyngula": 27,
+   "zygote_cleavage": 34,
+   "late_embryo": 37,
+   "larva_hatchling": 6,
+   "blastula": 70
+  },
+  {
+   "species": "oryzias_latipes",
+   "gastrula": 36,
+   "segmentation_neurula": 33,
+   "pharyngula": 30,
+   "zygote_cleavage": 71,
+   "late_embryo": 11,
+   "larva_hatchling": 27,
+   "blastula": 56
+  },
+  {
+   "species": "mus_musculus",
+   "gastrula": 0,
+   "segmentation_neurula": 0,
+   "pharyngula": 21,
+   "zygote_cleavage": 15,
+   "late_embryo": 63,
+   "larva_hatchling": 0,
+   "blastula": 13
+  }
+ ],
+ "matched_landmark_similarity": [
+  {
+   "landmark_a": "zygote_cleavage",
+   "mean_r": 0.4056459475180166,
+   "specificity": 0.5105244167090488,
+   "pairs": 10,
+   "o": 0
+  },
+  {
+   "landmark_a": "blastula",
+   "mean_r": 0.35635327193744193,
+   "specificity": 0.4561672718578052,
+   "pairs": 15,
+   "o": 1
+  },
+  {
+   "landmark_a": "gastrula",
+   "mean_r": 0.36091296263306366,
+   "specificity": 0.42388055791724505,
+   "pairs": 10,
+   "o": 2
+  },
+  {
+   "landmark_a": "segmentation_neurula",
+   "mean_r": 0.1896726006422778,
+   "specificity": 0.19206611744753022,
+   "pairs": 10,
+   "o": 3
+  },
+  {
+   "landmark_a": "pharyngula",
+   "mean_r": 0.26538985348742644,
+   "specificity": 0.2997531986670242,
+   "pairs": 15,
+   "o": 4
+  },
+  {
+   "landmark_a": "late_embryo",
+   "mean_r": 0.4501002722529769,
+   "specificity": 0.5355739832680485,
+   "pairs": 15,
+   "o": 5
+  },
+  {
+   "landmark_a": "larva_hatchling",
+   "mean_r": 0.22823195639736907,
+   "specificity": 0.2625432492966159,
+   "pairs": 10,
+   "o": 6
+  }
+ ],
+ "tai": [
+  {
+   "species": "oryzias_latipes",
+   "landmark": "zygote_cleavage",
+   "tai": 2.013134935921893,
+   "genes": 12919
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "blastula",
+   "tai": 2.0371418668213352,
+   "genes": 12941
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "gastrula",
+   "tai": 2.1551737072942334,
+   "genes": 12884
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "segmentation_neurula",
+   "tai": 1.9289381728626094,
+   "genes": 12808
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "pharyngula",
+   "tai": 1.6578972029263797,
+   "genes": 12930
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "late_embryo",
+   "tai": 1.8740084776682304,
+   "genes": 12985
+  },
+  {
+   "species": "oryzias_latipes",
+   "landmark": "larva_hatchling",
+   "tai": 2.0704633031706385,
+   "genes": 13010
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "zygote_cleavage",
+   "tai": 2.066304216628188,
+   "genes": 12222
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "blastula",
+   "tai": 2.092919667544006,
+   "genes": 12732
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "gastrula",
+   "tai": 2.21539673995422,
+   "genes": 13487
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "segmentation_neurula",
+   "tai": 2.2387689404004845,
+   "genes": 13643
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "pharyngula",
+   "tai": 1.8544864158774395,
+   "genes": 13524
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "late_embryo",
+   "tai": 1.8397866653611328,
+   "genes": 13677
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "landmark": "larva_hatchling",
+   "tai": 2.1525188053888176,
+   "genes": 13521
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "blastula",
+   "tai": 1.8738664814622041,
+   "genes": 13176
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "gastrula",
+   "tai": 1.8203831003931006,
+   "genes": 12910
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "segmentation_neurula",
+   "tai": 1.7332584666959339,
+   "genes": 13266
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "pharyngula",
+   "tai": 1.8232632331130225,
+   "genes": 13140
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "late_embryo",
+   "tai": 2.029056681105202,
+   "genes": 13290
+  },
+  {
+   "species": "gallus_gallus",
+   "landmark": "larva_hatchling",
+   "tai": 1.8930661788075862,
+   "genes": 12866
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "zygote_cleavage",
+   "tai": 2.0520012198069564,
+   "genes": 12735
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "blastula",
+   "tai": 2.090832461895362,
+   "genes": 13108
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "gastrula",
+   "tai": 2.3791629009979722,
+   "genes": 13744
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "segmentation_neurula",
+   "tai": 2.3593397899236463,
+   "genes": 13592
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "pharyngula",
+   "tai": 1.8954319586277746,
+   "genes": 13500
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "late_embryo",
+   "tai": 1.940599529820814,
+   "genes": 13527
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "landmark": "larva_hatchling",
+   "tai": 1.8550541308717075,
+   "genes": 13572
+  },
+  {
+   "species": "mus_musculus",
+   "landmark": "zygote_cleavage",
+   "tai": 1.8049842475556062,
+   "genes": 11516
+  },
+  {
+   "species": "mus_musculus",
+   "landmark": "blastula",
+   "tai": 1.9824977615325081,
+   "genes": 11029
+  },
+  {
+   "species": "mus_musculus",
+   "landmark": "pharyngula",
+   "tai": 2.001646422243212,
+   "genes": 14772
+  },
+  {
+   "species": "mus_musculus",
+   "landmark": "late_embryo",
+   "tai": 2.1820038658579666,
+   "genes": 15005
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "zygote_cleavage",
+   "tai": 2.0575867166587067,
+   "genes": 13629
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "blastula",
+   "tai": 2.0594683058096668,
+   "genes": 13660
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "gastrula",
+   "tai": 2.04271119411082,
+   "genes": 13696
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "segmentation_neurula",
+   "tai": 1.854085071494617,
+   "genes": 13743
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "pharyngula",
+   "tai": 1.7098442150774664,
+   "genes": 13760
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "late_embryo",
+   "tai": 1.9308909780545689,
+   "genes": 13745
+  },
+  {
+   "species": "danio_rerio",
+   "landmark": "larva_hatchling",
+   "tai": 1.9550869032272515,
+   "genes": 13779
+  }
+ ],
+ "strata_genes": {
+  "1": 3795,
+  "2": 6748,
+  "3": 1712,
+  "4": 2143,
+  "5": 1470,
+  "6": 654
+ }
+}

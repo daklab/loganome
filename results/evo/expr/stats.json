@@ -1,0 +1,406 @@
+{
+ "tissue_species_counts": [
+  {
+   "tissue": "brain",
+   "len": 38
+  },
+  {
+   "tissue": "liver",
+   "len": 36
+  },
+  {
+   "tissue": "testis",
+   "len": 32
+  },
+  {
+   "tissue": "heart",
+   "len": 29
+  },
+  {
+   "tissue": "skin",
+   "len": 28
+  },
+  {
+   "tissue": "kidney",
+   "len": 28
+  },
+  {
+   "tissue": "intestine",
+   "len": 28
+  },
+  {
+   "tissue": "ovary",
+   "len": 28
+  },
+  {
+   "tissue": "blood",
+   "len": 27
+  },
+  {
+   "tissue": "spleen",
+   "len": 26
+  },
+  {
+   "tissue": "respiratory system",
+   "len": 24
+  },
+  {
+   "tissue": "skeletal muscle",
+   "len": 23
+  },
+  {
+   "tissue": "muscle",
+   "len": 23
+  },
+  {
+   "tissue": "adipose tissue",
+   "len": 22
+  },
+  {
+   "tissue": "lung",
+   "len": 21
+  },
+  {
+   "tissue": "hematopoietic cells",
+   "len": 19
+  },
+  {
+   "tissue": "digestive tract",
+   "len": 19
+  },
+  {
+   "tissue": "pituitary gland",
+   "len": 19
+  },
+  {
+   "tissue": "eye",
+   "len": 16
+  },
+  {
+   "tissue": "uterus",
+   "len": 15
+  },
+  {
+   "tissue": "germ cells",
+   "len": 13
+  },
+  {
+   "tissue": "reproductive system",
+   "len": 13
+  },
+  {
+   "tissue": "stomach",
+   "len": 13
+  },
+  {
+   "tissue": "lymph node",
+   "len": 12
+  },
+  {
+   "tissue": "embryo",
+   "len": 12
+  },
+  {
+   "tissue": "fibroblasts",
+   "len": 12
+  },
+  {
+   "tissue": "spinal cord",
+   "len": 12
+  },
+  {
+   "tissue": "pancreas",
+   "len": 12
+  },
+  {
+   "tissue": "bone",
+   "len": 12
+  },
+  {
+   "tissue": "nervous system",
+   "len": 11
+  },
+  {
+   "tissue": "placenta",
+   "len": 11
+  },
+  {
+   "tissue": "retina",
+   "len": 11
+  },
+  {
+   "tissue": "blood vessel",
+   "len": 10
+  },
+  {
+   "tissue": "skeletal system",
+   "len": 10
+  },
+  {
+   "tissue": "adrenal gland",
+   "len": 10
+  },
+  {
+   "tissue": "bone marrow",
+   "len": 10
+  },
+  {
+   "tissue": "gonad",
+   "len": 10
+  },
+  {
+   "tissue": "mammary gland",
+   "len": 10
+  },
+  {
+   "tissue": "other cells",
+   "len": 9
+  },
+  {
+   "tissue": "immune organ",
+   "len": 9
+  },
+  {
+   "tissue": "conceptus",
+   "len": 9
+  },
+  {
+   "tissue": "thyroid gland",
+   "len": 9
+  },
+  {
+   "tissue": "ganglion",
+   "len": 8
+  },
+  {
+   "tissue": "head kidney",
+   "len": 8
+  },
+  {
+   "tissue": "thymus",
+   "len": 8
+  },
+  {
+   "tissue": "urinary bladder",
+   "len": 7
+  },
+  {
+   "tissue": "cartilage",
+   "len": 7
+  },
+  {
+   "tissue": "fin",
+   "len": 7
+  },
+  {
+   "tissue": "organism substance",
+   "len": 6
+  },
+  {
+   "tissue": "prostate gland",
+   "len": 5
+  },
+  {
+   "tissue": "neural cells",
+   "len": 5
+  },
+  {
+   "tissue": "esophagus",
+   "len": 5
+  },
+  {
+   "tissue": "stem cells",
+   "len": 3
+  },
+  {
+   "tissue": "epithelial cells",
+   "len": 3
+  },
+  {
+   "tissue": "whole organism",
+   "len": 2
+  },
+  {
+   "tissue": "muscle cells",
+   "len": 1
+  }
+ ],
+ "core_tissues": [
+  "brain",
+  "liver",
+  "heart",
+  "kidney",
+  "skeletal muscle",
+  "lung",
+  "spleen",
+  "testis",
+  "ovary",
+  "intestine",
+  "skin",
+  "blood"
+ ],
+ "genes_shared_all": 49,
+ "genes_75pct": 9694,
+ "clustering": {
+  "raw": {
+   "profiles": 344,
+   "nn_same_tissue": 0.7703488372093024,
+   "mean_r_same_species": 0.745805728839479,
+   "mean_r_same_tissue_0_100mya": 0.8433688568088425,
+   "mean_r_same_tissue_100_320mya": 0.7460873308365187,
+   "mean_r_same_tissue_320_360mya": 0.6759858119031202,
+   "mean_r_same_tissue_360_500mya": 0.653910166444569
+  },
+  "centred": {
+   "profiles": 344,
+   "nn_same_tissue": 0.9651162790697675,
+   "mean_r_same_species": -0.06577267598414623,
+   "mean_r_same_tissue_0_100mya": 0.5340084096499859,
+   "mean_r_same_tissue_100_320mya": 0.43026545563332474,
+   "mean_r_same_tissue_320_360mya": 0.3185388432236314,
+   "mean_r_same_tissue_360_500mya": 0.30386539685176794
+  }
+ },
+ "rates": [
+  {
+   "tissue": "lung",
+   "rate_per_100my": 0.05167117049668846,
+   "lo": 0.03142820452638507,
+   "hi": 0.08180260577238428,
+   "pairs": 210,
+   "species": 21
+  },
+  {
+   "tissue": "testis",
+   "rate_per_100my": 0.06446251596683804,
+   "lo": 0.05626355107605378,
+   "hi": 0.07476214510707042,
+   "pairs": 496,
+   "species": 32
+  },
+  {
+   "tissue": "brain",
+   "rate_per_100my": 0.06482721752204675,
+   "lo": 0.05655407109709825,
+   "hi": 0.07366726017587395,
+   "pairs": 703,
+   "species": 38
+  },
+  {
+   "tissue": "spleen",
+   "rate_per_100my": 0.06616291552413475,
+   "lo": 0.05469932740312939,
+   "hi": 0.0782585300189189,
+   "pairs": 325,
+   "species": 26
+  },
+  {
+   "tissue": "skin",
+   "rate_per_100my": 0.07652022819430619,
+   "lo": 0.06543164088815505,
+   "hi": 0.09019377813234848,
+   "pairs": 378,
+   "species": 28
+  },
+  {
+   "tissue": "kidney",
+   "rate_per_100my": 0.08094719592461158,
+   "lo": 0.06774333843825522,
+   "hi": 0.09489309337775163,
+   "pairs": 378,
+   "species": 28
+  },
+  {
+   "tissue": "intestine",
+   "rate_per_100my": 0.08459920588313577,
+   "lo": 0.07031885515170204,
+   "hi": 0.09772482346702407,
+   "pairs": 377,
+   "species": 28
+  },
+  {
+   "tissue": "skeletal muscle",
+   "rate_per_100my": 0.08536555711736694,
+   "lo": 0.07126642420233875,
+   "hi": 0.10066380474880285,
+   "pairs": 253,
+   "species": 23
+  },
+  {
+   "tissue": "liver",
+   "rate_per_100my": 0.08557428370542977,
+   "lo": 0.07585752052190549,
+   "hi": 0.09504877302007429,
+   "pairs": 627,
+   "species": 36
+  },
+  {
+   "tissue": "ovary",
+   "rate_per_100my": 0.08961522053157539,
+   "lo": 0.07877079650116746,
+   "hi": 0.09981940085027328,
+   "pairs": 378,
+   "species": 28
+  },
+  {
+   "tissue": "heart",
+   "rate_per_100my": 0.0910005105736747,
+   "lo": 0.07872640880051264,
+   "hi": 0.10218830397206004,
+   "pairs": 404,
+   "species": 29
+  },
+  {
+   "tissue": "blood",
+   "rate_per_100my": 0.09503271369225938,
+   "lo": 0.08113162765022053,
+   "hi": 0.12385791395931162,
+   "pairs": 351,
+   "species": 27
+  }
+ ],
+ "dominant_agree_by_time": [
+  {
+   "bin": "<50",
+   "dominant_agree": 0.5194107543580784,
+   "dominant_agree_specific": 0.6508140353425502,
+   "tau_r": 0.683168057755978,
+   "len": 26
+  },
+  {
+   "bin": "50-100",
+   "dominant_agree": 0.4588518257633755,
+   "dominant_agree_specific": 0.5798906744858692,
+   "tau_r": 0.6254253712228487,
+   "len": 151
+  },
+  {
+   "bin": "100-200",
+   "dominant_agree": 0.5026775074729251,
+   "dominant_agree_specific": 0.6070204912921493,
+   "tau_r": 0.457852006337824,
+   "len": 16
+  },
+  {
+   "bin": "200-320",
+   "dominant_agree": 0.4102201608369438,
+   "dominant_agree_specific": 0.49993012593342856,
+   "tau_r": 0.4628369678553916,
+   "len": 96
+  },
+  {
+   "bin": "320-400",
+   "dominant_agree": 0.37730825750525265,
+   "dominant_agree_specific": 0.4759455107292202,
+   "tau_r": 0.36291426912711855,
+   "len": 43
+  },
+  {
+   "bin": ">400",
+   "dominant_agree": 0.35825804422904456,
+   "dominant_agree_specific": 0.43600560241697733,
+   "tau_r": 0.3602990933472262,
+   "len": 202
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "species": [
+  "anas_platyrhynchos",
+  "bos_taurus",
+  "bubalus_bubalis",
+  "callithrix_jacchus",
+  "canis_lupus_familiaris",
+  "capra_hircus",
+  "cavia_porcellus",
+  "cyprinus_carpio_carpio",
+  "danio_rerio",
+  "dicentrarchus_labrax",
+  "equus_caballus",
+  "felis_catus",
+  "gallus_gallus",
+  "gasterosteus_aculeatus",
+  "homo_sapiens",
+  "macaca_fascicularis",
+  "macaca_mulatta",
+  "meleagris_gallopavo",
+  "mesocricetus_auratus",
+  "micropterus_salmoides_gca022435785v1",
+  "monodelphis_domestica",
+  "mus_musculus",
+  "nothobranchius_furzeri",
+  "oncorhynchus_mykiss",
+  "oreochromis_niloticus",
+  "oryctolagus_cuniculus",
+  "oryzias_latipes",
+  "ovis_aries",
+  "pan_troglodytes",
+  "papio_anubis",
+  "rattus_norvegicus",
+  "salmo_salar",
+  "sus_scrofa",
+  "taeniopygia_guttata",
+  "xenopus_laevis_gca017654675v1",
+  "xenopus_tropicalis"
+ ],
+ "tested": 84619,
+ "z_threshold_fdr05": 2.3812859705355995,
+ "conserved_associations": 31515,
+ "null_mean_at_threshold": 1544.65,
+ "median_sign_consistency": 0.875,
+ "by_regulator": [
+  {
+   "regulator_name": "KHDRBS3",
+   "sign": "+",
+   "exons": 1552,
+   "microexons": 123
+  },
+  {
+   "regulator_name": "RBFOX2",
+   "sign": "+",
+   "exons": 1405,
+   "microexons": 92
+  },
+  {
+   "regulator_name": "MSI1",
+   "sign": "+",
+   "exons": 1395,
+   "microexons": 116
+  },
+  {
+   "regulator_name": "MBNL1",
+   "sign": "-",
+   "exons": 1242,
+   "microexons": 33
+  },
+  {
+   "regulator_name": "PTBP2",
+   "sign": "+",
+   "exons": 1153,
+   "microexons": 125
+  },
+  {
+   "regulator_name": "MBNL2",
+   "sign": "+",
+   "exons": 1152,
+   "microexons": 113
+  },
+  {
+   "regulator_name": "PTBP1",
+   "sign": "-",
+   "exons": 1140,
+   "microexons": 132
+  },
+  {
+   "regulator_name": "QKI",
+   "sign": "-",
+   "exons": 1084,
+   "microexons": 21
+  },
+  {
+   "regulator_name": "MBNL3",
+   "sign": "-",
+   "exons": 1028,
+   "microexons": 117
+  },
+  {
+   "regulator_name": "CELF2",
+   "sign": "-",
+   "exons": 1015,
+   "microexons": 13
+  },
+  {
+   "regulator_name": "PTBP2",
+   "sign": "-",
+   "exons": 988,
+   "microexons": 28
+  },
+  {
+   "regulator_name": "QKI",
+   "sign": "+",
+   "exons": 978,
+   "microexons": 116
+  },
+  {
+   "regulator_name": "ESRP2",
+   "sign": "+",
+   "exons": 967,
+   "microexons": 17
+  },
+  {
+   "regulator_name": "NOVA1",
+   "sign": "+",
+   "exons": 958,
+   "microexons": 127
+  },
+  {
+   "regulator_name": "MBNL3",
+   "sign": "+",
+   "exons": 904,
+   "microexons": 11
+  },
+  {
+   "regulator_name": "MBNL2",
+   "sign": "-",
+   "exons": 856,
+   "microexons": 13
+  },
+  {
+   "regulator_name": "RBFOX1",
+   "sign": "+",
+   "exons": 835,
+   "microexons": 128
+  },
+  {
+   "regulator_name": "KHDRBS3",
+   "sign": "-",
+   "exons": 810,
+   "microexons": 26
+  },
+  {
+   "regulator_name": "MSI1",
+   "sign": "-",
+   "exons": 758,
+   "microexons": 23
+  },
+  {
+   "regulator_name": "ESRP2",
+   "sign": "-",
+   "exons": 730,
+   "microexons": 111
+  },
+  {
+   "regulator_name": "NOVA1",
+   "sign": "-",
+   "exons": 727,
+   "microexons": 12
+  },
+  {
+   "regulator_name": "RBFOX2",
+   "sign": "-",
+   "exons": 722,
+   "microexons": 19
+  },
+  {
+   "regulator_name": "RBFOX3",
+   "sign": "+",
+   "exons": 679,
+   "microexons": 98
+  },
+  {
+   "regulator_name": "RBM20",
+   "sign": "+",
+   "exons": 654,
+   "microexons": 61
+  },
+  {
+   "regulator_name": "NOVA2",
+   "sign": "+",
+   "exons": 635,
+   "microexons": 98
+  },
+  {
+   "regulator_name": "CELF4",
+   "sign": "+",
+   "exons": 599,
+   "microexons": 87
+  },
+  {
+   "regulator_name": "PTBP1",
+   "sign": "+",
+   "exons": 594,
+   "microexons": 17
+  },
+  {
+   "regulator_name": "RBM20",
+   "sign": "-",
+   "exons": 496,
+   "microexons": 20
+  },
+  {
+   "regulator_name": "RBFOX1",
+   "sign": "-",
+   "exons": 495,
+   "microexons": 10
+  },
+  {
+   "regulator_name": "CELF2",
+   "sign": "+",
+   "exons": 488,
+   "microexons": 97
+  },
+  {
+   "regulator_name": "SRRM3",
+   "sign": "+",
+   "exons": 469,
+   "microexons": 71
+  },
+  {
+   "regulator_name": "NOVA2",
+   "sign": "-",
+   "exons": 456,
+   "microexons": 6
+  },
+  {
+   "regulator_name": "RBFOX3",
+   "sign": "-",
+   "exons": 400,
+   "microexons": 15
+  },
+  {
+   "regulator_name": "MBNL1",
+   "sign": "+",
+   "exons": 376,
+   "microexons": 39
+  },
+  {
+   "regulator_name": "CELF4",
+   "sign": "-",
+   "exons": 358,
+   "microexons": 10
+  },
+  {
+   "regulator_name": "SRRM3",
+   "sign": "-",
+   "exons": 346,
+   "microexons": 9
+  },
+  {
+   "regulator_name": "CELF1",
+   "sign": "-",
+   "exons": 324,
+   "microexons": 26
+  },
+  {
+   "regulator_name": "CELF1",
+   "sign": "+",
+   "exons": 305,
+   "microexons": 13
+  },
+  {
+   "regulator_name": "ESRP1",
+   "sign": "-",
+   "exons": 268,
+   "microexons": 50
+  },
+  {
+   "regulator_name": "ESRP1",
+   "sign": "+",
+   "exons": 255,
+   "microexons": 6
+  },
+  {
+   "regulator_name": "RBM24",
+   "sign": "+",
+   "exons": 236,
+   "microexons": 32
+  },
+  {
+   "regulator_name": "ELAVL4",
+   "sign": "+",
+   "exons": 155,
+   "microexons": 30
+  },
+  {
+   "regulator_name": "SRRM4",
+   "sign": "+",
+   "exons": 153,
+   "microexons": 25
+  },
+  {
+   "regulator_name": "RBM24",
+   "sign": "-",
+   "exons": 116,
+   "microexons": 4
+  },
+  {
+   "regulator_name": "ELAVL4",
+   "sign": "-",
+   "exons": 86,
+   "microexons": 6
+  },
+  {
+   "regulator_name": "ELAVL3",
+   "sign": "+",
+   "exons": 72,
+   "microexons": 16
+  },
+  {
+   "regulator_name": "SRRM4",
+   "sign": "-",
+   "exons": 67,
+   "microexons": 1
+  },
+  {
+   "regulator_name": "ELAVL3",
+   "sign": "-",
+   "exons": 34,
+   "microexons": 2
+  }
+ ]
+}

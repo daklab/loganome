@@ -1,0 +1,199 @@
+{
+ "cutoffs": {
+  "danio_rerio|homo_sapiens": {
+   "cut": 0.3342196918376991,
+   "single_copy_pairs": 8907,
+   "tissues": 19
+  },
+  "oncorhynchus_mykiss|homo_sapiens": {
+   "cut": 0.34861980233064865,
+   "single_copy_pairs": 2783,
+   "tissues": 11
+  },
+  "dicentrarchus_labrax|homo_sapiens": {
+   "cut": 0.6198452709752266,
+   "single_copy_pairs": 8294,
+   "tissues": 4
+  },
+  "cyprinus_carpio_carpio|homo_sapiens": {
+   "cut": 0.442627503299063,
+   "single_copy_pairs": 1754,
+   "tissues": 11
+  },
+  "salmo_salar|homo_sapiens": {
+   "cut": 0.5170616893719255,
+   "single_copy_pairs": 3164,
+   "tissues": 11
+  },
+  "micropterus_salmoides_gca022435785v1|homo_sapiens": {
+   "cut": 0.5017414789708488,
+   "single_copy_pairs": 8885,
+   "tissues": 5
+  },
+  "gasterosteus_aculeatus|homo_sapiens": {
+   "cut": 0.5012330728451533,
+   "single_copy_pairs": 8729,
+   "tissues": 7
+  },
+  "oreochromis_niloticus|homo_sapiens": {
+   "cut": 0.48590380320121795,
+   "single_copy_pairs": 8581,
+   "tissues": 12
+  },
+  "xenopus_laevis_gca017654675v1|xenopus_tropicalis": {
+   "cut": 0.35554858069721046,
+   "single_copy_pairs": 3115,
+   "tissues": 9
+  },
+  "nothobranchius_furzeri|homo_sapiens": {
+   "cut": 0.5098982125631779,
+   "single_copy_pairs": 9055,
+   "tissues": 6
+  },
+  "oryzias_latipes|homo_sapiens": {
+   "cut": 0.45873462890008654,
+   "single_copy_pairs": 8881,
+   "tissues": 10
+  }
+ },
+ "summary": [
+  {
+   "event": "carp_4R",
+   "age_my": 12,
+   "pairs": 5456,
+   "species": 1,
+   "r_copies": 0.8959273967291232,
+   "abs_log2_asym": 0.46679451703825425,
+   "log2_dosage_vs_out": -1.086460258078042,
+   "conserved": 0.658357771260997,
+   "neofunctionalization": 0.17302052785923755,
+   "subfunctionalization": 0.0023826979472140763,
+   "specialization": 0.1662390029325513
+  },
+  {
+   "event": "xenopus_LS",
+   "age_my": 18,
+   "pairs": 5975,
+   "species": 1,
+   "r_copies": 0.8599269371005803,
+   "abs_log2_asym": 0.5341975389430885,
+   "log2_dosage_vs_out": 0.4650913215965676,
+   "conserved": 0.5066108786610879,
+   "neofunctionalization": 0.27464435146443517,
+   "subfunctionalization": 0.007364016736401673,
+   "specialization": 0.2113807531380753
+  },
+  {
+   "event": "salmonid_4R",
+   "age_my": 90,
+   "pairs": 9181,
+   "species": 2,
+   "r_copies": 0.8343145057551898,
+   "abs_log2_asym": 0.5630560734879484,
+   "log2_dosage_vs_out": -1.289183552192632,
+   "conserved": 0.642958283411393,
+   "neofunctionalization": 0.19834440692734998,
+   "subfunctionalization": 0.004247903278509966,
+   "specialization": 0.15444940638274698
+  },
+  {
+   "event": "teleost_3R",
+   "age_my": 320,
+   "pairs": 12530,
+   "species": 10,
+   "r_copies": 0.6378376657470436,
+   "abs_log2_asym": 0.9071549645705193,
+   "log2_dosage_vs_out": -0.8411468762314465,
+   "conserved": 0.46512370311252993,
+   "neofunctionalization": 0.33567438148443735,
+   "subfunctionalization": 0.013328012769353552,
+   "specialization": 0.18587390263367917
+  }
+ ],
+ "by_species": [
+  {
+   "species": "cyprinus_carpio_carpio",
+   "event": "carp_4R",
+   "len": 5456,
+   "r_copies": 0.8959273967291232
+  },
+  {
+   "species": "oncorhynchus_mykiss",
+   "event": "salmonid_4R",
+   "len": 4145,
+   "r_copies": 0.8549364327607313
+  },
+  {
+   "species": "salmo_salar",
+   "event": "salmonid_4R",
+   "len": 5036,
+   "r_copies": 0.8092167948343327
+  },
+  {
+   "species": "cyprinus_carpio_carpio",
+   "event": "teleost_3R",
+   "len": 35,
+   "r_copies": 0.5714512723120053
+  },
+  {
+   "species": "danio_rerio",
+   "event": "teleost_3R",
+   "len": 1831,
+   "r_copies": 0.5359511573965029
+  },
+  {
+   "species": "dicentrarchus_labrax",
+   "event": "teleost_3R",
+   "len": 1526,
+   "r_copies": 0.8468777007152659
+  },
+  {
+   "species": "gasterosteus_aculeatus",
+   "event": "teleost_3R",
+   "len": 1675,
+   "r_copies": 0.6124989077873062
+  },
+  {
+   "species": "micropterus_salmoides_gca022435785v1",
+   "event": "teleost_3R",
+   "len": 2250,
+   "r_copies": 0.6064879939971934
+  },
+  {
+   "species": "nothobranchius_furzeri",
+   "event": "teleost_3R",
+   "len": 1755,
+   "r_copies": 0.7160633538066589
+  },
+  {
+   "species": "oncorhynchus_mykiss",
+   "event": "teleost_3R",
+   "len": 64,
+   "r_copies": 0.5024320182966733
+  },
+  {
+   "species": "oreochromis_niloticus",
+   "event": "teleost_3R",
+   "len": 1645,
+   "r_copies": 0.5636692369266545
+  },
+  {
+   "species": "oryzias_latipes",
+   "event": "teleost_3R",
+   "len": 1651,
+   "r_copies": 0.659502701864151
+  },
+  {
+   "species": "salmo_salar",
+   "event": "teleost_3R",
+   "len": 98,
+   "r_copies": 0.47648244498915404
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "event": "xenopus_LS",
+   "len": 5975,
+   "r_copies": 0.8599269371005803
+  }
+ ]
+}

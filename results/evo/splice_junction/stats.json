@@ -1,0 +1,713 @@
+{
+ "human_alternative_keyed_introns": 39871,
+ "human_alternative_in_species": [
+  {
+   "species": "pan_troglodytes",
+   "mya": 6.4528429670444,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32988,
+   "frac_alternative": 0.48778343640111554,
+   "frac_clustered_not_alt": 0.026676367163817147,
+   "frac_not_clustered": 0.4855401964350673
+  },
+  {
+   "species": "chlorocebus_sabaeus",
+   "mya": 28.897943781257,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31057,
+   "frac_alternative": 0.3532536948192034,
+   "frac_clustered_not_alt": 0.04417683614000065,
+   "frac_not_clustered": 0.602569469040796
+  },
+  {
+   "species": "macaca_fascicularis",
+   "mya": 28.897943781257,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 30720,
+   "frac_alternative": 0.3977864583333333,
+   "frac_clustered_not_alt": 0.007063802083333333,
+   "frac_not_clustered": 0.5951497395833333
+  },
+  {
+   "species": "macaca_mulatta",
+   "mya": 28.897943781257,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32768,
+   "frac_alternative": 0.4071044921875,
+   "frac_clustered_not_alt": 0.00653076171875,
+   "frac_not_clustered": 0.58636474609375
+  },
+  {
+   "species": "macaca_nemestrina",
+   "mya": 28.897943781257,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32904,
+   "frac_alternative": 0.3440919037199125,
+   "frac_clustered_not_alt": 0.047076343301726234,
+   "frac_not_clustered": 0.6088317529783613
+  },
+  {
+   "species": "papio_anubis",
+   "mya": 28.897943781257,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31498,
+   "frac_alternative": 0.45564797764937454,
+   "frac_clustered_not_alt": 0.01638199250746079,
+   "frac_not_clustered": 0.5279700298431647
+  },
+  {
+   "species": "callithrix_jacchus",
+   "mya": 42.430098483037,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32419,
+   "frac_alternative": 0.32675283013047907,
+   "frac_clustered_not_alt": 0.027453036799407755,
+   "frac_not_clustered": 0.6457941330701132
+  },
+  {
+   "species": "cavia_porcellus",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 27033,
+   "frac_alternative": 0.3012984130507158,
+   "frac_clustered_not_alt": 0.017867051381644655,
+   "frac_not_clustered": 0.6808345355676395
+  },
+  {
+   "species": "cricetulus_griseus_picr",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31218,
+   "frac_alternative": 0.16416810814273816,
+   "frac_clustered_not_alt": 0.03654942661285156,
+   "frac_not_clustered": 0.7992824652444103
+  },
+  {
+   "species": "mesocricetus_auratus",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 24262,
+   "frac_alternative": 0.25525513148132883,
+   "frac_clustered_not_alt": 0.012406231967686093,
+   "frac_not_clustered": 0.7323386365509851
+  },
+  {
+   "species": "mus_musculus",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32187,
+   "frac_alternative": 0.3362848354925902,
+   "frac_clustered_not_alt": 0.01047006555441638,
+   "frac_not_clustered": 0.6532450989529934
+  },
+  {
+   "species": "oryctolagus_cuniculus",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 26383,
+   "frac_alternative": 0.2900352499715726,
+   "frac_clustered_not_alt": 0.006216124019254823,
+   "frac_not_clustered": 0.7037486260091725
+  },
+  {
+   "species": "rattus_norvegicus",
+   "mya": 83.51395605058,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31554,
+   "frac_alternative": 0.2823096913228117,
+   "frac_clustered_not_alt": 0.006623565950434176,
+   "frac_not_clustered": 0.7110667427267542
+  },
+  {
+   "species": "bos_taurus",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31919,
+   "frac_alternative": 0.30101193646417496,
+   "frac_clustered_not_alt": 0.007111751621291394,
+   "frac_not_clustered": 0.6918763119145337
+  },
+  {
+   "species": "bubalus_bubalis",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 29374,
+   "frac_alternative": 0.31401920065363925,
+   "frac_clustered_not_alt": 0.017464424320827943,
+   "frac_not_clustered": 0.6685163750255327
+  },
+  {
+   "species": "canis_lupus_familiaris",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 30948,
+   "frac_alternative": 0.3260953858084529,
+   "frac_clustered_not_alt": 0.008627374951531602,
+   "frac_not_clustered": 0.6652772392400155
+  },
+  {
+   "species": "capra_hircus",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 28488,
+   "frac_alternative": 0.3125526537489469,
+   "frac_clustered_not_alt": 0.010355237292895255,
+   "frac_not_clustered": 0.6770921089581579
+  },
+  {
+   "species": "equus_caballus",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31137,
+   "frac_alternative": 0.3275203134534477,
+   "frac_clustered_not_alt": 0.007322478080739956,
+   "frac_not_clustered": 0.6651572084658124
+  },
+  {
+   "species": "felis_catus",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 31022,
+   "frac_alternative": 0.3151956675907421,
+   "frac_clustered_not_alt": 0.010283024950035458,
+   "frac_not_clustered": 0.6745213074592225
+  },
+  {
+   "species": "mustela_putorius_furo",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 29982,
+   "frac_alternative": 0.2642252017877393,
+   "frac_clustered_not_alt": 0.03231939163498099,
+   "frac_not_clustered": 0.7034554065772797
+  },
+  {
+   "species": "ovis_aries",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 32367,
+   "frac_alternative": 0.3143324991503692,
+   "frac_clustered_not_alt": 0.00840362097197763,
+   "frac_not_clustered": 0.6772638798776531
+  },
+  {
+   "species": "sus_scrofa",
+   "mya": 89.480669664156,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 30518,
+   "frac_alternative": 0.3155842453633921,
+   "frac_clustered_not_alt": 0.005603250540664526,
+   "frac_not_clustered": 0.6788125040959434
+  },
+  {
+   "species": "monodelphis_domestica",
+   "mya": 159.1581830164,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 24096,
+   "frac_alternative": 0.23103419654714474,
+   "frac_clustered_not_alt": 0.011661686586985392,
+   "frac_not_clustered": 0.7573041168658698
+  },
+  {
+   "species": "anas_platyrhynchos",
+   "mya": 318.82487763205,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 16624,
+   "frac_alternative": 0.24362367661212705,
+   "frac_clustered_not_alt": 0.008962945139557267,
+   "frac_not_clustered": 0.7474133782483157
+  },
+  {
+   "species": "gallus_gallus",
+   "mya": 318.82487763205,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 23643,
+   "frac_alternative": 0.2379562661252802,
+   "frac_clustered_not_alt": 0.006809626527936387,
+   "frac_not_clustered": 0.7552341073467834
+  },
+  {
+   "species": "meleagris_gallopavo",
+   "mya": 318.82487763205,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 15747,
+   "frac_alternative": 0.19387819902203593,
+   "frac_clustered_not_alt": 0.015177494125865245,
+   "frac_not_clustered": 0.7909443068520988
+  },
+  {
+   "species": "taeniopygia_guttata",
+   "mya": 318.82487763205,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 20940,
+   "frac_alternative": 0.20186246418338108,
+   "frac_clustered_not_alt": 0.018911174785100286,
+   "frac_not_clustered": 0.7792263610315187
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "mya": 352.08191893591,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 8144,
+   "frac_alternative": 0.08767190569744597,
+   "frac_clustered_not_alt": 0.008226915520628684,
+   "frac_not_clustered": 0.9041011787819253
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "mya": 352.08191893591,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 23174,
+   "frac_alternative": 0.14865797876931044,
+   "frac_clustered_not_alt": 0.006904289289721239,
+   "frac_not_clustered": 0.8444377319409683
+  },
+  {
+   "species": "cyprinus_carpio_carpio",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 3748,
+   "frac_alternative": 0.08137673425827108,
+   "frac_clustered_not_alt": 0.008537886872998933,
+   "frac_not_clustered": 0.91008537886873
+  },
+  {
+   "species": "danio_rerio",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 14508,
+   "frac_alternative": 0.10759580920871244,
+   "frac_clustered_not_alt": 0.002688172043010753,
+   "frac_not_clustered": 0.8897160187482768
+  },
+  {
+   "species": "dicentrarchus_labrax",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 14633,
+   "frac_alternative": 0.10503656119729379,
+   "frac_clustered_not_alt": 0.009430738741201395,
+   "frac_not_clustered": 0.8855327000615049
+  },
+  {
+   "species": "gasterosteus_aculeatus",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 13607,
+   "frac_alternative": 0.11751304475637539,
+   "frac_clustered_not_alt": 0.011023737782023958,
+   "frac_not_clustered": 0.8714632174616006
+  },
+  {
+   "species": "micropterus_salmoides_gca022435785v1",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 13481,
+   "frac_alternative": 0.11534752614791187,
+   "frac_clustered_not_alt": 0.016245085676136785,
+   "frac_not_clustered": 0.8684073881759513
+  },
+  {
+   "species": "nothobranchius_furzeri",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 11790,
+   "frac_alternative": 0.12111959287531807,
+   "frac_clustered_not_alt": 0.015776081424936386,
+   "frac_not_clustered": 0.8631043256997456
+  },
+  {
+   "species": "oncorhynchus_mykiss",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 5538,
+   "frac_alternative": 0.10996749729144095,
+   "frac_clustered_not_alt": 0.007042253521126761,
+   "frac_not_clustered": 0.8829902491874323
+  },
+  {
+   "species": "oreochromis_niloticus",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 13803,
+   "frac_alternative": 0.12968195319858003,
+   "frac_clustered_not_alt": 0.006665217706295733,
+   "frac_not_clustered": 0.8636528290951242
+  },
+  {
+   "species": "oryzias_latipes",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 13091,
+   "frac_alternative": 0.1221449851042701,
+   "frac_clustered_not_alt": 0.010999923611641586,
+   "frac_not_clustered": 0.8668550912840883
+  },
+  {
+   "species": "salmo_salar",
+   "mya": 435.12562641043,
+   "kind": "all",
+   "human_alt": 39871,
+   "mapped": 5564,
+   "frac_alternative": 0.11412652767792955,
+   "frac_clustered_not_alt": 0.01509705248023005,
+   "frac_not_clustered": 0.8707764198418404
+  }
+ ],
+ "pairs_by_time": [
+  {
+   "bin": "<100",
+   "jaccard": 0.25621058211524655,
+   "r_dpsi_brain": 0.7084688610154388,
+   "pairs_with_brain": 183,
+   "len": 266
+  },
+  {
+   "bin": "100-320",
+   "jaccard": 0.17766636667117075,
+   "r_dpsi_brain": 0.6348187320661013,
+   "pairs_with_brain": 126,
+   "len": 158
+  },
+  {
+   "bin": "320-400",
+   "jaccard": 0.11883876597580002,
+   "r_dpsi_brain": 0.5690201058141626,
+   "pairs_with_brain": 48,
+   "len": 56
+  },
+  {
+   "bin": ">400",
+   "jaccard": 0.10646263375658799,
+   "r_dpsi_brain": 0.5066377474955815,
+   "pairs_with_brain": 232,
+   "len": 300
+  }
+ ],
+ "profile_clustering": {
+  "profiles": 344,
+  "introns": 4037,
+  "nn_same_tissue": 0.17417417417417416,
+  "nn_same_species": 0.8168168168168168
+ },
+ "unmatched_usage": [
+  {
+   "species": "homo_sapiens",
+   "mya": 0.0,
+   "clusters": 26466,
+   "frac_reads_unmatched": 0.22092080007011802,
+   "frac_introns_unmatched_unannotated": 0.1845464536309071
+  },
+  {
+   "species": "pan_troglodytes",
+   "mya": 6.4528429670444,
+   "clusters": 16195,
+   "frac_reads_unmatched": 0.18405268021927873,
+   "frac_introns_unmatched_unannotated": 0.3245191309044078
+  },
+  {
+   "species": "chlorocebus_sabaeus",
+   "mya": 28.897943781257,
+   "clusters": 14959,
+   "frac_reads_unmatched": 0.18659167091808218,
+   "frac_introns_unmatched_unannotated": 0.4030406099481818
+  },
+  {
+   "species": "macaca_fascicularis",
+   "mya": 28.897943781257,
+   "clusters": 14096,
+   "frac_reads_unmatched": 0.2545151712777386,
+   "frac_introns_unmatched_unannotated": 0.34581278394596826
+  },
+  {
+   "species": "macaca_mulatta",
+   "mya": 28.897943781257,
+   "clusters": 16348,
+   "frac_reads_unmatched": 0.2699612486045562,
+   "frac_introns_unmatched_unannotated": 0.3505716067345666
+  },
+  {
+   "species": "macaca_nemestrina",
+   "mya": 28.897943781257,
+   "clusters": 16756,
+   "frac_reads_unmatched": 0.19553458238649543,
+   "frac_introns_unmatched_unannotated": 0.3651466316501532
+  },
+  {
+   "species": "papio_anubis",
+   "mya": 28.897943781257,
+   "clusters": 18605,
+   "frac_reads_unmatched": 0.22995032013282263,
+   "frac_introns_unmatched_unannotated": 0.36617063670143063
+  },
+  {
+   "species": "callithrix_jacchus",
+   "mya": 42.430098483037,
+   "clusters": 15261,
+   "frac_reads_unmatched": 0.21520875020725394,
+   "frac_introns_unmatched_unannotated": 0.33369693461855254
+  },
+  {
+   "species": "cavia_porcellus",
+   "mya": 83.51395605058,
+   "clusters": 13791,
+   "frac_reads_unmatched": 0.22504247712190906,
+   "frac_introns_unmatched_unannotated": 0.41806290225916565
+  },
+  {
+   "species": "cricetulus_griseus_picr",
+   "mya": 83.51395605058,
+   "clusters": 9927,
+   "frac_reads_unmatched": 0.1895088337892092,
+   "frac_introns_unmatched_unannotated": 0.33516008076146525
+  },
+  {
+   "species": "mesocricetus_auratus",
+   "mya": 83.51395605058,
+   "clusters": 9573,
+   "frac_reads_unmatched": 0.226583741156391,
+   "frac_introns_unmatched_unannotated": 0.4015119536436548
+  },
+  {
+   "species": "mus_musculus",
+   "mya": 83.51395605058,
+   "clusters": 17648,
+   "frac_reads_unmatched": 0.19560445714632307,
+   "frac_introns_unmatched_unannotated": 0.2710011275773196
+  },
+  {
+   "species": "oryctolagus_cuniculus",
+   "mya": 83.51395605058,
+   "clusters": 10303,
+   "frac_reads_unmatched": 0.23236369196836718,
+   "frac_introns_unmatched_unannotated": 0.3614542146331222
+  },
+  {
+   "species": "rattus_norvegicus",
+   "mya": 83.51395605058,
+   "clusters": 12812,
+   "frac_reads_unmatched": 0.23541277664172214,
+   "frac_introns_unmatched_unannotated": 0.3272091974752029
+  },
+  {
+   "species": "bos_taurus",
+   "mya": 89.480669664156,
+   "clusters": 13795,
+   "frac_reads_unmatched": 0.2564171954187689,
+   "frac_introns_unmatched_unannotated": 0.35304659498207885
+  },
+  {
+   "species": "bubalus_bubalis",
+   "mya": 89.480669664156,
+   "clusters": 14611,
+   "frac_reads_unmatched": 0.21412780974808973,
+   "frac_introns_unmatched_unannotated": 0.3651239907727797
+  },
+  {
+   "species": "canis_lupus_familiaris",
+   "mya": 89.480669664156,
+   "clusters": 14272,
+   "frac_reads_unmatched": 0.2043877197128558,
+   "frac_introns_unmatched_unannotated": 0.36545799177805677
+  },
+  {
+   "species": "capra_hircus",
+   "mya": 89.480669664156,
+   "clusters": 13545,
+   "frac_reads_unmatched": 0.2596040605965333,
+   "frac_introns_unmatched_unannotated": 0.4187236286919831
+  },
+  {
+   "species": "equus_caballus",
+   "mya": 89.480669664156,
+   "clusters": 14738,
+   "frac_reads_unmatched": 0.2249752781856261,
+   "frac_introns_unmatched_unannotated": 0.324750394114556
+  },
+  {
+   "species": "felis_catus",
+   "mya": 89.480669664156,
+   "clusters": 13439,
+   "frac_reads_unmatched": 0.2071207955018783,
+   "frac_introns_unmatched_unannotated": 0.30948897481450516
+  },
+  {
+   "species": "mustela_putorius_furo",
+   "mya": 89.480669664156,
+   "clusters": 14142,
+   "frac_reads_unmatched": 0.14678349299801258,
+   "frac_introns_unmatched_unannotated": 0.41935974450612123
+  },
+  {
+   "species": "ovis_aries",
+   "mya": 89.480669664156,
+   "clusters": 14295,
+   "frac_reads_unmatched": 0.3129241742478935,
+   "frac_introns_unmatched_unannotated": 0.3585359801488834
+  },
+  {
+   "species": "sus_scrofa",
+   "mya": 89.480669664156,
+   "clusters": 13560,
+   "frac_reads_unmatched": 0.24102309790431964,
+   "frac_introns_unmatched_unannotated": 0.37533149602204774
+  },
+  {
+   "species": "monodelphis_domestica",
+   "mya": 159.1581830164,
+   "clusters": 9597,
+   "frac_reads_unmatched": 0.27311895192796204,
+   "frac_introns_unmatched_unannotated": 0.36712498181289105
+  },
+  {
+   "species": "anas_platyrhynchos",
+   "mya": 318.82487763205,
+   "clusters": 7457,
+   "frac_reads_unmatched": 0.26467740244271987,
+   "frac_introns_unmatched_unannotated": 0.41549329849518557
+  },
+  {
+   "species": "gallus_gallus",
+   "mya": 318.82487763205,
+   "clusters": 9842,
+   "frac_reads_unmatched": 0.33505917575693,
+   "frac_introns_unmatched_unannotated": 0.35444161029167126
+  },
+  {
+   "species": "meleagris_gallopavo",
+   "mya": 318.82487763205,
+   "clusters": 6296,
+   "frac_reads_unmatched": 0.27175643983805453,
+   "frac_introns_unmatched_unannotated": 0.3962308877563115
+  },
+  {
+   "species": "taeniopygia_guttata",
+   "mya": 318.82487763205,
+   "clusters": 8561,
+   "frac_reads_unmatched": 0.2898810936833438,
+   "frac_introns_unmatched_unannotated": 0.38130438455689786
+  },
+  {
+   "species": "xenopus_laevis_gca017654675v1",
+   "mya": 352.08191893591,
+   "clusters": 1792,
+   "frac_reads_unmatched": 0.18319354899650714,
+   "frac_introns_unmatched_unannotated": 0.3354978354978355
+  },
+  {
+   "species": "xenopus_tropicalis",
+   "mya": 352.08191893591,
+   "clusters": 5857,
+   "frac_reads_unmatched": 0.29164808490011335,
+   "frac_introns_unmatched_unannotated": 0.2955442022893358
+  },
+  {
+   "species": "cyprinus_carpio_carpio",
+   "mya": 435.12562641043,
+   "clusters": 847,
+   "frac_reads_unmatched": 0.567556790403795,
+   "frac_introns_unmatched_unannotated": 0.4009638554216867
+  },
+  {
+   "species": "danio_rerio",
+   "mya": 435.12562641043,
+   "clusters": 3223,
+   "frac_reads_unmatched": 0.22802868763767561,
+   "frac_introns_unmatched_unannotated": 0.3720033730875798
+  },
+  {
+   "species": "dicentrarchus_labrax",
+   "mya": 435.12562641043,
+   "clusters": 3311,
+   "frac_reads_unmatched": 0.43049692521803185,
+   "frac_introns_unmatched_unannotated": 0.2986728216964801
+  },
+  {
+   "species": "gasterosteus_aculeatus",
+   "mya": 435.12562641043,
+   "clusters": 3673,
+   "frac_reads_unmatched": 0.2452077715625385,
+   "frac_introns_unmatched_unannotated": 0.34483132660809196
+  },
+  {
+   "species": "micropterus_salmoides_gca022435785v1",
+   "mya": 435.12562641043,
+   "clusters": 4202,
+   "frac_reads_unmatched": 0.4200342876639992,
+   "frac_introns_unmatched_unannotated": 0.37763812025138355
+  },
+  {
+   "species": "nothobranchius_furzeri",
+   "mya": 435.12562641043,
+   "clusters": 3654,
+   "frac_reads_unmatched": 0.19729517511519923,
+   "frac_introns_unmatched_unannotated": 0.39678050902762674
+  },
+  {
+   "species": "oncorhynchus_mykiss",
+   "mya": 435.12562641043,
+   "clusters": 1745,
+   "frac_reads_unmatched": 0.1364589251964953,
+   "frac_introns_unmatched_unannotated": 0.4531394275161588
+  },
+  {
+   "species": "oreochromis_niloticus",
+   "mya": 435.12562641043,
+   "clusters": 3976,
+   "frac_reads_unmatched": 0.323994911181839,
+   "frac_introns_unmatched_unannotated": 0.3902534113060429
+  },
+  {
+   "species": "oryzias_latipes",
+   "mya": 435.12562641043,
+   "clusters": 3840,
+   "frac_reads_unmatched": 0.20768862059105878,
+   "frac_introns_unmatched_unannotated": 0.4094397140754757
+  },
+  {
+   "species": "salmo_salar",
+   "mya": 435.12562641043,
+   "clusters": 1946,
+   "frac_reads_unmatched": 0.1692731491052556,
+   "frac_introns_unmatched_unannotated": 0.39049167005282404
+  }
+ ]
+}
