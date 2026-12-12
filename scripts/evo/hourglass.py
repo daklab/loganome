@@ -87,8 +87,8 @@ for sp in RL["species"].unique():
 # ---- (a) cross-species landmark similarity
 rows = []
 for a, b in itertools.combinations(sorted(prof), 2):
-    m = prof[a].join(prof[b], on="human_gene", suffix="_b")
     la = [l for l in LM if l in prof[a].columns]; lb = [l for l in LM if l in prof[b].columns]
+    m = prof[a].join(prof[b].rename({l: l + "_b" for l in lb}), on="human_gene")
     Xa = np.log1p(m.select(la).to_numpy()); Xb = np.log1p(m.select([l + "_b" for l in lb]).to_numpy())
     keep = (Xa.max(1) > np.log1p(5)) & (Xb.max(1) > np.log1p(5))
     Xa = Xa[keep] - Xa[keep].mean(1, keepdims=True); Xb = Xb[keep] - Xb[keep].mean(1, keepdims=True)

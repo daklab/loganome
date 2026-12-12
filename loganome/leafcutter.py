@@ -60,6 +60,9 @@ def candidate_junctions(con, junction_files: list, accs: list, exons: pl.DataFra
     pooled = pl.from_arrow(con.execute(f"""
         SELECT j.chrom, j.start, j."end", sum(j.w) AS w, count(*) AS n_runs
         FROM read_parquet({files}) j SEMI JOIN keep_runs USING (acc) GROUP BY ALL""").to_arrow_table())
+    # junctions on contigs absent from the genome (e.g. recount3 alt/random contigs) cannot be strand-typed
+    chroms = [l.split("\t")[0] for l in open(fasta + ".fai")]
+    pooled = pooled.filter(pl.col("chrom").is_in(chroms))
     intr = J.annotated_introns(exons)
     pc = J.annotated_introns(exons.filter(pl.col("gene_biotype") == "protein_coding"))
     max_len = int(pc.select((pl.col("end") - pl.col("start")).quantile(0.99)).item())
