@@ -51,18 +51,25 @@ def _nll(p, model, y, t, H, s2, X, shift_age):
     if X.shape[1] > 1 and model == "ou":  # shifted optimum is approached at rate alpha since the stem
         Xm[:, 1] = X[:, 1] * (1 - np.exp(-np.exp(p[0]) * shift_age))
     Ly = np.linalg.solve(L, y)
-    LX = np.linalg.solve(L, Xm)
-    beta, *_ = np.linalg.lstsq(LX, Ly, rcond=None)
-    r = Ly - LX @ beta
+    if Xm.shape[1] == 0:  # optimum fixed at 0
+        r = Ly
+    else:
+        LX = np.linalg.solve(L, Xm)
+        beta, *_ = np.linalg.lstsq(LX, Ly, rcond=None)
+        r = Ly - LX @ beta
     return 0.5 * (r @ r) + np.log(np.diag(L)).sum() + 0.5 * len(y) * np.log(2 * np.pi)
 
 
-def fit(y, t, H, s2=None, model="ou", clade=None, shift_age=0.0, hl_bounds=(0.5, None)):
+def fit(y, t, H, s2=None, model="ou", clade=None, shift_age=0.0, hl_bounds=(0.5, None), theta0=False):
     """Fit one trait. y: tip values (n,); t: divergence matrix (n x n) of these tips; s2: known variances or None;
-    clade: boolean (n,) for an optimum shift. Returns dict with loglik, parameters, half-life, phylogenetic share."""
+    clade: boolean (n,) for an optimum shift; theta0: optimum (and root) fixed at 0. Returns dict with loglik, parameters,
+    half-life, phylogenetic share and, unless theta0, the GLS optimum theta with its standard error."""
     n = len(y)
     s2 = np.zeros(n) if s2 is None else np.asarray(s2, float)
-    X = np.ones((n, 1)) if clade is None else np.column_stack([np.ones(n), clade.astype(float)])
+    if theta0:
+        X = np.zeros((n, 0))
+    else:
+        X = np.ones((n, 1)) if clade is None else np.column_stack([np.ones(n), clade.astype(float)])
     var = max(np.var(y), 1e-6)
     hl_hi = hl_bounds[1] or 10 * H
     a_lo, a_hi = LN2 / hl_hi, LN2 / hl_bounds[0]
@@ -87,6 +94,11 @@ def fit(y, t, H, s2=None, model="ou", clade=None, shift_age=0.0, hl_bounds=(0.5,
         out.update(alpha=float(a), v=float(v), sigma2=float(2 * a * v), half_life=float(LN2 / a))
         phy = v * (1 - np.exp(-2 * a * H))
     out["phylo_share"] = float(phy / (phy + s2.mean() + out["tau2"]))
+    if not theta0 and clade is None:
+        C = _cov(model, p, t, H) + np.diag(s2 + np.exp(p[-1]))
+        Ci1 = np.linalg.solve(C, np.ones(n))
+        out["theta"] = float(Ci1 @ y / Ci1.sum())
+        out["theta_se"] = float(1 / np.sqrt(Ci1.sum()))
     if clade is not None:  # report the GLS shift estimate
         C = _cov(model, p, t, H) + np.diag(s2 + np.exp(p[-1]))
         Xm = X.copy()
