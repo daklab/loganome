@@ -1,0 +1,2027 @@
+{
+ "overall": [
+  {
+   "mode": "exon",
+   "traits": 128933,
+   "frac_ou_p05": 0.17722382943078963,
+   "median_half_life": 40.30965447712466,
+   "median_half_life_ou": 42.98110637334774,
+   "frac_bm_like": 0.21586405342309573,
+   "rho_6": 0.37250007356626924,
+   "rho_29": 0.10434817033683444,
+   "rho_90": 0.004556221403987722,
+   "rho_320": 4.221644177654644e-06,
+   "tau2_at_floor": 0.8399013441089558,
+   "shift_primates": 16295,
+   "shift_rodents": 1968,
+   "shift_birds": 1879,
+   "shift_teleosts": 281
+  },
+  {
+   "mode": "expr",
+   "traits": 112052,
+   "frac_ou_p05": 0.18014850248099096,
+   "median_half_life": 86.4722531088805,
+   "median_half_life_ou": 56.36261966387866,
+   "frac_bm_like": 0.16435226501981223,
+   "rho_6": 0.6124869574277977,
+   "rho_29": 0.3818398880761559,
+   "rho_90": 0.14845085705996314,
+   "rho_320": 0.003547339174914554,
+   "tau2_at_floor": 0.5095937600399815,
+   "shift_primates": 94,
+   "shift_rodents": 25,
+   "shift_birds": 121,
+   "shift_teleosts": 231
+  },
+  {
+   "mode": "intron",
+   "traits": 39961,
+   "frac_ou_p05": 0.12394584720102099,
+   "median_half_life": 48.94320979055667,
+   "median_half_life_ou": 42.41707513198418,
+   "frac_bm_like": 0.14116263356772854,
+   "rho_6": 0.6142579761151492,
+   "rho_29": 0.30405155925137684,
+   "rho_90": 0.053394397665589066,
+   "rho_320": 6.657304441788407e-05,
+   "tau2_at_floor": 0.6262105552914091,
+   "shift_primates": 158,
+   "shift_rodents": 161,
+   "shift_birds": 137,
+   "shift_teleosts": 415
+  }
+ ],
+ "by_tissue": [
+  {
+   "mode": "exon",
+   "tissue_group": "blood",
+   "traits": 14421,
+   "frac_ou_p05": 0.18909923028916165,
+   "median_half_life": 38.90747427302376,
+   "median_half_life_ou": 37.19465583021893,
+   "frac_bm_like": 0.20705914985091187,
+   "rho_6": 0.29275334664319114,
+   "rho_29": 0.08064983007928364,
+   "rho_90": 0.0032486093945745423,
+   "rho_320": 2.8566653869252722e-06,
+   "tau2_at_floor": 0.817835101587962
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "brain",
+   "traits": 18226,
+   "frac_ou_p05": 0.29496323932843194,
+   "median_half_life": 43.244371160721904,
+   "median_half_life_ou": 39.83994997278289,
+   "frac_bm_like": 0.1980138264018435,
+   "rho_6": 0.4224907135640992,
+   "rho_29": 0.1355073286578325,
+   "rho_90": 0.007680746471949012,
+   "rho_320": 6.036061853008436e-06,
+   "tau2_at_floor": 0.8197081092944146
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "heart",
+   "traits": 10382,
+   "frac_ou_p05": 0.18156424581005587,
+   "median_half_life": 37.3085628995711,
+   "median_half_life_ou": 39.52016694995617,
+   "frac_bm_like": 0.2213446349450973,
+   "rho_6": 0.34135603109995416,
+   "rho_29": 0.09363481137101776,
+   "rho_90": 0.0038837148770691143,
+   "rho_320": 2.3782585627962897e-06,
+   "tau2_at_floor": 0.8507031400500867
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "intestine",
+   "traits": 8973,
+   "frac_ou_p05": 0.1675025075225677,
+   "median_half_life": 41.699826919975756,
+   "median_half_life_ou": 49.678483525797745,
+   "frac_bm_like": 0.2167613952970021,
+   "rho_6": 0.43595879230941303,
+   "rho_29": 0.12500460582446096,
+   "rho_90": 0.005925767876078689,
+   "rho_320": 6.184615083395598e-06,
+   "tau2_at_floor": 0.8693859355845314
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "kidney",
+   "traits": 10226,
+   "frac_ou_p05": 0.18697437903383532,
+   "median_half_life": 35.567697308286554,
+   "median_half_life_ou": 37.55734742945573,
+   "frac_bm_like": 0.22853510659104245,
+   "rho_6": 0.3186998597107943,
+   "rho_29": 0.07363097219231417,
+   "rho_90": 0.0018988947003691688,
+   "rho_320": 1.5930371602116047e-06,
+   "tau2_at_floor": 0.8528261294738901
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "liver",
+   "traits": 10854,
+   "frac_ou_p05": 0.18785701124009582,
+   "median_half_life": 46.163644516025215,
+   "median_half_life_ou": 44.05998706572423,
+   "frac_bm_like": 0.23908236594803758,
+   "rho_6": 0.35898065232810117,
+   "rho_29": 0.1058209380383517,
+   "rho_90": 0.0052625709257490706,
+   "rho_320": 6.18774999437037e-06,
+   "tau2_at_floor": 0.8252257232356734
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "lung",
+   "traits": 9807,
+   "frac_ou_p05": 0.12868359335168758,
+   "median_half_life": 31.942987738129748,
+   "median_half_life_ou": 36.812850995745414,
+   "frac_bm_like": 0.15386968491893546,
+   "rho_6": 0.4751772942272257,
+   "rho_29": 0.13088456803813078,
+   "rho_90": 0.005138608159680773,
+   "rho_320": 5.885641168344955e-07,
+   "tau2_at_floor": 0.8735597022534924
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "ovary",
+   "traits": 8454,
+   "frac_ou_p05": 0.12207239176721078,
+   "median_half_life": 41.7433330929762,
+   "median_half_life_ou": 56.15984428356986,
+   "frac_bm_like": 0.23621954104565887,
+   "rho_6": 0.34614259509986717,
+   "rho_29": 0.08751924144047551,
+   "rho_90": 0.002966994811395414,
+   "rho_320": 5.039541880136047e-06,
+   "tau2_at_floor": 0.8501301159214573
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "skeletal muscle",
+   "traits": 7583,
+   "frac_ou_p05": 0.1403138599498879,
+   "median_half_life": 44.07757230427942,
+   "median_half_life_ou": 46.473260863492996,
+   "frac_bm_like": 0.21218515099564816,
+   "rho_6": 0.41292090185696945,
+   "rho_29": 0.1284981033367603,
+   "rho_90": 0.006566575110021832,
+   "rho_320": 8.152324762095852e-06,
+   "tau2_at_floor": 0.8635104839773177
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "skin",
+   "traits": 10513,
+   "frac_ou_p05": 0.1296490059925806,
+   "median_half_life": 39.75566164501594,
+   "median_half_life_ou": 50.197923132585125,
+   "frac_bm_like": 0.23104727480262532,
+   "rho_6": 0.29413655800216987,
+   "rho_29": 0.08702343894828406,
+   "rho_90": 0.00406441741967005,
+   "rho_320": 3.484152884452479e-06,
+   "tau2_at_floor": 0.789023114239513
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "spleen",
+   "traits": 7307,
+   "frac_ou_p05": 0.19255508416586833,
+   "median_half_life": 47.59646510578052,
+   "median_half_life_ou": 50.78107077966548,
+   "frac_bm_like": 0.19693444642123992,
+   "rho_6": 0.45448129973475576,
+   "rho_29": 0.15488280172800256,
+   "rho_90": 0.010991189638551897,
+   "rho_320": 1.1258686685186016e-05,
+   "tau2_at_floor": 0.8348159299302039
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "testis",
+   "traits": 12187,
+   "frac_ou_p05": 0.10502994994666448,
+   "median_half_life": 42.94560703624501,
+   "median_half_life_ou": 56.00693117756275,
+   "frac_bm_like": 0.25264626241076554,
+   "rho_6": 0.35138668538961243,
+   "rho_29": 0.09382011668840781,
+   "rho_90": 0.003527605377568375,
+   "rho_320": 4.796977918413635e-06,
+   "tau2_at_floor": 0.8655944859276278
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "blood",
+   "traits": 8239,
+   "frac_ou_p05": 0.1528098070154145,
+   "median_half_life": 57.72368170818758,
+   "median_half_life_ou": 42.49857516219212,
+   "frac_bm_like": 0.14504187401383664,
+   "rho_6": 0.4913688380381667,
+   "rho_29": 0.2755835423425521,
+   "rho_90": 0.07008912545229823,
+   "rho_320": 0.0002612529876571329,
+   "tau2_at_floor": 0.2903264959339726
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "brain",
+   "traits": 11138,
+   "frac_ou_p05": 0.25839468486263245,
+   "median_half_life": 119.57624449588612,
+   "median_half_life_ou": 59.97142678097142,
+   "frac_bm_like": 0.16340456096247083,
+   "rho_6": 0.6491898746249998,
+   "rho_29": 0.4473016180087865,
+   "rho_90": 0.2118510628135196,
+   "rho_320": 0.01178058790186914,
+   "tau2_at_floor": 0.38651463458430596
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "heart",
+   "traits": 8600,
+   "frac_ou_p05": 0.22523255813953488,
+   "median_half_life": 73.76613682441707,
+   "median_half_life_ou": 53.29900658729125,
+   "frac_bm_like": 0.13546511627906976,
+   "rho_6": 0.5965209603415235,
+   "rho_29": 0.3568168808490901,
+   "rho_90": 0.120423721906599,
+   "rho_320": 0.0015154457764354065,
+   "tau2_at_floor": 0.5233720930232558
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "intestine",
+   "traits": 9896,
+   "frac_ou_p05": 0.1662287793047696,
+   "median_half_life": 90.17221895579706,
+   "median_half_life_ou": 57.38571614899898,
+   "frac_bm_like": 0.1789611964430073,
+   "rho_6": 0.6148368378504255,
+   "rho_29": 0.37905365561519455,
+   "rho_90": 0.1524350430140622,
+   "rho_320": 0.004267605198601377,
+   "tau2_at_floor": 0.4978779304769604
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "kidney",
+   "traits": 10067,
+   "frac_ou_p05": 0.17641799940399325,
+   "median_half_life": 69.01158126624303,
+   "median_half_life_ou": 48.08402086448171,
+   "frac_bm_like": 0.19866891824774013,
+   "rho_6": 0.5534224848747427,
+   "rho_29": 0.305171896144213,
+   "rho_90": 0.10447144599018192,
+   "rho_320": 0.0011080870883440211,
+   "tau2_at_floor": 0.470944670706268
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "liver",
+   "traits": 7085,
+   "frac_ou_p05": 0.3110797459421313,
+   "median_half_life": 110.93526571057932,
+   "median_half_life_ou": 65.81144991769465,
+   "frac_bm_like": 0.15102328863796755,
+   "rho_6": 0.7307869496960037,
+   "rho_29": 0.5001362336150049,
+   "rho_90": 0.22581473719649336,
+   "rho_320": 0.010290351690777933,
+   "tau2_at_floor": 0.5664079040225829
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "lung",
+   "traits": 10014,
+   "frac_ou_p05": 0.1492909926103455,
+   "median_half_life": 20.907865763896474,
+   "median_half_life_ou": 35.736184257389176,
+   "frac_bm_like": 0.04363890553225484,
+   "rho_6": 0.45906740923294137,
+   "rho_29": 0.09819078471785145,
+   "rho_90": 0.0017236419611738048,
+   "rho_320": 4.142928229390477e-10,
+   "tau2_at_floor": 0.7106051527860995
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "ovary",
+   "traits": 10011,
+   "frac_ou_p05": 0.09909099990010987,
+   "median_half_life": 152.19040973240868,
+   "median_half_life_ou": 66.71043838180678,
+   "frac_bm_like": 0.26530816102287486,
+   "rho_6": 0.6784368024498769,
+   "rho_29": 0.48045435619948873,
+   "rho_90": 0.25882202141842886,
+   "rho_320": 0.023581485079020352,
+   "tau2_at_floor": 0.50963939666367
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "skeletal muscle",
+   "traits": 6711,
+   "frac_ou_p05": 0.17970496200268216,
+   "median_half_life": 71.76035018308451,
+   "median_half_life_ou": 54.233829743908075,
+   "frac_bm_like": 0.14498584413649232,
+   "rho_6": 0.6179655947190269,
+   "rho_29": 0.3643346746679518,
+   "rho_90": 0.12159334931965196,
+   "rho_320": 0.001428290196107939,
+   "tau2_at_floor": 0.5832215765161675
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "skin",
+   "traits": 9827,
+   "frac_ou_p05": 0.09657067263661341,
+   "median_half_life": 138.49261151061708,
+   "median_half_life_ou": 62.76845701901036,
+   "frac_bm_like": 0.23669482039279535,
+   "rho_6": 0.5516165578923515,
+   "rho_29": 0.38253372281617826,
+   "rho_90": 0.19649505588731078,
+   "rho_320": 0.014845118701343696,
+   "tau2_at_floor": 0.3811946677521115
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "spleen",
+   "traits": 9478,
+   "frac_ou_p05": 0.2047900400928466,
+   "median_half_life": 89.47018358967686,
+   "median_half_life_ou": 61.42126884314673,
+   "frac_bm_like": 0.1410635155096012,
+   "rho_6": 0.6660660657203612,
+   "rho_29": 0.4240307842482911,
+   "rho_90": 0.16673020003221253,
+   "rho_320": 0.004245643001207158,
+   "tau2_at_floor": 0.6544629668706479
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "testis",
+   "traits": 10986,
+   "frac_ou_p05": 0.1733114873475332,
+   "median_half_life": 109.05534577419948,
+   "median_half_life_ou": 71.28632377949893,
+   "frac_bm_like": 0.15164755142909156,
+   "rho_6": 0.6949816224208984,
+   "rho_29": 0.4711221555193338,
+   "rho_90": 0.21127276895612723,
+   "rho_320": 0.009560658160967267,
+   "tau2_at_floor": 0.558984161660295
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "blood",
+   "traits": 4192,
+   "frac_ou_p05": 0.13692748091603055,
+   "median_half_life": 36.10277616568878,
+   "median_half_life_ou": 37.779377964814856,
+   "frac_bm_like": 0.08945610687022901,
+   "rho_6": 0.4960924309990363,
+   "rho_29": 0.18939372142906102,
+   "rho_90": 0.017259998496107137,
+   "rho_320": 2.1923807179975048e-06,
+   "tau2_at_floor": 0.59375
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "brain",
+   "traits": 7064,
+   "frac_ou_p05": 0.17355605889014722,
+   "median_half_life": 59.438338778135545,
+   "median_half_life_ou": 40.655463530037935,
+   "frac_bm_like": 0.14142129105322762,
+   "rho_6": 0.6723976960441751,
+   "rho_29": 0.36579567679284475,
+   "rho_90": 0.0868589658774428,
+   "rho_320": 0.0003539737190102097,
+   "tau2_at_floor": 0.5811155152887882
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "heart",
+   "traits": 3785,
+   "frac_ou_p05": 0.12892998678996037,
+   "median_half_life": 38.06543520257292,
+   "median_half_life_ou": 39.99277412264665,
+   "frac_bm_like": 0.11149273447820343,
+   "rho_6": 0.5750023428441188,
+   "rho_29": 0.23071721881244994,
+   "rho_90": 0.023211014425472094,
+   "rho_320": 5.324100286634817e-06,
+   "tau2_at_floor": 0.6689564068692206
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "intestine",
+   "traits": 2728,
+   "frac_ou_p05": 0.1063049853372434,
+   "median_half_life": 66.39695058541302,
+   "median_half_life_ou": 44.920082395924794,
+   "frac_bm_like": 0.16165689149560117,
+   "rho_6": 0.6895187580588797,
+   "rho_29": 0.3984191109474644,
+   "rho_90": 0.10897926341433914,
+   "rho_320": 0.0007986349926980352,
+   "tau2_at_floor": 0.6829178885630498
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "kidney",
+   "traits": 3277,
+   "frac_ou_p05": 0.11962160512664022,
+   "median_half_life": 35.48971882607555,
+   "median_half_life_ou": 37.92861829944861,
+   "frac_bm_like": 0.13548977723527617,
+   "rho_6": 0.565995592304569,
+   "rho_29": 0.21861054349870834,
+   "rho_90": 0.018925685507322088,
+   "rho_320": 2.4512463402426155e-06,
+   "tau2_at_floor": 0.6563930424168447
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "liver",
+   "traits": 4408,
+   "frac_ou_p05": 0.13021778584392016,
+   "median_half_life": 54.058658986370425,
+   "median_half_life_ou": 44.17456898448579,
+   "frac_bm_like": 0.14882032667876588,
+   "rho_6": 0.6247844764341699,
+   "rho_29": 0.3274511398325415,
+   "rho_90": 0.06969615891655438,
+   "rho_320": 0.00017471329226171803,
+   "tau2_at_floor": 0.5739564428312159
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "lung",
+   "traits": 2952,
+   "frac_ou_p05": 0.1209349593495935,
+   "median_half_life": 33.616515084427704,
+   "median_half_life_ou": 37.914212483047315,
+   "frac_bm_like": 0.09247967479674797,
+   "rho_6": 0.5886976729444785,
+   "rho_29": 0.2075340159045176,
+   "rho_90": 0.015060969321397824,
+   "rho_320": 1.1470876256801479e-06,
+   "tau2_at_floor": 0.681910569105691
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "ovary",
+   "traits": 2123,
+   "frac_ou_p05": 0.07112576542628356,
+   "median_half_life": 86.75714648771323,
+   "median_half_life_ou": 51.04293373522926,
+   "frac_bm_like": 0.2242110221384833,
+   "rho_6": 0.6196884221101768,
+   "rho_29": 0.38951965188023063,
+   "rho_90": 0.14922485104682023,
+   "rho_320": 0.0033836213173849116,
+   "tau2_at_floor": 0.5911446066886481
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "skeletal muscle",
+   "traits": 2024,
+   "frac_ou_p05": 0.11709486166007906,
+   "median_half_life": 55.86334420403195,
+   "median_half_life_ou": 47.035116813572955,
+   "frac_bm_like": 0.13932806324110672,
+   "rho_6": 0.6227121192924969,
+   "rho_29": 0.331247646226822,
+   "rho_90": 0.07475160856245591,
+   "rho_320": 0.0002230972838539043,
+   "tau2_at_floor": 0.6585968379446641
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "skin",
+   "traits": 2723,
+   "frac_ou_p05": 0.06904149834741094,
+   "median_half_life": 57.45905357043124,
+   "median_half_life_ou": 44.670248307731114,
+   "frac_bm_like": 0.1795813441057657,
+   "rho_6": 0.5538802090041526,
+   "rho_29": 0.2989884309291221,
+   "rho_90": 0.07099070277947195,
+   "rho_320": 0.0002246593842827527,
+   "tau2_at_floor": 0.6129269188395152
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "spleen",
+   "traits": 1771,
+   "frac_ou_p05": 0.1163184641445511,
+   "median_half_life": 82.1295204832568,
+   "median_half_life_ou": 53.43249678969196,
+   "frac_bm_like": 0.1727837380011293,
+   "rho_6": 0.7055328155106856,
+   "rho_29": 0.46548869303886314,
+   "rho_90": 0.17023781504866722,
+   "rho_320": 0.002960936897594019,
+   "tau2_at_floor": 0.655561829474873
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "testis",
+   "traits": 2914,
+   "frac_ou_p05": 0.09265614275909403,
+   "median_half_life": 71.85185841707323,
+   "median_half_life_ou": 54.2659432130112,
+   "frac_bm_like": 0.16403568977350722,
+   "rho_6": 0.6509046270816616,
+   "rho_29": 0.38281547171708286,
+   "rho_90": 0.1191089905834942,
+   "rho_320": 0.0012339667751136369,
+   "tau2_at_floor": 0.6599176389842142
+  }
+ ],
+ "top_shifts": {
+  "expr_primates": [
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "brain",
+    "delta_tip": 2.33,
+    "clade_minus_rest": 2.33,
+    "q": 3.355791293949576e-06
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "skin",
+    "delta_tip": 2.45,
+    "clade_minus_rest": 2.49,
+    "q": 4.702832751128481e-06
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "liver",
+    "delta_tip": 2.52,
+    "clade_minus_rest": 2.63,
+    "q": 0.00013777531441147722
+   },
+   {
+    "trait": "ENSG00000167543",
+    "gene": "TP53I13",
+    "tissue_group": "spleen",
+    "delta_tip": 2.12,
+    "clade_minus_rest": 1.99,
+    "q": 0.0025428508951848452
+   },
+   {
+    "trait": "ENSG00000122026",
+    "gene": "RPL21",
+    "tissue_group": "intestine",
+    "delta_tip": -6.93,
+    "clade_minus_rest": -6.94,
+    "q": 0.0025428508951848452
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "intestine",
+    "delta_tip": 2.93,
+    "clade_minus_rest": 2.87,
+    "q": 0.002841285185223406
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "kidney",
+    "delta_tip": 2.34,
+    "clade_minus_rest": 2.44,
+    "q": 0.002841285185223406
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "heart",
+    "delta_tip": 2.17,
+    "clade_minus_rest": 2.23,
+    "q": 0.002841285185223406
+   },
+   {
+    "trait": "ENSG00000131503",
+    "gene": "ANKHD1",
+    "tissue_group": "lung",
+    "delta_tip": 1.12,
+    "clade_minus_rest": 1.09,
+    "q": 0.003897244077809648
+   },
+   {
+    "trait": "ENSG00000088756",
+    "gene": "ARHGAP28",
+    "tissue_group": "testis",
+    "delta_tip": 2.37,
+    "clade_minus_rest": 2.83,
+    "q": 0.005166545831290772
+   },
+   {
+    "trait": "ENSG00000253729",
+    "gene": "PRKDC",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": 1.62,
+    "clade_minus_rest": 1.66,
+    "q": 0.008311131425150602
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "blood",
+    "delta_tip": 3.1,
+    "clade_minus_rest": 3.28,
+    "q": 0.00914844397767994
+   },
+   {
+    "trait": "ENSG00000079246",
+    "gene": "XRCC5",
+    "tissue_group": "ovary",
+    "delta_tip": 2.53,
+    "clade_minus_rest": 2.67,
+    "q": 0.009628560209273456
+   },
+   {
+    "trait": "ENSG00000196419",
+    "gene": "XRCC6",
+    "tissue_group": "spleen",
+    "delta_tip": 2.45,
+    "clade_minus_rest": 2.45,
+    "q": 0.010701990496171756
+   },
+   {
+    "trait": "ENSG00000108773",
+    "gene": "KAT2A",
+    "tissue_group": "liver",
+    "delta_tip": 1.98,
+    "clade_minus_rest": 2.07,
+    "q": 0.011556942846494256
+   }
+  ],
+  "exon_primates": [
+   {
+    "trait": "ENSG00000113971:12",
+    "gene": "NPHP3",
+    "tissue_group": "liver",
+    "delta_tip": -4.48,
+    "clade_minus_rest": -4.34,
+    "q": 1.1507293408878916e-13
+   },
+   {
+    "trait": "ENSG00000183765:6",
+    "gene": "CHEK2",
+    "tissue_group": "liver",
+    "delta_tip": -3.21,
+    "clade_minus_rest": -3.09,
+    "q": 1.1507293408878916e-13
+   },
+   {
+    "trait": "ENSG00000100416:2",
+    "gene": "TRMU",
+    "tissue_group": "testis",
+    "delta_tip": -3.37,
+    "clade_minus_rest": -3.49,
+    "q": 4.072747532813116e-13
+   },
+   {
+    "trait": "ENSG00000122435:4",
+    "gene": "TRMT13",
+    "tissue_group": "liver",
+    "delta_tip": -3.15,
+    "clade_minus_rest": -2.72,
+    "q": 5.929196529237932e-13
+   },
+   {
+    "trait": "ENSG00000122008:10",
+    "gene": "POLK",
+    "tissue_group": "testis",
+    "delta_tip": -4.22,
+    "clade_minus_rest": -3.72,
+    "q": 1.8686805571010398e-12
+   },
+   {
+    "trait": "ENSG00000266967:9",
+    "gene": "AARSD1",
+    "tissue_group": "intestine",
+    "delta_tip": -2.94,
+    "clade_minus_rest": -2.88,
+    "q": 2.0234031759216814e-12
+   },
+   {
+    "trait": "ENSG00000070159:11",
+    "gene": "PTPN3",
+    "tissue_group": "brain",
+    "delta_tip": -4.36,
+    "clade_minus_rest": -4.32,
+    "q": 2.0234031759216814e-12
+   },
+   {
+    "trait": "ENSG00000005189:5",
+    "gene": "REXO5",
+    "tissue_group": "ovary",
+    "delta_tip": -4.82,
+    "clade_minus_rest": -4.38,
+    "q": 2.0234031759216814e-12
+   },
+   {
+    "trait": "ENSG00000266967:9",
+    "gene": "AARSD1",
+    "tissue_group": "spleen",
+    "delta_tip": -3.44,
+    "clade_minus_rest": -3.49,
+    "q": 2.1443002763367314e-12
+   },
+   {
+    "trait": "ENSG00000005189:5",
+    "gene": "REXO5",
+    "tissue_group": "skin",
+    "delta_tip": -3.78,
+    "clade_minus_rest": -3.94,
+    "q": 2.2551709172133564e-12
+   },
+   {
+    "trait": "ENSG00000266967:9",
+    "gene": "AARSD1",
+    "tissue_group": "liver",
+    "delta_tip": -2.71,
+    "clade_minus_rest": -2.87,
+    "q": 2.2551709172133564e-12
+   },
+   {
+    "trait": "ENSG00000113971:12",
+    "gene": "NPHP3",
+    "tissue_group": "skin",
+    "delta_tip": -3.98,
+    "clade_minus_rest": -3.93,
+    "q": 2.5420325410416134e-12
+   },
+   {
+    "trait": "ENSG00000088367:15",
+    "gene": "EPB41L1",
+    "tissue_group": "liver",
+    "delta_tip": -3.9,
+    "clade_minus_rest": -3.89,
+    "q": 2.5420325410416134e-12
+   },
+   {
+    "trait": "ENSG00000088367:15",
+    "gene": "EPB41L1",
+    "tissue_group": "skin",
+    "delta_tip": -4.17,
+    "clade_minus_rest": -4.13,
+    "q": 2.5420325410416134e-12
+   },
+   {
+    "trait": "ENSG00000070159:11",
+    "gene": "PTPN3",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": -4.04,
+    "clade_minus_rest": -3.96,
+    "q": 2.5420325410416134e-12
+   }
+  ],
+  "intron_primates": [
+   {
+    "trait": "ENSG00000154310:24-25",
+    "gene": "TNIK",
+    "tissue_group": "liver",
+    "delta_tip": -3.96,
+    "clade_minus_rest": -3.96,
+    "q": 2.1558502258248868e-07
+   },
+   {
+    "trait": "ENSG00000146872:3-4",
+    "gene": "TLK2",
+    "tissue_group": "brain",
+    "delta_tip": -1.84,
+    "clade_minus_rest": -2.15,
+    "q": 2.1531911160522877e-06
+   },
+   {
+    "trait": "ENSG00000154310:24-25",
+    "gene": "TNIK",
+    "tissue_group": "blood",
+    "delta_tip": -3.86,
+    "clade_minus_rest": -3.71,
+    "q": 2.1531911160522877e-06
+   },
+   {
+    "trait": "ENSG00000090989:6-7",
+    "gene": "EXOC1",
+    "tissue_group": "testis",
+    "delta_tip": -3.22,
+    "clade_minus_rest": -3.22,
+    "q": 4.216078598739643e-06
+   },
+   {
+    "trait": "ENSG00000102780:2-3",
+    "gene": "DGKH",
+    "tissue_group": "skin",
+    "delta_tip": -2.59,
+    "clade_minus_rest": -2.62,
+    "q": 4.216078598739643e-06
+   },
+   {
+    "trait": "ENSG00000132356:2-3",
+    "gene": "PRKAA1",
+    "tissue_group": "brain",
+    "delta_tip": 2.4,
+    "clade_minus_rest": 2.61,
+    "q": 4.216078598739643e-06
+   },
+   {
+    "trait": "ENSG00000135655:2-3",
+    "gene": "USP15",
+    "tissue_group": "liver",
+    "delta_tip": -3.78,
+    "clade_minus_rest": -3.19,
+    "q": 5.691730458673865e-06
+   },
+   {
+    "trait": "ENSG00000143033:12-13",
+    "gene": "MTF2",
+    "tissue_group": "blood",
+    "delta_tip": -3.77,
+    "clade_minus_rest": -3.72,
+    "q": 9.169372247803252e-06
+   },
+   {
+    "trait": "ENSG00000102780:2-3",
+    "gene": "DGKH",
+    "tissue_group": "liver",
+    "delta_tip": -3.31,
+    "clade_minus_rest": -3.17,
+    "q": 8.147212905427002e-05
+   },
+   {
+    "trait": "ENSG00000157193:5-6",
+    "gene": "LRP8",
+    "tissue_group": "brain",
+    "delta_tip": 2.69,
+    "clade_minus_rest": 2.92,
+    "q": 0.00012589276506709088
+   },
+   {
+    "trait": "ENSG00000146872:3-4",
+    "gene": "TLK2",
+    "tissue_group": "blood",
+    "delta_tip": -1.78,
+    "clade_minus_rest": -2.35,
+    "q": 0.00020420043832324625
+   },
+   {
+    "trait": "ENSG00000164318:16-17",
+    "gene": "EGFLAM",
+    "tissue_group": "lung",
+    "delta_tip": -4.02,
+    "clade_minus_rest": -3.81,
+    "q": 0.00020420043832324625
+   },
+   {
+    "trait": "ENSG00000145375:13-14",
+    "gene": "AFG2A",
+    "tissue_group": "liver",
+    "delta_tip": -2.63,
+    "clade_minus_rest": -2.44,
+    "q": 0.00020420043832324625
+   },
+   {
+    "trait": "ENSG00000146872:3-4",
+    "gene": "TLK2",
+    "tissue_group": "lung",
+    "delta_tip": -1.78,
+    "clade_minus_rest": -2.09,
+    "q": 0.00023760640838451012
+   },
+   {
+    "trait": "ENSG00000197530:4-5",
+    "gene": "MIB2",
+    "tissue_group": "blood",
+    "delta_tip": 3.94,
+    "clade_minus_rest": 3.99,
+    "q": 0.000473937460188604
+   }
+  ],
+  "expr_rodents": [
+   {
+    "trait": "ENSG00000117335",
+    "gene": "CD46",
+    "tissue_group": "lung",
+    "delta_tip": -3.85,
+    "clade_minus_rest": -3.98,
+    "q": 0.0032739839997448575
+   },
+   {
+    "trait": "ENSG00000136490",
+    "gene": "LIMD2",
+    "tissue_group": "testis",
+    "delta_tip": 3.33,
+    "clade_minus_rest": 3.67,
+    "q": 0.0032739839997448575
+   },
+   {
+    "trait": "ENSG00000211584",
+    "gene": "SLC48A1",
+    "tissue_group": "blood",
+    "delta_tip": 4.66,
+    "clade_minus_rest": 3.74,
+    "q": 0.011973900591951402
+   },
+   {
+    "trait": "ENSG00000157259",
+    "gene": "GATAD1",
+    "tissue_group": "blood",
+    "delta_tip": 1.64,
+    "clade_minus_rest": 1.62,
+    "q": 0.011973900591951402
+   },
+   {
+    "trait": "ENSG00000105926",
+    "gene": "PALS2",
+    "tissue_group": "spleen",
+    "delta_tip": 2.54,
+    "clade_minus_rest": 2.27,
+    "q": 0.011973900591951402
+   },
+   {
+    "trait": "ENSG00000278535",
+    "gene": "DHRS11",
+    "tissue_group": "blood",
+    "delta_tip": 5.37,
+    "clade_minus_rest": 4.85,
+    "q": 0.015194059546298514
+   },
+   {
+    "trait": "ENSG00000135999",
+    "gene": "EPC2",
+    "tissue_group": "spleen",
+    "delta_tip": -1.64,
+    "clade_minus_rest": -1.35,
+    "q": 0.017736487137263158
+   },
+   {
+    "trait": "ENSG00000104228",
+    "gene": "TRIM35",
+    "tissue_group": "lung",
+    "delta_tip": 1.42,
+    "clade_minus_rest": 1.37,
+    "q": 0.021377824136126527
+   },
+   {
+    "trait": "ENSG00000172345",
+    "gene": "STARD5",
+    "tissue_group": "kidney",
+    "delta_tip": 1.84,
+    "clade_minus_rest": 1.83,
+    "q": 0.021377824136126527
+   },
+   {
+    "trait": "ENSG00000111911",
+    "gene": "HINT3",
+    "tissue_group": "spleen",
+    "delta_tip": 1.09,
+    "clade_minus_rest": 1.02,
+    "q": 0.02221940443142384
+   },
+   {
+    "trait": "ENSG00000172331",
+    "gene": "BPGM",
+    "tissue_group": "blood",
+    "delta_tip": 5.3,
+    "clade_minus_rest": 4.81,
+    "q": 0.02343985753448986
+   },
+   {
+    "trait": "ENSG00000198252",
+    "gene": "STYX",
+    "tissue_group": "intestine",
+    "delta_tip": -1.7,
+    "clade_minus_rest": -1.86,
+    "q": 0.02343985753448986
+   },
+   {
+    "trait": "ENSG00000104879",
+    "gene": "CKM",
+    "tissue_group": "skin",
+    "delta_tip": 4.05,
+    "clade_minus_rest": 3.43,
+    "q": 0.027451824675217704
+   },
+   {
+    "trait": "ENSG00000099785",
+    "gene": "MARCHF2",
+    "tissue_group": "liver",
+    "delta_tip": 1.44,
+    "clade_minus_rest": 1.4,
+    "q": 0.028488916309243866
+   },
+   {
+    "trait": "ENSG00000166734",
+    "gene": "GOLM2",
+    "tissue_group": "intestine",
+    "delta_tip": -2.21,
+    "clade_minus_rest": -2.08,
+    "q": 0.028488916309243866
+   }
+  ],
+  "exon_rodents": [
+   {
+    "trait": "ENSG00000125388:11",
+    "gene": "GRK4",
+    "tissue_group": "brain",
+    "delta_tip": -4.47,
+    "clade_minus_rest": -2.78,
+    "q": 2.1162240243691012e-13
+   },
+   {
+    "trait": "ENSG00000171988:4",
+    "gene": "JMJD1C",
+    "tissue_group": "blood",
+    "delta_tip": -3.55,
+    "clade_minus_rest": -3.54,
+    "q": 1.9559818946084236e-12
+   },
+   {
+    "trait": "ENSG00000134285:3",
+    "gene": "FKBP11",
+    "tissue_group": "brain",
+    "delta_tip": -2.22,
+    "clade_minus_rest": -1.48,
+    "q": 5.577058294323168e-12
+   },
+   {
+    "trait": "ENSG00000138376:4",
+    "gene": "BARD1",
+    "tissue_group": "brain",
+    "delta_tip": -3.73,
+    "clade_minus_rest": -2.44,
+    "q": 5.577058294323168e-12
+   },
+   {
+    "trait": "ENSG00000171988:4",
+    "gene": "JMJD1C",
+    "tissue_group": "skin",
+    "delta_tip": -2.94,
+    "clade_minus_rest": -2.82,
+    "q": 1.2111671544681097e-11
+   },
+   {
+    "trait": "ENSG00000005483:15",
+    "gene": "KMT2E",
+    "tissue_group": "brain",
+    "delta_tip": -1.99,
+    "clade_minus_rest": -1.97,
+    "q": 3.697060123227441e-11
+   },
+   {
+    "trait": "ENSG00000133401:17",
+    "gene": "PDZD2",
+    "tissue_group": "brain",
+    "delta_tip": -2.5,
+    "clade_minus_rest": -2.25,
+    "q": 5.119447568061372e-11
+   },
+   {
+    "trait": "ENSG00000070778:10",
+    "gene": "PTPN21",
+    "tissue_group": "brain",
+    "delta_tip": -2.32,
+    "clade_minus_rest": -1.68,
+    "q": 1.0636892919187104e-10
+   },
+   {
+    "trait": "ENSG00000110395:9",
+    "gene": "CBL",
+    "tissue_group": "testis",
+    "delta_tip": -3.28,
+    "clade_minus_rest": -3.3,
+    "q": 1.374476673083495e-10
+   },
+   {
+    "trait": "ENSG00000138286:6",
+    "gene": "FAM149B1",
+    "tissue_group": "brain",
+    "delta_tip": -2.91,
+    "clade_minus_rest": -1.65,
+    "q": 1.0844683851520323e-09
+   },
+   {
+    "trait": "ENSG00000147130:3",
+    "gene": "ZMYM3",
+    "tissue_group": "intestine",
+    "delta_tip": -2.48,
+    "clade_minus_rest": -2.5,
+    "q": 1.2584298186748533e-09
+   },
+   {
+    "trait": "ENSG00000171988:4",
+    "gene": "JMJD1C",
+    "tissue_group": "liver",
+    "delta_tip": -2.69,
+    "clade_minus_rest": -2.28,
+    "q": 1.2584298186748533e-09
+   },
+   {
+    "trait": "ENSG00000116793:1",
+    "gene": "PHTF1",
+    "tissue_group": "intestine",
+    "delta_tip": -2.98,
+    "clade_minus_rest": -3.0,
+    "q": 1.2584298186748533e-09
+   },
+   {
+    "trait": "ENSG00000196476:5",
+    "gene": "C20orf96",
+    "tissue_group": "brain",
+    "delta_tip": -3.03,
+    "clade_minus_rest": -2.64,
+    "q": 1.3180205266666392e-09
+   },
+   {
+    "trait": "ENSG00000171988:4",
+    "gene": "JMJD1C",
+    "tissue_group": "brain",
+    "delta_tip": -2.04,
+    "clade_minus_rest": -1.58,
+    "q": 1.3400836861742929e-09
+   }
+  ],
+  "intron_rodents": [
+   {
+    "trait": "ENSG00000105186:2-3",
+    "gene": "ANKRD27",
+    "tissue_group": "brain",
+    "delta_tip": 3.25,
+    "clade_minus_rest": 3.14,
+    "q": 1.0786303085950385e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "heart",
+    "delta_tip": 3.67,
+    "clade_minus_rest": 3.96,
+    "q": 1.8892719269432193e-05
+   },
+   {
+    "trait": "ENSG00000139116:26-27",
+    "gene": "KIF21A",
+    "tissue_group": "brain",
+    "delta_tip": -4.64,
+    "clade_minus_rest": -4.65,
+    "q": 1.8892719269432193e-05
+   },
+   {
+    "trait": "ENSG00000015532:8-9",
+    "gene": "XYLT2",
+    "tissue_group": "lung",
+    "delta_tip": 3.45,
+    "clade_minus_rest": 3.36,
+    "q": 1.8892719269432193e-05
+   },
+   {
+    "trait": "ENSG00000015532:8-9",
+    "gene": "XYLT2",
+    "tissue_group": "blood",
+    "delta_tip": 2.89,
+    "clade_minus_rest": 3.01,
+    "q": 1.8892719269432193e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "blood",
+    "delta_tip": 3.22,
+    "clade_minus_rest": 3.37,
+    "q": 1.8892719269432193e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "kidney",
+    "delta_tip": 3.73,
+    "clade_minus_rest": 3.84,
+    "q": 2.0356606098670235e-05
+   },
+   {
+    "trait": "ENSG00000115183:4-5",
+    "gene": "TANC1",
+    "tissue_group": "blood",
+    "delta_tip": 4.1,
+    "clade_minus_rest": 3.72,
+    "q": 2.0356606098670235e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "liver",
+    "delta_tip": 3.81,
+    "clade_minus_rest": 3.95,
+    "q": 2.0356606098670235e-05
+   },
+   {
+    "trait": "ENSG00000113300:3-4",
+    "gene": "CNOT6",
+    "tissue_group": "intestine",
+    "delta_tip": -2.43,
+    "clade_minus_rest": -2.43,
+    "q": 2.1217427786670915e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "brain",
+    "delta_tip": 3.38,
+    "clade_minus_rest": 3.38,
+    "q": 2.7198545783199938e-05
+   },
+   {
+    "trait": "ENSG00000011332:3-4",
+    "gene": "DPF1",
+    "tissue_group": "brain",
+    "delta_tip": -3.88,
+    "clade_minus_rest": -3.9,
+    "q": 8.13330794626577e-05
+   },
+   {
+    "trait": "ENSG00000113300:3-4",
+    "gene": "CNOT6",
+    "tissue_group": "spleen",
+    "delta_tip": -2.48,
+    "clade_minus_rest": -2.44,
+    "q": 8.13330794626577e-05
+   },
+   {
+    "trait": "ENSG00000133247:1-2",
+    "gene": "KMT5C",
+    "tissue_group": "skin",
+    "delta_tip": 3.55,
+    "clade_minus_rest": 3.55,
+    "q": 0.00010577616634800487
+   },
+   {
+    "trait": "ENSG00000164830:9-10",
+    "gene": "OXR1",
+    "tissue_group": "lung",
+    "delta_tip": -2.52,
+    "clade_minus_rest": -2.43,
+    "q": 0.0003988750908542167
+   }
+  ],
+  "expr_birds": [
+   {
+    "trait": "ENSG00000146733",
+    "gene": "PSPH",
+    "tissue_group": "liver",
+    "delta_tip": 7.22,
+    "clade_minus_rest": 6.92,
+    "q": 1.5719981459574097e-05
+   },
+   {
+    "trait": "ENSG00000138363",
+    "gene": "ATIC",
+    "tissue_group": "liver",
+    "delta_tip": 5.48,
+    "clade_minus_rest": 5.42,
+    "q": 0.002378512440459947
+   },
+   {
+    "trait": "ENSG00000151151",
+    "gene": "IPMK",
+    "tissue_group": "blood",
+    "delta_tip": 3.12,
+    "clade_minus_rest": 2.82,
+    "q": 0.006967286891084178
+   },
+   {
+    "trait": "ENSG00000075089",
+    "gene": "ACTR6",
+    "tissue_group": "brain",
+    "delta_tip": 2.17,
+    "clade_minus_rest": 2.2,
+    "q": 0.006967286891084178
+   },
+   {
+    "trait": "ENSG00000064393",
+    "gene": "HIPK2",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": 3.06,
+    "clade_minus_rest": 2.77,
+    "q": 0.007129838755827207
+   },
+   {
+    "trait": "ENSG00000089597",
+    "gene": "GANAB",
+    "tissue_group": "brain",
+    "delta_tip": -2.46,
+    "clade_minus_rest": -2.42,
+    "q": 0.007129838755827207
+   },
+   {
+    "trait": "ENSG00000025800",
+    "gene": "KPNA6",
+    "tissue_group": "blood",
+    "delta_tip": 2.75,
+    "clade_minus_rest": 2.65,
+    "q": 0.007193383268561093
+   },
+   {
+    "trait": "ENSG00000109107",
+    "gene": "ALDOC",
+    "tissue_group": "intestine",
+    "delta_tip": 5.03,
+    "clade_minus_rest": 4.7,
+    "q": 0.009635293236472272
+   },
+   {
+    "trait": "ENSG00000239900",
+    "gene": "ADSL",
+    "tissue_group": "liver",
+    "delta_tip": 3.67,
+    "clade_minus_rest": 3.73,
+    "q": 0.009635293236472272
+   },
+   {
+    "trait": "ENSG00000158435",
+    "gene": "CNOT11",
+    "tissue_group": "intestine",
+    "delta_tip": 1.3,
+    "clade_minus_rest": 1.2,
+    "q": 0.009635293236472272
+   },
+   {
+    "trait": "ENSG00000110768",
+    "gene": "GTF2H1",
+    "tissue_group": "blood",
+    "delta_tip": 2.45,
+    "clade_minus_rest": 2.15,
+    "q": 0.010679436003305093
+   },
+   {
+    "trait": "ENSG00000185009",
+    "gene": "AP3M1",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": 1.46,
+    "clade_minus_rest": 1.52,
+    "q": 0.010679436003305093
+   },
+   {
+    "trait": "ENSG00000110429",
+    "gene": "FBXO3",
+    "tissue_group": "blood",
+    "delta_tip": 4.73,
+    "clade_minus_rest": 4.27,
+    "q": 0.019823670546012362
+   },
+   {
+    "trait": "ENSG00000102572",
+    "gene": "STK24",
+    "tissue_group": "liver",
+    "delta_tip": -1.63,
+    "clade_minus_rest": -1.62,
+    "q": 0.029177711217653144
+   },
+   {
+    "trait": "ENSG00000114279",
+    "gene": "FGF12",
+    "tissue_group": "brain",
+    "delta_tip": 2.28,
+    "clade_minus_rest": 2.27,
+    "q": 0.029177711217653144
+   }
+  ],
+  "exon_birds": [
+   {
+    "trait": "ENSG00000139746:14",
+    "gene": "RBM26",
+    "tissue_group": "liver",
+    "delta_tip": -4.95,
+    "clade_minus_rest": -4.85,
+    "q": 2.60388847138703e-13
+   },
+   {
+    "trait": "ENSG00000146469:2",
+    "gene": "VIP",
+    "tissue_group": "brain",
+    "delta_tip": -7.77,
+    "clade_minus_rest": -7.73,
+    "q": 2.60388847138703e-13
+   },
+   {
+    "trait": "ENSG00000101457:8",
+    "gene": "DNTTIP1",
+    "tissue_group": "brain",
+    "delta_tip": -4.36,
+    "clade_minus_rest": -4.4,
+    "q": 3.451559872927761e-13
+   },
+   {
+    "trait": "ENSG00000167491:3",
+    "gene": "GATAD2A",
+    "tissue_group": "liver",
+    "delta_tip": -7.12,
+    "clade_minus_rest": -7.29,
+    "q": 1.192671855350527e-12
+   },
+   {
+    "trait": "ENSG00000146469:2",
+    "gene": "VIP",
+    "tissue_group": "intestine",
+    "delta_tip": -7.5,
+    "clade_minus_rest": -7.43,
+    "q": 2.6905233414454775e-12
+   },
+   {
+    "trait": "ENSG00000001167:3",
+    "gene": "NFYA",
+    "tissue_group": "liver",
+    "delta_tip": -5.3,
+    "clade_minus_rest": -5.99,
+    "q": 3.3520958078025146e-12
+   },
+   {
+    "trait": "ENSG00000130024:8",
+    "gene": "PHF10",
+    "tissue_group": "liver",
+    "delta_tip": -6.13,
+    "clade_minus_rest": -6.15,
+    "q": 5.711828928024324e-12
+   },
+   {
+    "trait": "ENSG00000139746:14",
+    "gene": "RBM26",
+    "tissue_group": "brain",
+    "delta_tip": -3.78,
+    "clade_minus_rest": -3.77,
+    "q": 5.711828928024324e-12
+   },
+   {
+    "trait": "ENSG00000120798:1",
+    "gene": "NR2C1",
+    "tissue_group": "brain",
+    "delta_tip": -4.43,
+    "clade_minus_rest": -4.34,
+    "q": 9.127059429719837e-12
+   },
+   {
+    "trait": "ENSG00000077458:6",
+    "gene": "FAM76B",
+    "tissue_group": "liver",
+    "delta_tip": -3.47,
+    "clade_minus_rest": -2.64,
+    "q": 1.5787509172717588e-11
+   },
+   {
+    "trait": "ENSG00000167491:3",
+    "gene": "GATAD2A",
+    "tissue_group": "intestine",
+    "delta_tip": -7.61,
+    "clade_minus_rest": -7.56,
+    "q": 1.6402642668290913e-11
+   },
+   {
+    "trait": "ENSG00000139746:14",
+    "gene": "RBM26",
+    "tissue_group": "intestine",
+    "delta_tip": -5.12,
+    "clade_minus_rest": -5.15,
+    "q": 2.7335974383671366e-11
+   },
+   {
+    "trait": "ENSG00000001167:3",
+    "gene": "NFYA",
+    "tissue_group": "intestine",
+    "delta_tip": -5.57,
+    "clade_minus_rest": -5.45,
+    "q": 2.7335974383671366e-11
+   },
+   {
+    "trait": "ENSG00000139746:14",
+    "gene": "RBM26",
+    "tissue_group": "skin",
+    "delta_tip": -4.91,
+    "clade_minus_rest": -4.4,
+    "q": 3.543748467167926e-11
+   },
+   {
+    "trait": "ENSG00000163848:1",
+    "gene": "ZNF148",
+    "tissue_group": "brain",
+    "delta_tip": -3.15,
+    "clade_minus_rest": -3.19,
+    "q": 3.743341968600647e-11
+   }
+  ],
+  "intron_birds": [
+   {
+    "trait": "ENSG00000144642:9-10",
+    "gene": "RBMS3",
+    "tissue_group": "liver",
+    "delta_tip": 4.17,
+    "clade_minus_rest": 4.07,
+    "q": 3.3929171598035935e-06
+   },
+   {
+    "trait": "ENSG00000144642:9-10",
+    "gene": "RBMS3",
+    "tissue_group": "spleen",
+    "delta_tip": 4.16,
+    "clade_minus_rest": 4.15,
+    "q": 5.552919385393515e-06
+   },
+   {
+    "trait": "ENSG00000144642:9-10",
+    "gene": "RBMS3",
+    "tissue_group": "intestine",
+    "delta_tip": 4.08,
+    "clade_minus_rest": 4.11,
+    "q": 0.00021902575542364762
+   },
+   {
+    "trait": "ENSG00000153827:24-25",
+    "gene": "TRIP12",
+    "tissue_group": "brain",
+    "delta_tip": -3.0,
+    "clade_minus_rest": -3.03,
+    "q": 0.0004555069985274058
+   },
+   {
+    "trait": "ENSG00000154556:14-16",
+    "gene": "SORBS2",
+    "tissue_group": "liver",
+    "delta_tip": -3.39,
+    "clade_minus_rest": -3.42,
+    "q": 0.0016793964337721693
+   },
+   {
+    "trait": "ENSG00000138443:5-6",
+    "gene": "ABI2",
+    "tissue_group": "brain",
+    "delta_tip": 4.23,
+    "clade_minus_rest": 4.21,
+    "q": 0.0022512957510299764
+   },
+   {
+    "trait": "ENSG00000109184:8-9",
+    "gene": "DCUN1D4",
+    "tissue_group": "blood",
+    "delta_tip": 2.67,
+    "clade_minus_rest": 2.92,
+    "q": 0.0022512957510299764
+   },
+   {
+    "trait": "ENSG00000144642:9-10",
+    "gene": "RBMS3",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": 3.75,
+    "clade_minus_rest": 3.56,
+    "q": 0.0022512957510299764
+   },
+   {
+    "trait": "ENSG00000154556:14-16",
+    "gene": "SORBS2",
+    "tissue_group": "testis",
+    "delta_tip": -3.55,
+    "clade_minus_rest": -3.61,
+    "q": 0.0022512957510299764
+   },
+   {
+    "trait": "ENSG00000163539:20-21",
+    "gene": "CLASP2",
+    "tissue_group": "skeletal muscle",
+    "delta_tip": 5.42,
+    "clade_minus_rest": 5.42,
+    "q": 0.003486493763987532
+   },
+   {
+    "trait": "ENSG00000153827:24-25",
+    "gene": "TRIP12",
+    "tissue_group": "blood",
+    "delta_tip": -3.57,
+    "clade_minus_rest": -3.72,
+    "q": 0.003703687359367123
+   },
+   {
+    "trait": "ENSG00000196498:8-9",
+    "gene": "NCOR2",
+    "tissue_group": "skin",
+    "delta_tip": -4.89,
+    "clade_minus_rest": -5.08,
+    "q": 0.003703687359367123
+   },
+   {
+    "trait": "ENSG00000112787:12-13",
+    "gene": "FBRSL1",
+    "tissue_group": "testis",
+    "delta_tip": 2.71,
+    "clade_minus_rest": 2.15,
+    "q": 0.00445377764173567
+   },
+   {
+    "trait": "ENSG00000148408:37-38",
+    "gene": "CACNA1B",
+    "tissue_group": "brain",
+    "delta_tip": 3.3,
+    "clade_minus_rest": 3.32,
+    "q": 0.00445377764173567
+   },
+   {
+    "trait": "ENSG00000138443:5-6",
+    "gene": "ABI2",
+    "tissue_group": "liver",
+    "delta_tip": 3.07,
+    "clade_minus_rest": 3.11,
+    "q": 0.004478869846334046
+   }
+  ],
+  "expr_teleosts": [
+   {
+    "trait": "ENSG00000136490",
+    "gene": "LIMD2",
+    "tissue_group": "spleen",
+    "delta_tip": -4.11,
+    "clade_minus_rest": -4.05,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000163931",
+    "gene": "TKT",
+    "tissue_group": "kidney",
+    "delta_tip": -4.86,
+    "clade_minus_rest": -4.78,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000143119",
+    "gene": "CD53",
+    "tissue_group": "kidney",
+    "delta_tip": 4.12,
+    "clade_minus_rest": 4.23,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000135862",
+    "gene": "LAMC1",
+    "tissue_group": "heart",
+    "delta_tip": -4.15,
+    "clade_minus_rest": -4.04,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000172354",
+    "gene": "GNB2",
+    "tissue_group": "liver",
+    "delta_tip": -2.49,
+    "clade_minus_rest": -2.45,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000163931",
+    "gene": "TKT",
+    "tissue_group": "intestine",
+    "delta_tip": -4.51,
+    "clade_minus_rest": -4.41,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000079739",
+    "gene": "PGM1",
+    "tissue_group": "spleen",
+    "delta_tip": -2.29,
+    "clade_minus_rest": -2.29,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000002834",
+    "gene": "LASP1",
+    "tissue_group": "skin",
+    "delta_tip": -2.69,
+    "clade_minus_rest": -2.74,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000131459",
+    "gene": "GFPT2",
+    "tissue_group": "intestine",
+    "delta_tip": 4.36,
+    "clade_minus_rest": 4.52,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000168918",
+    "gene": "INPP5D",
+    "tissue_group": "kidney",
+    "delta_tip": 3.67,
+    "clade_minus_rest": 3.64,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000143515",
+    "gene": "ATP8B2",
+    "tissue_group": "skin",
+    "delta_tip": -2.79,
+    "clade_minus_rest": -2.81,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000113282",
+    "gene": "CLINT1",
+    "tissue_group": "intestine",
+    "delta_tip": -2.7,
+    "clade_minus_rest": -2.74,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000247596",
+    "gene": "TWF2",
+    "tissue_group": "brain",
+    "delta_tip": -2.86,
+    "clade_minus_rest": -2.89,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000149657",
+    "gene": "LSM14B",
+    "tissue_group": "skin",
+    "delta_tip": -2.18,
+    "clade_minus_rest": -2.11,
+    "q": 0.016308267821300758
+   },
+   {
+    "trait": "ENSG00000168528",
+    "gene": "SERINC2",
+    "tissue_group": "testis",
+    "delta_tip": 3.35,
+    "clade_minus_rest": 3.36,
+    "q": 0.016308267821300758
+   }
+  ],
+  "exon_teleosts": [
+   {
+    "trait": "ENSG00000142798:90",
+    "gene": "HSPG2",
+    "tissue_group": "liver",
+    "delta_tip": -5.28,
+    "clade_minus_rest": -5.17,
+    "q": 3.8731430042878004e-10
+   },
+   {
+    "trait": "ENSG00000135365:5",
+    "gene": "PHF21A",
+    "tissue_group": "intestine",
+    "delta_tip": -6.17,
+    "clade_minus_rest": -6.05,
+    "q": 3.9044332424144537e-10
+   },
+   {
+    "trait": "ENSG00000140632:5",
+    "gene": "GLYR1",
+    "tissue_group": "brain",
+    "delta_tip": -5.59,
+    "clade_minus_rest": -5.72,
+    "q": 1.2334288763640283e-09
+   },
+   {
+    "trait": "ENSG00000004487:9",
+    "gene": "KDM1A",
+    "tissue_group": "liver",
+    "delta_tip": 7.78,
+    "clade_minus_rest": 7.78,
+    "q": 1.7595637355684684e-09
+   },
+   {
+    "trait": "ENSG00000135365:5",
+    "gene": "PHF21A",
+    "tissue_group": "ovary",
+    "delta_tip": -5.84,
+    "clade_minus_rest": -6.38,
+    "q": 1.2480779623766812e-08
+   },
+   {
+    "trait": "ENSG00000115966:5",
+    "gene": "ATF2",
+    "tissue_group": "heart",
+    "delta_tip": -5.53,
+    "clade_minus_rest": -5.04,
+    "q": 1.2480779623766812e-08
+   },
+   {
+    "trait": "ENSG00000135905:38",
+    "gene": "DOCK10",
+    "tissue_group": "brain",
+    "delta_tip": -3.98,
+    "clade_minus_rest": -3.78,
+    "q": 1.3192270361545257e-08
+   },
+   {
+    "trait": "ENSG00000165124:43",
+    "gene": "SVEP1",
+    "tissue_group": "intestine",
+    "delta_tip": -3.44,
+    "clade_minus_rest": -3.24,
+    "q": 1.5509700533770482e-08
+   },
+   {
+    "trait": "ENSG00000165124:43",
+    "gene": "SVEP1",
+    "tissue_group": "skin",
+    "delta_tip": -3.57,
+    "clade_minus_rest": -3.61,
+    "q": 9.945865730820358e-08
+   },
+   {
+    "trait": "ENSG00000167971:14",
+    "gene": "CASKIN1",
+    "tissue_group": "brain",
+    "delta_tip": -4.58,
+    "clade_minus_rest": -4.64,
+    "q": 1.7929206780744622e-07
+   },
+   {
+    "trait": "ENSG00000135365:5",
+    "gene": "PHF21A",
+    "tissue_group": "brain",
+    "delta_tip": -5.01,
+    "clade_minus_rest": -5.16,
+    "q": 2.046517599027088e-07
+   },
+   {
+    "trait": "ENSG00000049323:10",
+    "gene": "LTBP1",
+    "tissue_group": "skin",
+    "delta_tip": -3.18,
+    "clade_minus_rest": -3.36,
+    "q": 2.046517599027088e-07
+   },
+   {
+    "trait": "ENSG00000120685:8",
+    "gene": "PROSER1",
+    "tissue_group": "liver",
+    "delta_tip": -2.86,
+    "clade_minus_rest": -2.84,
+    "q": 3.099977681920504e-07
+   },
+   {
+    "trait": "ENSG00000140632:5",
+    "gene": "GLYR1",
+    "tissue_group": "testis",
+    "delta_tip": -3.95,
+    "clade_minus_rest": -3.73,
+    "q": 3.099977681920504e-07
+   },
+   {
+    "trait": "ENSG00000196159:9",
+    "gene": "FAT4",
+    "tissue_group": "brain",
+    "delta_tip": -3.32,
+    "clade_minus_rest": -3.13,
+    "q": 3.099977681920504e-07
+   }
+  ],
+  "intron_teleosts": [
+   {
+    "trait": "ENSG00000160293:14-15",
+    "gene": "VAV2",
+    "tissue_group": "testis",
+    "delta_tip": 3.73,
+    "clade_minus_rest": 3.66,
+    "q": 2.7155341435363394e-05
+   },
+   {
+    "trait": "ENSG00000160293:14-15",
+    "gene": "VAV2",
+    "tissue_group": "liver",
+    "delta_tip": 3.6,
+    "clade_minus_rest": 3.25,
+    "q": 0.00020482112100450402
+   },
+   {
+    "trait": "ENSG00000160293:15-16",
+    "gene": "VAV2",
+    "tissue_group": "testis",
+    "delta_tip": 3.68,
+    "clade_minus_rest": 3.55,
+    "q": 0.00020482112100450402
+   },
+   {
+    "trait": "ENSG00000155897:7-8",
+    "gene": "ADCY8",
+    "tissue_group": "brain",
+    "delta_tip": -2.55,
+    "clade_minus_rest": -2.61,
+    "q": 0.0002538680788220922
+   },
+   {
+    "trait": "ENSG00000160293:15-16",
+    "gene": "VAV2",
+    "tissue_group": "liver",
+    "delta_tip": 3.55,
+    "clade_minus_rest": 3.35,
+    "q": 0.0002538680788220922
+   },
+   {
+    "trait": "ENSG00000119596:16-17",
+    "gene": "YLPM1",
+    "tissue_group": "ovary",
+    "delta_tip": 3.05,
+    "clade_minus_rest": 3.1,
+    "q": 0.00032925686829550835
+   },
+   {
+    "trait": "ENSG00000119596:16-17",
+    "gene": "YLPM1",
+    "tissue_group": "testis",
+    "delta_tip": 2.9,
+    "clade_minus_rest": 2.79,
+    "q": 0.000439021025512029
+   },
+   {
+    "trait": "ENSG00000135837:25-26",
+    "gene": "CEP350",
+    "tissue_group": "ovary",
+    "delta_tip": -2.19,
+    "clade_minus_rest": -1.96,
+    "q": 0.0005596314038113448
+   },
+   {
+    "trait": "ENSG00000160293:14-16",
+    "gene": "VAV2",
+    "tissue_group": "spleen",
+    "delta_tip": -6.51,
+    "clade_minus_rest": -6.64,
+    "q": 0.0005923107261094665
+   },
+   {
+    "trait": "ENSG00000157985:2-3",
+    "gene": "AGAP1",
+    "tissue_group": "intestine",
+    "delta_tip": -2.34,
+    "clade_minus_rest": -1.42,
+    "q": 0.0006121393291276394
+   },
+   {
+    "trait": "ENSG00000165219:14-15",
+    "gene": "GAPVD1",
+    "tissue_group": "ovary",
+    "delta_tip": 4.29,
+    "clade_minus_rest": 4.25,
+    "q": 0.0006121393291276394
+   },
+   {
+    "trait": "ENSG00000141349:2-3",
+    "gene": "G6PC3",
+    "tissue_group": "liver",
+    "delta_tip": 3.61,
+    "clade_minus_rest": 3.64,
+    "q": 0.0006121393291276394
+   },
+   {
+    "trait": "ENSG00000165219:14-15",
+    "gene": "GAPVD1",
+    "tissue_group": "liver",
+    "delta_tip": 4.1,
+    "clade_minus_rest": 3.96,
+    "q": 0.0007952456135625393
+   },
+   {
+    "trait": "ENSG00000197535:31-33",
+    "gene": "MYO5A",
+    "tissue_group": "skin",
+    "delta_tip": -3.96,
+    "clade_minus_rest": -4.14,
+    "q": 0.0007983318616512263
+   },
+   {
+    "trait": "ENSG00000062598:7-8",
+    "gene": "ELMO2",
+    "tissue_group": "liver",
+    "delta_tip": -5.86,
+    "clade_minus_rest": -6.69,
+    "q": 0.0008379336543200935
+   }
+  ]
+ }
+}

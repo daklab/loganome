@@ -1,0 +1,1135 @@
+{
+ "overall": [
+  {
+   "mode": "exon",
+   "tested": 199141,
+   "conserved": 37,
+   "q05_any_effect": 49,
+   "conserved_with_teleosts": 17,
+   "conserved_traits": 36,
+   "conserved_genes": 35,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 7.439025767993448e-05,
+   "rho_320": 1.33429445304071e-05
+  },
+  {
+   "mode": "expr",
+   "tested": 176621,
+   "conserved": 33372,
+   "q05_any_effect": 67737,
+   "conserved_with_teleosts": 26125,
+   "conserved_traits": 13021,
+   "conserved_genes": 13011,
+   "median_half_life": 60.14539428602923,
+   "rho_90": 0.0662612502139304,
+   "rho_320": 0.0003231085614123286
+  },
+  {
+   "mode": "intron",
+   "tested": 91723,
+   "conserved": 859,
+   "q05_any_effect": 1052,
+   "conserved_with_teleosts": 283,
+   "conserved_traits": 577,
+   "conserved_genes": 325,
+   "median_half_life": 27.60770446899457,
+   "rho_90": 0.0005023171146835671,
+   "rho_320": 3.3841523932068454e-08
+  }
+ ],
+ "by_tissue": [
+  {
+   "mode": "exon",
+   "tissue_group": "blood",
+   "tested": 21148,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 5.866525453419142e-05,
+   "rho_320": 1.2374997928350859e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "brain",
+   "tested": 23722,
+   "conserved": 31,
+   "up_in_tissue": 26,
+   "conserved_with_teleosts": 16,
+   "median_half_life": 316.82093340169706,
+   "rho_90": 0.00014158921537622888,
+   "rho_320": 1.6979010381127816e-05,
+   "frac_conserved": 0.0013068038108085321
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "heart",
+   "tested": 15948,
+   "conserved": 3,
+   "up_in_tissue": 2,
+   "conserved_with_teleosts": 1,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 5.3332090718438346e-05,
+   "rho_320": 1.0639951410684879e-05,
+   "frac_conserved": 0.00018811136192626034
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "intestine",
+   "tested": 13335,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 7.848776080115154e-05,
+   "rho_320": 1.5098710838681356e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "kidney",
+   "tested": 15312,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 5.277094577108936e-05,
+   "rho_320": 1.21617362221325e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "liver",
+   "tested": 17946,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 6.595145713172468e-05,
+   "rho_320": 1.3731731899389654e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "lung",
+   "tested": 12143,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 8.626261462504798e-05,
+   "rho_320": 1.634758643654711e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "ovary",
+   "tested": 13022,
+   "conserved": 2,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 6.253216504330345e-05,
+   "rho_320": 1.3214154181517518e-05,
+   "frac_conserved": 0.0001535862386730149
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "skeletal muscle",
+   "tested": 14595,
+   "conserved": 1,
+   "up_in_tissue": 1,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 9.508611094313558e-05,
+   "rho_320": 1.4728242920061211e-05,
+   "frac_conserved": 6.851661527920521e-05
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "skin",
+   "tested": 16731,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 4.815682512933247e-05,
+   "rho_320": 8.42409394208671e-06,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "spleen",
+   "tested": 11724,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 7.878053356448607e-05,
+   "rho_320": 1.7664789188864858e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "exon",
+   "tissue_group": "testis",
+   "tested": 23515,
+   "conserved": 0,
+   "up_in_tissue": 0,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 4351.2562641043005,
+   "rho_90": 0.0001282726272866632,
+   "rho_320": 1.5171380266816094e-05,
+   "frac_conserved": 0.0
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "blood",
+   "tested": 14223,
+   "conserved": 2328,
+   "up_in_tissue": 182,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 40.538781521722456,
+   "rho_90": 0.01835001909104869,
+   "rho_320": 6.176138787548351e-06,
+   "frac_conserved": 0.1636785488293609
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "brain",
+   "tested": 15279,
+   "conserved": 4201,
+   "up_in_tissue": 3523,
+   "conserved_with_teleosts": 3756,
+   "median_half_life": 84.14951645093066,
+   "rho_90": 0.10613446042160946,
+   "rho_320": 0.002349963782022441,
+   "frac_conserved": 0.2749525492506054
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "heart",
+   "tested": 14850,
+   "conserved": 2121,
+   "up_in_tissue": 368,
+   "conserved_with_teleosts": 1845,
+   "median_half_life": 42.10425395489274,
+   "rho_90": 0.024736715067082235,
+   "rho_320": 1.1662446127217269e-05,
+   "frac_conserved": 0.14282828282828283
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "intestine",
+   "tested": 14838,
+   "conserved": 981,
+   "up_in_tissue": 620,
+   "conserved_with_teleosts": 826,
+   "median_half_life": 162.24175489988434,
+   "rho_90": 0.20496869033790344,
+   "rho_320": 0.021400913735042455,
+   "frac_conserved": 0.0661140315406389
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "kidney",
+   "tested": 14767,
+   "conserved": 600,
+   "up_in_tissue": 444,
+   "conserved_with_teleosts": 489,
+   "median_half_life": 45.66071975827063,
+   "rho_90": 0.031432565907002365,
+   "rho_320": 2.544140846411524e-05,
+   "frac_conserved": 0.040631136994650235
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "liver",
+   "tested": 15255,
+   "conserved": 7960,
+   "up_in_tissue": 331,
+   "conserved_with_teleosts": 7386,
+   "median_half_life": 71.26894904151615,
+   "rho_90": 0.09290495833784063,
+   "rho_320": 0.0011237330317791726,
+   "frac_conserved": 0.5217961324156014
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "lung",
+   "tested": 13998,
+   "conserved": 1266,
+   "up_in_tissue": 1103,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 18.79001036761213,
+   "rho_90": 0.00042297883826584786,
+   "rho_320": 2.821601294209412e-11,
+   "frac_conserved": 0.0904414916416631
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "ovary",
+   "tested": 14721,
+   "conserved": 1515,
+   "up_in_tissue": 1261,
+   "conserved_with_teleosts": 1427,
+   "median_half_life": 134.08263463966344,
+   "rho_90": 0.21222187361564995,
+   "rho_320": 0.015496129357151644,
+   "frac_conserved": 0.10291420419808436
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "skeletal muscle",
+   "tested": 14174,
+   "conserved": 6808,
+   "up_in_tissue": 250,
+   "conserved_with_teleosts": 5735,
+   "median_half_life": 16.970670113643088,
+   "rho_90": 0.00047452799605101855,
+   "rho_320": 3.3825462227052594e-12,
+   "frac_conserved": 0.48031607168054186
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "skin",
+   "tested": 14895,
+   "conserved": 867,
+   "up_in_tissue": 554,
+   "conserved_with_teleosts": 667,
+   "median_half_life": 151.93376074283907,
+   "rho_90": 0.14774877536533138,
+   "rho_320": 0.015068462802632559,
+   "frac_conserved": 0.05820745216515609
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "spleen",
+   "tested": 14453,
+   "conserved": 1463,
+   "up_in_tissue": 988,
+   "conserved_with_teleosts": 1204,
+   "median_half_life": 74.99478287536192,
+   "rho_90": 0.09022624785812622,
+   "rho_320": 0.001190934820008862,
+   "frac_conserved": 0.10122465924029614
+  },
+  {
+   "mode": "expr",
+   "tissue_group": "testis",
+   "tested": 15168,
+   "conserved": 3262,
+   "up_in_tissue": 3101,
+   "conserved_with_teleosts": 2790,
+   "median_half_life": 89.70731172474919,
+   "rho_90": 0.15929968209050943,
+   "rho_320": 0.0042683793487120385,
+   "frac_conserved": 0.21505801687763712
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "blood",
+   "tested": 7322,
+   "conserved": 25,
+   "up_in_tissue": 14,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 22.090387478404033,
+   "rho_90": 0.000151005483202298,
+   "rho_320": 7.337796772084217e-10,
+   "frac_conserved": 0.0034143676591095328
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "brain",
+   "tested": 10786,
+   "conserved": 376,
+   "up_in_tissue": 174,
+   "conserved_with_teleosts": 149,
+   "median_half_life": 35.38390594293328,
+   "rho_90": 0.008670159653060725,
+   "rho_320": 1.7208198743864812e-06,
+   "frac_conserved": 0.034860003708511035
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "heart",
+   "tested": 8367,
+   "conserved": 90,
+   "up_in_tissue": 38,
+   "conserved_with_teleosts": 16,
+   "median_half_life": 26.313124500657175,
+   "rho_90": 0.00015586184022336645,
+   "rho_320": 1.6706512764202017e-08,
+   "frac_conserved": 0.010756543564001434
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "intestine",
+   "tested": 7365,
+   "conserved": 44,
+   "up_in_tissue": 26,
+   "conserved_with_teleosts": 18,
+   "median_half_life": 29.345449036954374,
+   "rho_90": 0.0005866341822391078,
+   "rho_320": 8.123872426452739e-08,
+   "frac_conserved": 0.005974202308214528
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "kidney",
+   "tested": 7494,
+   "conserved": 40,
+   "up_in_tissue": 26,
+   "conserved_with_teleosts": 18,
+   "median_half_life": 24.57480436509496,
+   "rho_90": 6.182688086026925e-05,
+   "rho_320": 3.3996152398061785e-09,
+   "frac_conserved": 0.0053376034160661865
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "liver",
+   "tested": 9817,
+   "conserved": 32,
+   "up_in_tissue": 21,
+   "conserved_with_teleosts": 22,
+   "median_half_life": 23.96135702993776,
+   "rho_90": 0.00010700191927228416,
+   "rho_320": 2.3584119256200196e-09,
+   "frac_conserved": 0.0032596516247326065
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "lung",
+   "tested": 6522,
+   "conserved": 35,
+   "up_in_tissue": 22,
+   "conserved_with_teleosts": 0,
+   "median_half_life": 21.836029416352126,
+   "rho_90": 4.320522659809026e-05,
+   "rho_320": 4.961583067079399e-10,
+   "frac_conserved": 0.005366452008586323
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "ovary",
+   "tested": 6226,
+   "conserved": 42,
+   "up_in_tissue": 27,
+   "conserved_with_teleosts": 12,
+   "median_half_life": 27.062739727468873,
+   "rho_90": 0.0002367674247814641,
+   "rho_320": 1.8150068230246976e-08,
+   "frac_conserved": 0.006745904272406039
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "skeletal muscle",
+   "tested": 6500,
+   "conserved": 84,
+   "up_in_tissue": 22,
+   "conserved_with_teleosts": 18,
+   "median_half_life": 27.15360160113561,
+   "rho_90": 0.0010605840176977739,
+   "rho_320": 3.1771144424664594e-08,
+   "frac_conserved": 0.012923076923076923
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "skin",
+   "tested": 7480,
+   "conserved": 26,
+   "up_in_tissue": 16,
+   "conserved_with_teleosts": 9,
+   "median_half_life": 25.53526411535826,
+   "rho_90": 8.422400338529972e-05,
+   "rho_320": 6.340874118839236e-09,
+   "frac_conserved": 0.0034759358288770055
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "spleen",
+   "tested": 6035,
+   "conserved": 38,
+   "up_in_tissue": 28,
+   "conserved_with_teleosts": 10,
+   "median_half_life": 36.18313395949919,
+   "rho_90": 0.0006350027131230993,
+   "rho_320": 1.2070602906141074e-06,
+   "frac_conserved": 0.006296603148301574
+  },
+  {
+   "mode": "intron",
+   "tissue_group": "testis",
+   "tested": 7809,
+   "conserved": 27,
+   "up_in_tissue": 12,
+   "conserved_with_teleosts": 11,
+   "median_half_life": 32.15964006710064,
+   "rho_90": 0.006388016661245767,
+   "rho_320": 5.114149050220361e-07,
+   "frac_conserved": 0.0034575489819439107
+  }
+ ],
+ "brain_microexons": {
+  "tested": 411,
+  "conserved": 9,
+  "frac_conserved_micro": 0.021897810218978103,
+  "frac_conserved_other": 0.0009437604564368753,
+  "frac_up_among_conserved_micro": 0.8888888888888888
+ },
+ "expression_overlap": [
+  {
+   "mode": "exon",
+   "conserved": false,
+   "frac_gene_expr_conserved_same_tissue": 0.22508337351333976,
+   "len": 199104
+  },
+  {
+   "mode": "exon",
+   "conserved": true,
+   "frac_gene_expr_conserved_same_tissue": 0.7567567567567568,
+   "len": 37
+  },
+  {
+   "mode": "intron",
+   "conserved": false,
+   "frac_gene_expr_conserved_same_tissue": 0.24450827610494805,
+   "len": 90864
+  },
+  {
+   "mode": "intron",
+   "conserved": true,
+   "frac_gene_expr_conserved_same_tissue": 0.5157159487776485,
+   "len": 859
+  }
+ ],
+ "top": {
+  "exon_brain": [
+   {
+    "trait": "ENSG00000159082:11",
+    "gene": "SYNJ1",
+    "n": 22,
+    "n_teleosts": 4,
+    "median_contrast": 0.92,
+    "q": 3.1198168201180697e-09
+   },
+   {
+    "trait": "ENSG00000054523:25",
+    "gene": "KIF1B",
+    "n": 30,
+    "n_teleosts": 7,
+    "median_contrast": 0.84,
+    "q": 4.4229789123052495e-08
+   },
+   {
+    "trait": "ENSG00000104093:33",
+    "gene": "DMXL2",
+    "n": 23,
+    "n_teleosts": 3,
+    "median_contrast": -0.84,
+    "q": 4.4229789123052495e-08
+   },
+   {
+    "trait": "ENSG00000110514:24",
+    "gene": "MADD",
+    "n": 24,
+    "n_teleosts": 5,
+    "median_contrast": 0.84,
+    "q": 1.3372031834907977e-05
+   },
+   {
+    "trait": "ENSG00000135439:13",
+    "gene": "AGAP2",
+    "n": 18,
+    "n_teleosts": 0,
+    "median_contrast": 0.95,
+    "q": 2.1238207800201758e-05
+   },
+   {
+    "trait": "ENSG00000088367:11",
+    "gene": "EPB41L1",
+    "n": 22,
+    "n_teleosts": 0,
+    "median_contrast": 0.92,
+    "q": 7.949384179249903e-05
+   },
+   {
+    "trait": "ENSG00000110514:19",
+    "gene": "MADD",
+    "n": 23,
+    "n_teleosts": 5,
+    "median_contrast": 0.7,
+    "q": 0.00011044291102362764
+   },
+   {
+    "trait": "ENSG00000083097:11",
+    "gene": "DOP1A",
+    "n": 24,
+    "n_teleosts": 1,
+    "median_contrast": 0.77,
+    "q": 0.00033145482373170656
+   },
+   {
+    "trait": "ENSG00000151914:65",
+    "gene": "DST",
+    "n": 15,
+    "n_teleosts": 3,
+    "median_contrast": -0.85,
+    "q": 0.0016863243479432952
+   },
+   {
+    "trait": "ENSG00000174373:16",
+    "gene": "RALGAPA1",
+    "n": 14,
+    "n_teleosts": 3,
+    "median_contrast": 0.69,
+    "q": 0.0016863243479432952
+   },
+   {
+    "trait": "ENSG00000116604:6",
+    "gene": "MEF2D",
+    "n": 25,
+    "n_teleosts": 2,
+    "median_contrast": 0.67,
+    "q": 0.0016863243479432952
+   },
+   {
+    "trait": "ENSG00000113597:7",
+    "gene": "TRAPPC13",
+    "n": 26,
+    "n_teleosts": 5,
+    "median_contrast": -0.57,
+    "q": 0.0021517840329317215
+   }
+  ],
+  "exon_heart": [
+   {
+    "trait": "ENSG00000151150:15",
+    "gene": "ANK3",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": -0.83,
+    "q": 0.015978141677009262
+   },
+   {
+    "trait": "ENSG00000196535:38",
+    "gene": "MYO18A",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": 0.57,
+    "q": 0.024378898080418824
+   },
+   {
+    "trait": "ENSG00000109756:22",
+    "gene": "RAPGEF2",
+    "n": 23,
+    "n_teleosts": 3,
+    "median_contrast": 0.37,
+    "q": 0.02905284327490303
+   }
+  ],
+  "exon_skeletal muscle": [
+   {
+    "trait": "ENSG00000197321:9",
+    "gene": "SVIL",
+    "n": 16,
+    "n_teleosts": 0,
+    "median_contrast": 0.82,
+    "q": 0.015978141677009262
+   }
+  ],
+  "exon_testis": [],
+  "exon_liver": [],
+  "intron_brain": [
+   {
+    "trait": "ENSG00000104093:32-34",
+    "gene": "DMXL2",
+    "n": 27,
+    "n_teleosts": 4,
+    "median_contrast": 0.83,
+    "q": 4.5942346202716687e-07
+   },
+   {
+    "trait": "ENSG00000108509:17-19",
+    "gene": "CAMTA2",
+    "n": 22,
+    "n_teleosts": 4,
+    "median_contrast": -0.92,
+    "q": 5.752698219054828e-07
+   },
+   {
+    "trait": "ENSG00000135439:12-14",
+    "gene": "AGAP2",
+    "n": 17,
+    "n_teleosts": 1,
+    "median_contrast": -0.95,
+    "q": 8.597735151015119e-07
+   },
+   {
+    "trait": "ENSG00000054523:24-26",
+    "gene": "KIF1B",
+    "n": 29,
+    "n_teleosts": 7,
+    "median_contrast": -0.81,
+    "q": 6.25588210456936e-06
+   },
+   {
+    "trait": "ENSG00000091157:14-16",
+    "gene": "WDR7",
+    "n": 28,
+    "n_teleosts": 4,
+    "median_contrast": -0.76,
+    "q": 9.022630353677643e-06
+   },
+   {
+    "trait": "ENSG00000135709:7-9",
+    "gene": "KIAA0513",
+    "n": 23,
+    "n_teleosts": 5,
+    "median_contrast": -0.84,
+    "q": 3.012858340826523e-05
+   },
+   {
+    "trait": "ENSG00000111912:6-7",
+    "gene": "NCOA7",
+    "n": 22,
+    "n_teleosts": 0,
+    "median_contrast": -0.77,
+    "q": 3.012858340826523e-05
+   },
+   {
+    "trait": "ENSG00000110514:31-34",
+    "gene": "MADD",
+    "n": 26,
+    "n_teleosts": 5,
+    "median_contrast": 0.45,
+    "q": 5.22806751447878e-05
+   },
+   {
+    "trait": "ENSG00000110514:31-33",
+    "gene": "MADD",
+    "n": 26,
+    "n_teleosts": 5,
+    "median_contrast": -0.35,
+    "q": 6.553656124255829e-05
+   },
+   {
+    "trait": "ENSG00000155256:6-8",
+    "gene": "ZFYVE27",
+    "n": 21,
+    "n_teleosts": 5,
+    "median_contrast": -0.8,
+    "q": 8.186622213391549e-05
+   },
+   {
+    "trait": "ENSG00000104093:33-34",
+    "gene": "DMXL2",
+    "n": 23,
+    "n_teleosts": 3,
+    "median_contrast": -0.43,
+    "q": 8.186622213391549e-05
+   },
+   {
+    "trait": "ENSG00000148341:8-9",
+    "gene": "SH3GLB2",
+    "n": 18,
+    "n_teleosts": 0,
+    "median_contrast": -0.81,
+    "q": 8.186622213391549e-05
+   }
+  ],
+  "intron_heart": [
+   {
+    "trait": "ENSG00000078114:22-23",
+    "gene": "NEBL",
+    "n": 17,
+    "n_teleosts": 2,
+    "median_contrast": 0.91,
+    "q": 4.5942346202716687e-07
+   },
+   {
+    "trait": "ENSG00000048028:17-20",
+    "gene": "USP28",
+    "n": 18,
+    "n_teleosts": 0,
+    "median_contrast": -0.69,
+    "q": 7.10780487928661e-05
+   },
+   {
+    "trait": "ENSG00000078114:23-26",
+    "gene": "NEBL",
+    "n": 19,
+    "n_teleosts": 2,
+    "median_contrast": -0.88,
+    "q": 9.429573782487364e-05
+   },
+   {
+    "trait": "ENSG00000093167:18-21",
+    "gene": "LRRFIP2",
+    "n": 22,
+    "n_teleosts": 2,
+    "median_contrast": -0.72,
+    "q": 0.0012308760616023392
+   },
+   {
+    "trait": "ENSG00000090989:9-10",
+    "gene": "EXOC1",
+    "n": 24,
+    "n_teleosts": 3,
+    "median_contrast": -0.22,
+    "q": 0.0012985642282417993
+   },
+   {
+    "trait": "ENSG00000134775:24-26",
+    "gene": "FHOD3",
+    "n": 19,
+    "n_teleosts": 0,
+    "median_contrast": -0.81,
+    "q": 0.002930493896185742
+   },
+   {
+    "trait": "ENSG00000142459:9-11",
+    "gene": "EVI5L",
+    "n": 21,
+    "n_teleosts": 1,
+    "median_contrast": -0.52,
+    "q": 0.0030588110767599485
+   },
+   {
+    "trait": "ENSG00000158987:20-21",
+    "gene": "RAPGEF6",
+    "n": 25,
+    "n_teleosts": 3,
+    "median_contrast": -0.51,
+    "q": 0.003281386890618897
+   },
+   {
+    "trait": "ENSG00000024526:7-8",
+    "gene": "DEPDC1",
+    "n": 14,
+    "n_teleosts": 1,
+    "median_contrast": -0.21,
+    "q": 0.0032857921334361394
+   },
+   {
+    "trait": "ENSG00000090989:8-9",
+    "gene": "EXOC1",
+    "n": 23,
+    "n_teleosts": 2,
+    "median_contrast": -0.24,
+    "q": 0.00451193244593953
+   },
+   {
+    "trait": "ENSG00000093167:1-14",
+    "gene": "LRRFIP2",
+    "n": 21,
+    "n_teleosts": 3,
+    "median_contrast": -0.79,
+    "q": 0.00494035944634783
+   },
+   {
+    "trait": "ENSG00000183963:9-10",
+    "gene": "SMTN",
+    "n": 20,
+    "n_teleosts": 1,
+    "median_contrast": -0.76,
+    "q": 0.006973314430938116
+   }
+  ],
+  "intron_skeletal muscle": [
+   {
+    "trait": "ENSG00000136717:9-10",
+    "gene": "BIN1",
+    "n": 13,
+    "n_teleosts": 0,
+    "median_contrast": -0.91,
+    "q": 8.597735151015119e-07
+   },
+   {
+    "trait": "ENSG00000006576:1-3",
+    "gene": "PHTF2",
+    "n": 19,
+    "n_teleosts": 2,
+    "median_contrast": -0.85,
+    "q": 0.00041148447951259114
+   },
+   {
+    "trait": "ENSG00000144357:21-22",
+    "gene": "UBR3",
+    "n": 16,
+    "n_teleosts": 1,
+    "median_contrast": -0.84,
+    "q": 0.0004338902780505371
+   },
+   {
+    "trait": "ENSG00000158987:20-21",
+    "gene": "RAPGEF6",
+    "n": 20,
+    "n_teleosts": 2,
+    "median_contrast": -0.61,
+    "q": 0.0007467743273352495
+   },
+   {
+    "trait": "ENSG00000054523:20-21",
+    "gene": "KIF1B",
+    "n": 23,
+    "n_teleosts": 4,
+    "median_contrast": -0.54,
+    "q": 0.0007467743273352495
+   },
+   {
+    "trait": "ENSG00000197321:8-10",
+    "gene": "SVIL",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": -0.8,
+    "q": 0.0008737794642284022
+   },
+   {
+    "trait": "ENSG00000093167:1-14",
+    "gene": "LRRFIP2",
+    "n": 20,
+    "n_teleosts": 3,
+    "median_contrast": -0.8,
+    "q": 0.001167185814999553
+   },
+   {
+    "trait": "ENSG00000135837:25-26",
+    "gene": "CEP350",
+    "n": 19,
+    "n_teleosts": 1,
+    "median_contrast": -0.74,
+    "q": 0.0023069337316588574
+   },
+   {
+    "trait": "ENSG00000134318:26-27",
+    "gene": "ROCK2",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": -0.87,
+    "q": 0.002830248138150067
+   },
+   {
+    "trait": "ENSG00000090989:9-10",
+    "gene": "EXOC1",
+    "n": 20,
+    "n_teleosts": 3,
+    "median_contrast": -0.24,
+    "q": 0.0034703960841580696
+   },
+   {
+    "trait": "ENSG00000103264:1-2",
+    "gene": "FBXO31",
+    "n": 19,
+    "n_teleosts": 2,
+    "median_contrast": -0.64,
+    "q": 0.003681261547870833
+   },
+   {
+    "trait": "ENSG00000048028:17-20",
+    "gene": "USP28",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": -0.7,
+    "q": 0.005852676266997849
+   }
+  ],
+  "intron_testis": [
+   {
+    "trait": "ENSG00000278311:3-4",
+    "gene": "GGNBP2",
+    "n": 16,
+    "n_teleosts": 0,
+    "median_contrast": -0.85,
+    "q": 0.0019194882876139578
+   },
+   {
+    "trait": "ENSG00000115252:1-2",
+    "gene": "PDE1A",
+    "n": 12,
+    "n_teleosts": 0,
+    "median_contrast": -0.87,
+    "q": 0.003835111879436441
+   },
+   {
+    "trait": "ENSG00000116604:5-7",
+    "gene": "MEF2D",
+    "n": 18,
+    "n_teleosts": 2,
+    "median_contrast": 0.25,
+    "q": 0.00603588011750317
+   },
+   {
+    "trait": "ENSG00000116604:5-6",
+    "gene": "MEF2D",
+    "n": 20,
+    "n_teleosts": 2,
+    "median_contrast": -0.14,
+    "q": 0.010360944857412067
+   },
+   {
+    "trait": "ENSG00000108509:17-19",
+    "gene": "CAMTA2",
+    "n": 18,
+    "n_teleosts": 4,
+    "median_contrast": 0.1,
+    "q": 0.0104300987188696
+   },
+   {
+    "trait": "ENSG00000116604:6-7",
+    "gene": "MEF2D",
+    "n": 18,
+    "n_teleosts": 2,
+    "median_contrast": -0.12,
+    "q": 0.015915807138326885
+   },
+   {
+    "trait": "ENSG00000135837:25-26",
+    "gene": "CEP350",
+    "n": 21,
+    "n_teleosts": 3,
+    "median_contrast": 0.2,
+    "q": 0.018879346459750843
+   },
+   {
+    "trait": "ENSG00000165996:4-5",
+    "gene": "HACD1",
+    "n": 19,
+    "n_teleosts": 4,
+    "median_contrast": -0.14,
+    "q": 0.022034026775050976
+   },
+   {
+    "trait": "ENSG00000173406:7-8",
+    "gene": "DAB1",
+    "n": 17,
+    "n_teleosts": 0,
+    "median_contrast": -0.13,
+    "q": 0.022909131457513294
+   },
+   {
+    "trait": "ENSG00000248905:1-2",
+    "gene": "FMN1",
+    "n": 16,
+    "n_teleosts": 0,
+    "median_contrast": 0.7,
+    "q": 0.0233621742503162
+   },
+   {
+    "trait": "ENSG00000128596:2-3",
+    "gene": "CCDC136",
+    "n": 13,
+    "n_teleosts": 0,
+    "median_contrast": -0.97,
+    "q": 0.023471515086850157
+   },
+   {
+    "trait": "ENSG00000132005:5-6",
+    "gene": "RFX1",
+    "n": 12,
+    "n_teleosts": 0,
+    "median_contrast": -0.81,
+    "q": 0.02396653255611024
+   }
+  ],
+  "intron_liver": [
+   {
+    "trait": "ENSG00000137700:6-7",
+    "gene": "SLC37A4",
+    "n": 24,
+    "n_teleosts": 0,
+    "median_contrast": 0.28,
+    "q": 0.00889136925347957
+   },
+   {
+    "trait": "ENSG00000213047:7-8",
+    "gene": "DENND1B",
+    "n": 20,
+    "n_teleosts": 3,
+    "median_contrast": 0.26,
+    "q": 0.008914826611404875
+   },
+   {
+    "trait": "ENSG00000073712:10-11",
+    "gene": "FERMT2",
+    "n": 28,
+    "n_teleosts": 6,
+    "median_contrast": 0.25,
+    "q": 0.00950339767290808
+   },
+   {
+    "trait": "ENSG00000108509:17-19",
+    "gene": "CAMTA2",
+    "n": 22,
+    "n_teleosts": 4,
+    "median_contrast": 0.1,
+    "q": 0.01353684212425039
+   },
+   {
+    "trait": "ENSG00000073712:2-3",
+    "gene": "FERMT2",
+    "n": 29,
+    "n_teleosts": 6,
+    "median_contrast": 0.21,
+    "q": 0.013945861493683445
+   },
+   {
+    "trait": "ENSG00000115109:14-15",
+    "gene": "EPB41L5",
+    "n": 19,
+    "n_teleosts": 0,
+    "median_contrast": -0.4,
+    "q": 0.014411273030975235
+   },
+   {
+    "trait": "ENSG00000061987:26-27",
+    "gene": "MON2",
+    "n": 22,
+    "n_teleosts": 3,
+    "median_contrast": -0.12,
+    "q": 0.016003656251540384
+   },
+   {
+    "trait": "ENSG00000061987:26-28",
+    "gene": "MON2",
+    "n": 29,
+    "n_teleosts": 6,
+    "median_contrast": 0.23,
+    "q": 0.022330619022058937
+   },
+   {
+    "trait": "ENSG00000093167:18-21",
+    "gene": "LRRFIP2",
+    "n": 28,
+    "n_teleosts": 6,
+    "median_contrast": 0.23,
+    "q": 0.024958894569028337
+   },
+   {
+    "trait": "ENSG00000182473:11-12",
+    "gene": "EXOC7",
+    "n": 27,
+    "n_teleosts": 5,
+    "median_contrast": 0.19,
+    "q": 0.0252654886466776
+   },
+   {
+    "trait": "ENSG00000174373:15-17",
+    "gene": "RALGAPA1",
+    "n": 26,
+    "n_teleosts": 2,
+    "median_contrast": 0.18,
+    "q": 0.02574477669402885
+   },
+   {
+    "trait": "ENSG00000068305:6-7",
+    "gene": "MEF2A",
+    "n": 25,
+    "n_teleosts": 2,
+    "median_contrast": -0.14,
+    "q": 0.026511574387205288
+   }
+  ]
+ }
+}
