@@ -62,7 +62,7 @@ R.write_parquet(OUT / "fits.parquet")
 for mode in ("expr", "exon", "intron"):
     R.filter((pl.col("mode") == mode) & pl.col("conserved")).sort("p").select(
         "trait", "gene", "tissue_group", "n", "n_teleosts", pl.col("median_aux").alias("median_contrast"), "theta", "theta_se", "frac_same_sign",
-        "half_life", "q", *(["length"] if mode == "exon" else [])).write_csv(OUT / f"conserved_{mode}.tsv.gz", separator="\t")
+        "half_life", "q", *(["length"] if mode == "exon" else [])).write_csv(OUT / f"conserved_{mode}.tsv.gz", separator="\t", compression="gzip")
 
 by = R.group_by("mode", "tissue_group").agg(pl.len().alias("tested"), pl.col("conserved").sum().alias("conserved"),
                                             (pl.col("conserved") & (pl.col("median_aux") > 0)).sum().alias("up_in_tissue"),

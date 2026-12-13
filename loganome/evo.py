@@ -215,3 +215,33 @@ def gene_names(gtf_gz) -> dict:
                 if m:
                     out[m.group(1)] = m.group(2)
     return out
+
+
+def replicate_groups(runs: pl.DataFrame, group_col: str = "tissue_group", min_projects: int = 3, n_split: int = 3, max_reps: int = 10) -> pl.DataFrame:
+    """Replicate unit per run: its project when the group has min_projects to max_reps projects; projects pooled into max_reps
+    groups (by a hash of the project, keeping projects whole) when there are more; one of n_split pseudo-replicates (runs split
+    by a hash of the accession) when there are fewer. runs: acc, bioproject, group_col. Returns acc, group_col, rep."""
+    np_ = runs.group_by(group_col).agg(pl.col("bioproject").n_unique().alias("_np"))
+    rep = pl.when(pl.col("_np") > max_reps).then(pl.format("pool{}", pl.col("bioproject").hash() % max_reps)) \
+            .when(pl.col("_np") >= min_projects).then(pl.col("bioproject")) \
+            .otherwise(pl.format("split{}", pl.col("acc").hash() % n_split))
+    return runs.join(np_, on=group_col).select("acc", group_col, rep.alias("rep"))
+
+
+def replicate_se(df: pl.DataFrame, trait_cols: list, group_col: str, num: str, den: str, min_den: float = 10.0, prior_df: float = 4.0) -> pl.DataFrame:
+    """Standard error of a ratio (e.g. PSI) from replicate-level sums, with empirical-Bayes shrinkage of the replicate variance.
+
+    df: trait_cols + [group_col, "rep", num, den], one row per trait, group and replicate. Replicates with den >= min_den give
+    ratios r; per trait and group, k replicates with mean m and sample variance s^2. The prior variance is rho m(1 - m) (floor
+    m(1 - m) >= 0.01), rho = median of s^2 / (m (1 - m)) over the group's traits with k >= 3 and 0.05 < m < 0.95. The shrunk
+    variance ((k - 1) s^2 + prior_df prior) / (k - 1 + prior_df) over k gives se^2. Returns trait_cols + [group_col, n_rep, se].
+    """
+    keys = trait_cols + [group_col]
+    r = df.filter(pl.col(den) >= min_den).with_columns((pl.col(num) / pl.col(den)).alias("_r"))
+    s = r.group_by(keys).agg(pl.len().alias("n_rep"), pl.col("_r").mean().alias("_m"), pl.col("_r").var().fill_null(0.0).alias("_v"))
+    s = s.with_columns(pl.max_horizontal(pl.col("_m") * (1 - pl.col("_m")), pl.lit(0.01)).alias("_b"))
+    rho = s.filter((pl.col("n_rep") >= 3) & pl.col("_m").is_between(0.05, 0.95)).group_by(group_col).agg((pl.col("_v") / pl.col("_b")).median().alias("_rho"))
+    s = s.join(rho, on=group_col, how="left").with_columns(pl.col("_rho").fill_null(pl.col("_rho").median()).fill_null(0.05))
+    prior = pl.col("_rho") * pl.col("_b")
+    shr = ((pl.col("n_rep") - 1) * pl.col("_v") + prior_df * prior) / (pl.col("n_rep") - 1 + prior_df)
+    return s.with_columns((shr / pl.col("n_rep")).sqrt().alias("se")).select(*keys, "n_rep", "se")

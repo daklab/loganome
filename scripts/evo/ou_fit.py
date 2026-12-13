@@ -6,10 +6,11 @@ Traits per core tissue:
          Genes measured in >= MIN_SP species and with log(1 + CPM) >= log(3) in at least half of them.
   exon   logit PSI (clipped to [0.02, 0.98]) of orthologous internal coding exons (data/evo/exon_psi).
   intron logit PSI of leafcutter introns matched through human exon pairs (data/evo/leafcutter).
-  Splicing traits: measured in >= MIN_SP species and PSI range across species >= 0.1; s^2 = 0 (all noise in tau^2).
+  Splicing traits: measured in >= MIN_SP species and PSI range across species >= 0.1; s^2 from the replicate standard
+  error of PSI (delta method on the logit scale, p clipped to [0.02, 0.98]); species-tissues without an SE are dropped.
 Fits: BM, OU, and OU with an optimum shift on the stem of each clade in CLADES (>= 3 measured members and non-members).
 Level "tissue": the trait is the within-species tissue contrast d = y_t - mean of y over the species' other core tissues
-(>= 3 measured), on the log(1 + CPM) or logit PSI scale, so species-wide effects cancel. Species with the gene expressed
+(>= 3 measured), on the log(1 + CPM) or PSI scale (s^2 = psi_se^2), so species-wide effects cancel. Species with the gene expressed
 (max over tissues >= log(3)) or the exon/intron measured; traits in >= MIN_SP_T species; splicing contrasts need
 |PSI_t - mean PSI_other| >= 0.05 in at least one species. Fits: OU with free optimum theta and OU with theta = 0; a
 significant theta means the tissue difference is maintained across the tree (accounting for shared ancestry).
@@ -87,7 +88,7 @@ def splice_raw(mode):
             p = Path(f"data/evo/exon_psi/{sp}.parquet")
             if not p.exists():
                 continue
-            x = pl.read_parquet(p).select(pl.format("{}:{}", "human_gene", "human_exon").alias("trait"), "tissue_group", "psi")
+            x = pl.read_parquet(p).select(pl.format("{}:{}", "human_gene", "human_exon").alias("trait"), "tissue_group", "psi", "psi_se")
         else:
             p = Path(f"data/evo/leafcutter/{sp}.psi.parquet")
             if not p.exists():
@@ -95,9 +96,9 @@ def splice_raw(mode):
             e = pl.read_parquet(f"data/evo/exon_map/{sp}.parquet").select("human_gene", "human_exon", "chrom", "start", "end")
             K = LC.key_introns(pl.read_parquet(f"data/evo/leafcutter/{sp}.introns.parquet"), e).drop_nulls("key")
             x = pl.read_parquet(p).join(K.select("iid", "key"), on="iid").sort("w", descending=True).unique(["key", "tissue_group"], keep="first") \
-                  .select(pl.col("key").alias("trait"), "tissue_group", "psi")
+                  .select(pl.col("key").alias("trait"), "tissue_group", "psi", "psi_se")
         parts.append(x.filter(pl.col("tissue_group").is_in(CORE)).with_columns(pl.lit(sp).alias("species")))
-    return pl.concat(parts).drop_nulls("psi")
+    return pl.concat(parts).drop_nulls(["psi", "psi_se"])
 
 
 def splice_species(X):
@@ -105,7 +106,7 @@ def splice_species(X):
             .filter((pl.col("k") >= MIN_SP) & (pl.col("rng") >= 0.1))
     X = X.join(keep.select("trait", "tissue_group"), on=["trait", "tissue_group"])
     p = pl.col("psi").clip(0.02, 0.98)
-    return X.select("trait", "tissue_group", "species", (p / (1 - p)).log().alias("y"), pl.lit(0.0).alias("s2"))
+    return X.select("trait", "tissue_group", "species", (p / (1 - p)).log().alias("y"), (pl.col("psi_se") / (p * (1 - p))).pow(2).alias("s2"))
 
 
 def contrasts(X, value, aux):
@@ -124,8 +125,7 @@ def tissue_level(X):
         D = contrasts(X, "y", "a")
         keep = D.group_by("trait", "tissue_group").agg(pl.len().alias("n")).filter(pl.col("n") >= MIN_SP_T)
     else:
-        p = pl.col("psi").clip(0.02, 0.98)
-        X = X.with_columns((p / (1 - p)).log().alias("y"), pl.lit(0.0).alias("s2"))
+        X = X.with_columns(pl.col("psi").alias("y"), pl.col("psi_se").pow(2).alias("s2"))
         D = contrasts(X, "y", "psi")
         keep = D.group_by("trait", "tissue_group").agg(pl.len().alias("n"), pl.col("aux").abs().max().alias("m")) \
                 .filter((pl.col("n") >= MIN_SP_T) & (pl.col("m") >= 0.05))
