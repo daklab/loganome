@@ -24,6 +24,8 @@ import polars as pl
 from plotnine import aes, element_blank, element_line, element_text, geom_point, geom_smooth, ggplot, labs, scale_color_manual, theme, theme_classic
 from scipy.stats import spearmanr
 
+from loganome import leafcutter as LC
+
 OUT = Path("results/evo/splice_junction")
 FIG = Path("paper/figures")
 OUT.mkdir(parents=True, exist_ok=True)
@@ -47,16 +49,9 @@ def exon_labels(sp):
 
 
 def keyed(sp):
-    """clustered introns with their human key (null when unmatched)."""
-    I = pl.read_parquet(LC_DIR / f"{sp}.introns.parquet")
+    """clustered introns with their human key (null when unmatched), and the species' mapped human exons."""
     e = exon_labels(sp)
-    left = e.select("chrom", pl.col("end").alias("start"), pl.col("human_gene").alias("g_l"), pl.col("human_exon").alias("k_l")).unique(["chrom", "start"])
-    right = e.select("chrom", pl.col("start").alias("end"), pl.col("human_gene").alias("g_r"), pl.col("human_exon").alias("k_r")).unique(["chrom", "end"])
-    I = I.join(left, on=["chrom", "start"], how="left").join(right, on=["chrom", "end"], how="left")
-    ok = pl.col("g_l").is_not_null() & (pl.col("g_l") == pl.col("g_r")) & (pl.col("k_l") != pl.col("k_r"))
-    lo, hi = pl.min_horizontal("k_l", "k_r"), pl.max_horizontal("k_l", "k_r")
-    return I.with_columns(pl.when(ok).then(pl.format("{}:{}-{}", "g_l", lo, hi)).alias("key"),
-                          pl.when(ok).then(hi - lo).alias("span")), set(zip(e["human_gene"], e["human_exon"]))
+    return LC.key_introns(pl.read_parquet(LC_DIR / f"{sp}.introns.parquet"), e), set(zip(e["human_gene"], e["human_exon"]))
 
 
 KI, LAB, PSI, W = {}, {}, {}, {}

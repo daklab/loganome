@@ -74,3 +74,17 @@ def candidate_junctions(con, junction_files: list, accs: list, exons: pl.DataFra
     return pooled.with_columns(pl.when(pl.col("strand") == ".").then(
         pl.struct("chrom", "end").map_elements(lambda r: strand_of.get((r["chrom"], r["end"]), "."), return_dtype=pl.Utf8))
         .otherwise(pl.col("strand")).alias("strand")).filter(pl.col("strand") != ".")
+
+
+def key_introns(introns: pl.DataFrame, exon_labels: pl.DataFrame) -> pl.DataFrame:
+    """Match clustered introns to human exon pairs. exon_labels: human_gene, human_exon, chrom, start, end of the species'
+    exons mapped to human exons. An intron's left end is an exon end and its right end an exon start; when both map to exons
+    i < j of the same human gene the key is "gene:i-j" and span = j - i (1 = adjacent, >= 2 = exon skipping)."""
+    e = exon_labels
+    left = e.select("chrom", pl.col("end").alias("start"), pl.col("human_gene").alias("g_l"), pl.col("human_exon").alias("k_l")).unique(["chrom", "start"])
+    right = e.select("chrom", pl.col("start").alias("end"), pl.col("human_gene").alias("g_r"), pl.col("human_exon").alias("k_r")).unique(["chrom", "end"])
+    I = introns.join(left, on=["chrom", "start"], how="left").join(right, on=["chrom", "end"], how="left")
+    ok = pl.col("g_l").is_not_null() & (pl.col("g_l") == pl.col("g_r")) & (pl.col("k_l") != pl.col("k_r"))
+    lo, hi = pl.min_horizontal("k_l", "k_r"), pl.max_horizontal("k_l", "k_r")
+    return I.with_columns(pl.when(ok).then(pl.format("{}:{}-{}", "g_l", lo, hi)).alias("key"), pl.when(ok).then(hi - lo).alias("span")) \
+            .drop("g_l", "k_l", "g_r", "k_r")

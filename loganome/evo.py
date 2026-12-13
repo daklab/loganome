@@ -203,3 +203,15 @@ def map_exons(h: dict, s: dict, tol: float = 3.0) -> tuple[list, int, int]:
         tested += 1
         cons += bool(np.any(np.abs(s_intr - (p + 1)) <= 1))
     return pairs, cons, tested
+
+
+def gene_names(gtf_gz) -> dict:
+    """gene_id -> gene_name from the gene records of an Ensembl GTF."""
+    out = {}
+    with gzip.open(gtf_gz, "rt") as f:
+        for line in f:
+            if "\tgene\t" in line:
+                m = re.search(r'gene_id "([^"]+)".*?gene_name "([^"]+)"', line)
+                if m:
+                    out[m.group(1)] = m.group(2)
+    return out

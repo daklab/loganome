@@ -27,14 +27,8 @@ MIN_T, MIN_SP, NPERM, FDR = 6, 5, 20, 0.05
 THEME = theme_classic(base_size=7) + theme(plot_title=element_text(weight="bold", size=9), legend_title=element_blank(), axis_line=element_line(size=0.4))
 rng = np.random.default_rng(0)
 
-import gzip, re  # noqa: E401,E402
-name2id = {}
-with gzip.open("data/v1/ref/homo_sapiens/genes.gtf.gz", "rt") as f:
-    for line in f:
-        if "\tgene\t" in line:
-            m = re.search(r'gene_id "([^"]+)".*?gene_name "([^"]+)"', line)
-            if m and m.group(2) in REG:
-                name2id[m.group(2)] = m.group(1)
+from loganome import evo  # noqa: E402
+name2id = {n: g for g, n in evo.gene_names("data/v1/ref/homo_sapiens/genes.gtf.gz").items() if n in REG}
 orth = pl.read_parquet("data/evo/orthologs.parquet")
 
 
