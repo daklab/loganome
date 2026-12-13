@@ -109,9 +109,10 @@ def fit_one(args):
         cl = np.array([s in mem for s in sps])
         if 3 <= cl.sum() <= len(cl) - 3:
             r = ou.fit(y, t, H, s2, "ou", clade=cl, shift_age=STEM[c])
-            row[f"ll_{c}"], row[f"delta_{c}"] = r["loglik"], r["delta"]
+            row[f"ll_{c}"], row[f"delta_{c}"], row[f"delta_tip_{c}"] = r["loglik"], r["delta"], r["delta_tip"]
+            row[f"meandiff_{c}"] = float(y[cl].mean() - y[~cl].mean())
         else:
-            row[f"ll_{c}"], row[f"delta_{c}"] = None, None
+            row[f"ll_{c}"], row[f"delta_{c}"], row[f"delta_tip_{c}"], row[f"meandiff_{c}"] = None, None, None, None
     return row
 
 

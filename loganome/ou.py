@@ -94,5 +94,6 @@ def fit(y, t, H, s2=None, model="ou", clade=None, shift_age=0.0, hl_bounds=(0.5,
             Xm[:, 1] *= 1 - np.exp(-np.exp(p[0]) * shift_age)
         Ci = np.linalg.inv(C)
         beta = np.linalg.solve(Xm.T @ Ci @ Xm, Xm.T @ Ci @ y)
-        out["delta"] = float(beta[1])
+        out["delta"] = float(beta[1])  # shift of the optimum
+        out["delta_tip"] = float(beta[1] * (np.mean(Xm[clade, 1]) if model == "ou" else 1.0))  # shift expected at the clade tips
     return out
