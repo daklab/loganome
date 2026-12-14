@@ -109,3 +109,84 @@ def fit(y, t, H, s2=None, model="ou", clade=None, shift_age=0.0, hl_bounds=(0.5,
         out["delta"] = float(beta[1])  # shift of the optimum
         out["delta_tip"] = float(beta[1] * (np.mean(Xm[clade, 1]) if model == "ou" else 1.0))  # shift expected at the clade tips
     return out
+
+
+# ---- empirical Bayes over the OU rate: profile likelihoods on a half-life grid, shared prior, integrated test
+HL_GRID = np.array([2.0, 5.0, 10.0, 20.0, 35.0, 60.0, 100.0, 170.0, 300.0, 500.0, 1000.0, 4351.0])
+
+
+def profile_grid(y, t, H, s2=None, hls=HL_GRID, theta0=False):
+    """Profile log-likelihood at each half-life in hls, maximizing over log v and log tau^2 (optimum theta by GLS, or 0).
+    Returns ll, v, tau2 arrays (len(hls),). Optimizations are warm-started along the grid."""
+    n = len(y)
+    s2 = np.zeros(n) if s2 is None else np.asarray(s2, float)
+    X = np.zeros((n, 0)) if theta0 else np.ones((n, 1))
+    var = max(np.var(y) + (np.mean(y) ** 2 if theta0 else 0), 1e-6)
+    bounds = [(np.log(var) - 8, np.log(var) + 8), (np.log(var) - 14, np.log(var) + 3)]
+    ll, vv, tt = np.empty(len(hls)), np.empty(len(hls)), np.empty(len(hls))
+    x0s = [np.array([np.log(var), np.log(var * 0.1)]), np.array([np.log(var * 0.1), np.log(var * 0.5)])]
+    prev = None
+    for k, hl in enumerate(hls):
+        la = np.log(LN2 / hl)
+        f = lambda q: _nll(np.array([la, q[0], q[1]]), "ou", y, t, H, s2, X, 0.0)
+        best = None
+        for x0 in ([prev] if prev is not None else []) + x0s:
+            r = minimize(f, x0, method="L-BFGS-B", bounds=bounds)
+            if best is None or r.fun < best.fun:
+                best = r
+        prev = best.x
+        ll[k], vv[k], tt[k] = -best.fun, np.exp(best.x[0]), np.exp(best.x[1])
+    return ll, vv, tt
+
+
+def eb_prior(LL: np.ndarray, iters: int = 500, tol: float = 1e-8) -> np.ndarray:
+    """Nonparametric ML prior over the grid by EM. LL: traits x grid log-likelihoods. Returns weights (grid,)."""
+    K = LL.shape[1]
+    w = np.full(K, 1.0 / K)
+    L = np.exp(LL - LL.max(1, keepdims=True))
+    for _ in range(iters):
+        P = L * w
+        P /= P.sum(1, keepdims=True)
+        w_new = P.mean(0)
+        if np.abs(w_new - w).max() < tol:
+            w = w_new
+            break
+        w = w_new
+    return w
+
+
+def integrated_stat(LL1: np.ndarray, LL0: np.ndarray, w: np.ndarray) -> np.ndarray:
+    """2 log of the ratio of prior-integrated likelihoods (theta free vs theta = 0), per trait."""
+    lw = np.log(np.maximum(w, 1e-300))
+    def lse(A):
+        m = A.max(1, keepdims=True)
+        return (m + np.log(np.exp(A - m).sum(1, keepdims=True)))[:, 0]
+    return 2 * (lse(np.atleast_2d(LL1) + lw) - lse(np.atleast_2d(LL0) + lw))
+
+
+def simulate(t, H, s2, hl, v, tau2, rng, theta=0.0):
+    """One draw of tip values under fixed-root OU with optimum theta plus measurement noise."""
+    a = LN2 / hl
+    C = v * (np.exp(-2 * a * t) - np.exp(-2 * a * H)) + np.diag(np.asarray(s2) + tau2)
+    return theta + np.linalg.cholesky(C + 1e-12 * np.eye(len(s2))) @ rng.standard_normal(len(s2))
+
+
+R_GRID = np.array([0.01, 0.05, 0.2, 0.5, 1.0, 2.0, 5.0])
+
+
+def profile_grid2(y, t, H, s2=None, hls=HL_GRID, rs=R_GRID, theta0=False):
+    """Profile log-likelihood on a (half-life x noise ratio r = tau^2 / v) grid, maximizing only over the scale v (theta by GLS
+    or 0). Returns ll (len(hls) * len(rs),) in half-life-major order and v of the same shape."""
+    from scipy.optimize import minimize_scalar
+    n = len(y)
+    s2 = np.zeros(n) if s2 is None else np.asarray(s2, float)
+    X = np.zeros((n, 0)) if theta0 else np.ones((n, 1))
+    var = max(np.var(y) + (np.mean(y) ** 2 if theta0 else 0), 1e-6)
+    ll, vv = [], []
+    for hl in hls:
+        la = np.log(LN2 / hl)
+        for r in rs:
+            f = lambda lv: _nll(np.array([la, lv, lv + np.log(r)]), "ou", y, t, H, s2, X, 0.0)
+            o = minimize_scalar(f, bounds=(np.log(var) - 10, np.log(var) + 6), method="bounded", options={"xatol": 1e-3})
+            ll.append(-o.fun); vv.append(np.exp(o.x))
+    return np.array(ll), np.array(vv)

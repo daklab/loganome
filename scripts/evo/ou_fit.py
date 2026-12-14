@@ -14,7 +14,9 @@ Level "tissue": the trait is the within-species tissue contrast d = y_t - mean o
 (max over tissues >= log(3)) or the exon/intron measured; traits in >= MIN_SP_T species; splicing contrasts need
 |PSI_t - mean PSI_other| >= 0.05 in at least one species. Fits: OU with free optimum theta and OU with theta = 0; a
 significant theta means the tissue difference is maintained across the tree (accounting for shared ancestry).
-usage: ou_fit.py <mode> <task> <n_tasks> [species|tissue]   (traits split into n_tasks chunks)
+Level "eb": same tissue contrasts; profile log-likelihoods on the (half-life x noise ratio) grid of ou.profile_grid2 with
+theta free and theta = 0, for the empirical-Bayes test in ou_eb_summary.py.
+usage: ou_fit.py <mode> <task> <n_tasks> [species|tissue|eb]   (traits split into n_tasks chunks)
 Output: data/evo/ou/<mode>_<task>.parquet, or tissue_<mode>_<task>.parquet
 """
 import os
@@ -146,6 +148,17 @@ def fit_contrast(args):
             "species": ",".join(sps)}
 
 
+def fit_eb(args):
+    trait, tissue, sps, y, s2, aux = args
+    idx = [SPECIES.index(s) for s in sps]
+    t = TT[np.ix_(idx, idx)]
+    y, s2, aux = np.asarray(y), np.asarray(s2), np.asarray(aux)
+    l1, _ = ou.profile_grid2(y, t, H, s2)
+    l0, v0 = ou.profile_grid2(y, t, H, s2, theta0=True)
+    return {"trait": trait, "tissue_group": tissue, "n": len(y), "species": ",".join(sps), "s2": s2.tolist(), "ll1": l1.tolist(),
+            "ll0": l0.tolist(), "v0": v0.tolist(), "median_aux": float(np.median(aux)), "mean_y": float(y.mean())}
+
+
 def fit_one(args):
     trait, tissue, sps, y, s2 = args
     idx = [SPECIES.index(s) for s in sps]
@@ -173,7 +186,7 @@ if LEVEL == "species":
     cols, func, name = ["species", "y", "s2"], fit_one, f"{MODE}_{TASK}"
 else:
     X = tissue_level(raw)
-    cols, func, name = ["species", "y", "s2", "aux"], fit_contrast, f"tissue_{MODE}_{TASK}"
+    cols, func, name = ["species", "y", "s2", "aux"], (fit_contrast if LEVEL == "tissue" else fit_eb), f"{LEVEL}_{MODE}_{TASK}"
 groups = X.sort("trait", "tissue_group", "species").group_by("trait", "tissue_group", maintain_order=True).agg(*cols).sort("trait", "tissue_group")
 groups = groups.with_row_index("i").filter(pl.col("i") % NT == TASK)
 jobs = list(groups.select("trait", "tissue_group", *cols).iter_rows())
