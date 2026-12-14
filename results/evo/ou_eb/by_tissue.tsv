@@ -1,0 +1,37 @@
+mode	tissue_group	tested	conserved	conserved_free	both	conserved_with_teleosts
+exon	blood	21148	9	0	0	0
+exon	brain	23722	86	31	31	36
+exon	heart	15948	19	3	3	4
+exon	intestine	13335	8	0	0	3
+exon	kidney	15312	22	0	0	12
+exon	liver	17946	13	0	0	7
+exon	lung	12143	10	0	0	0
+exon	ovary	13022	2	2	2	0
+exon	skeletal muscle	14595	13	1	1	2
+exon	skin	16731	14	0	0	5
+exon	spleen	11724	3	0	0	2
+exon	testis	23515	10	0	0	5
+expr	blood	14223	2506	2328	2193	0
+expr	brain	15279	4457	4201	4161	3939
+expr	heart	14850	2207	2121	2091	1896
+expr	intestine	14838	790	981	763	697
+expr	kidney	14767	648	600	555	514
+expr	liver	15255	8224	7960	7917	7561
+expr	lung	13998	2078	1266	1266	0
+expr	ovary	14721	1185	1515	1180	1145
+expr	skeletal muscle	14174	7284	6808	6796	5955
+expr	skin	14895	697	867	674	569
+expr	spleen	14453	1674	1463	1404	1366
+expr	testis	15168	3639	3262	3141	3119
+intron	blood	7322	443	25	25	0
+intron	brain	10786	1191	376	376	316
+intron	heart	8367	663	90	90	65
+intron	intestine	7365	324	44	44	74
+intron	kidney	7494	576	40	40	95
+intron	liver	9817	429	32	32	114
+intron	lung	6522	454	35	35	0
+intron	ovary	6226	185	42	42	40
+intron	skeletal muscle	6500	710	84	84	53
+intron	skin	7480	368	26	26	62
+intron	spleen	6035	281	38	38	61
+intron	testis	7809	448	27	27	127

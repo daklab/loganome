@@ -88,8 +88,7 @@ R = pl.concat(res)
 R = pl.concat([x.with_columns(pl.Series("q", bh(x["p"].to_numpy()))) for x in R.partition_by("mode")])
 R = R.with_columns(pl.col("species").str.split(",").list.eval(pl.element().is_in(list(TELEOSTS))).list.sum().alias("n_teleosts"),
                    pl.col("trait").str.split(":").list.first().replace_strict(names, default=None).alias("gene"))
-R = R.with_columns(pl.struct("mode", "q", "median_aux").map_elements(lambda s: s["q"] < 0.05 and abs(s["median_aux"]) >= MIN_EFFECT[s["mode"]],
-                                                                    return_dtype=pl.Boolean).alias("conserved"))
+R = R.with_columns(((pl.col("q") < 0.05) & (pl.col("median_aux").abs() >= pl.col("mode").replace_strict(MIN_EFFECT, return_dtype=pl.Float64))).alias("conserved"))
 # compare with the free per-trait LRT (ou_tissue_summary.py)
 prev = pl.read_parquet("results/evo/ou_tissue/fits.parquet").select("mode", "trait", "tissue_group", pl.col("conserved").alias("conserved_free"), pl.col("p").alias("p_free"))
 R = R.join(prev, on=["mode", "trait", "tissue_group"], how="left")
